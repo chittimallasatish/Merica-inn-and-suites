@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+
+<style>
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1a2b;font-family:Rubik,sans-serif,sans-serif;color:#012A4D}
+.e{font-family:sans-serif}
+#bg{position:absolute;inset:-40px;background:url(photos/Building_night_4k.jpg) center/cover;filter:blur(14px) brightness(.62) saturate(1.15)}
+#snow{position:absolute;inset:0;z-index:5;pointer-events:none}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center;z-index:3;color:#fff;font:800 66px/1.15 Merri,sans-serif;text-shadow:0 6px 30px rgba(0,0,0,.45);padding:0 70px}
+#phone{position:absolute;left:90px;right:90px;top:330px;bottom:150px;background:#fff;border-radius:64px;box-shadow:0 40px 90px rgba(0,0,0,.45);overflow:hidden;z-index:2}
+#head{height:190px;display:flex;align-items:center;gap:26px;padding:0 44px;border-bottom:2px solid #dde3ea;background:#fff;position:relative;z-index:2}
+#head .name{font:700 46px Rubik}
+#head .sub{font:400 30px Rubik;color:#5B6B7C;margin-top:6px}
+#chat{position:absolute;left:0;right:0;top:190px;bottom:0;overflow:hidden;background:#f4f6f9}
+#list{position:absolute;left:0;right:0;top:0;padding:40px 36px;display:flex;flex-direction:column;gap:26px}
+.m{max-width:78%;padding:28px 36px;border-radius:44px;font:400 42px/1.3 Rubik,sans-serif;transform-origin:left bottom}
+.s{align-self:flex-start;background:#fff;color:#012A4D;border-bottom-left-radius:12px;box-shadow:0 4px 14px rgba(1,42,77,.08)}
+.h{align-self:flex-end;background:#012A4D;color:#fff;border-bottom-right-radius:12px;transform-origin:right bottom}
+.h b{font-weight:700}
+.typing{display:flex;gap:12px;padding:34px 38px}
+.typing i{width:18px;height:18px;border-radius:50%;background:#8a97a6;display:block}
+#end{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;display:flex;flex-direction:column;align-items:center;padding:0 110px}
+#end .photo{margin-top:150px;width:860px;height:700px;border-radius:62px;background:url(photos/Building_night_4k.jpg) center 60%/cover;position:relative;box-shadow:0 1.4rem 3.6rem rgba(1,42,77,.18)}
+#end .photo:after{content:"";position:absolute;inset:0;border-radius:62px;box-shadow:inset 0 0 1.6rem .3rem rgba(255,255,255,.55)}
+#end h2{font:800 74px/1.12 Merri;margin-top:70px;align-self:flex-start}
+#end .rows{align-self:stretch;margin-top:40px}
+#end .row{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-top:2px solid #dde3ea;font:400 42px Rubik}
+#end .row b{font-weight:700}
+#end img{width:520px;margin-top:70px}
+</style></head><body>
+<div id="bg"></div>
+<div id="hook">When Santa texts<br>the front desk <span class="e">😂</span></div>
+<div id="phone">
+  <div id="head">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="60" fill="#e9eef3"/>
+      <circle cx="60" cy="66" r="30" fill="#f6cfb4"/>
+      <path d="M26 70c0 30 18 44 34 44s34-14 34-44c-8 10-20 14-34 14S34 80 26 70z" fill="#fff"/>
+      <path d="M40 86c6 6 34 6 40 0" stroke="#e6e6e6" stroke-width="3" fill="none"/>
+      <ellipse cx="60" cy="78" rx="12" ry="7" fill="#fff"/>
+      <circle cx="49" cy="62" r="3.6" fill="#012A4D"/><circle cx="71" cy="62" r="3.6" fill="#012A4D"/>
+      <circle cx="60" cy="71" r="5" fill="#e79a86"/>
+      <path d="M26 50c4-26 26-38 50-34 14 2 24 14 26 30z" fill="#DA2E34"/>
+      <rect x="24" y="44" width="72" height="13" rx="6.5" fill="#fff"/>
+      <circle cx="101" cy="42" r="9" fill="#fff"/>
+    </svg>
+    <div><div class="name">Santa</div><div class="sub" id="status">North Pole</div></div>
+  </div>
+  <div id="chat"><div id="list"></div></div>
+</div>
+<div id="end">
+  <div class="photo"></div>
+  <h2>Santa's deal,<br>now yours</h2>
+  <div class="rows">
+    <div class="row"><span>Book direct</span><b>10% off</b></div>
+    <div class="row"><span>Check-out</span><b>2:30 PM, no late fee</b></div>
+    <div class="row" style="border-bottom:2px solid #dde3ea"><span>Stays of 2+ nights</span><b>December 18 to 27</b></div>
+  </div>
+  <img src="photos/Merica-inn-suites-logo.png">
+</div>
+<div id="burst" style="position:absolute;inset:0;z-index:6;pointer-events:none"></div><canvas id="snow" width="1080" height="1920"></canvas>
+<script>
+const msgs=[
+ ['s',0.20,'Ho ho ho! Got a room for December 24? <span class="e">🎄</span>'],
+ ['h',1.32,'Of course, Santa! Welcome to Merica Inn &amp; Suites <span class="e">🙂</span>'],
+ ['s',2.44,'I\'m bringing 9 reindeer and a sleigh <span class="e">🦌🛷</span>'],
+ ['h',3.56,'No problem. We have <b>truck and trailer parking</b>.'],
+ ['s',4.68,'Long night. Can I sleep in? <span class="e">😴</span>'],
+ ['h',5.80,'Check out at <b>2:30&nbsp;PM, no late fee</b>. It\'s our Christmas Offer <span class="e">🎁</span>'],
+ ['s',6.92,'And breakfast? The cookies never last <span class="e">🍪</span>'],
+ ['h',8.04,'Free hot breakfast, <b style="white-space:nowrap">6 AM to 9 AM</b>.'],
+ ['s',9.16,'Booked! See you on the 24th <span class="e">🎅❤️</span>'],
+];
+const TYP=0.42, END=11.4, DUR=15.0;
+const list=document.getElementById('list');
+const els=msgs.map(([k,t,h])=>{const d=document.createElement('div');d.className='m '+k;d.innerHTML=h;d.style.display='none';list.appendChild(d);return d});
+const typ=document.createElement('div');typ.className='m s typing';typ.innerHTML='<i></i><i></i><i></i>';typ.style.display='none';list.appendChild(typ);
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// snow
+const N=170, fl=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let i=0;i<N;i++)fl.push({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*6,v:50+rnd()*110,w:rnd()*6.28,a:.45+rnd()*.5});
+const cx=document.getElementById('snow').getContext('2d');
+function render(T){
+  // hook + phone entrance
+  const p=ease(T/0.6);
+  let pun=0;msgs.forEach(([k,t])=>{const d=T-(t+TYP);if(d>=0&&d<0.3)pun=Math.max(pun,Math.sin(d/0.3*Math.PI));});document.getElementById('phone').style.transform=`translateY(${(1-p)*260}px) scale(${1+0.022*pun})`;
+  document.getElementById('phone').style.opacity=p;
+  document.getElementById('hook').style.opacity=ease(T/0.5);
+  // messages
+  let typing=null;
+  els.forEach((el,i)=>{const [k,t]=msgs[i];const show=t+TYP;
+    if(T>=show){el.style.display='block';const q=back((T-show)/0.35);el.style.transform=`scale(${0.6+0.4*q})`;el.style.opacity=Math.min(1,(T-show)/0.15);}
+    else el.style.display='none';
+    if(T>=t&&T<show)typing=k;});
+  if(typing){typ.style.display='flex';typ.className='m '+typing+' typing';list.appendChild(typ);
+    [...typ.children].forEach((d,j)=>{d.style.transform=`translateY(${Math.sin((T*9)-j*0.9)*-7}px)`});}
+  else typ.style.display='none';
+  document.getElementById('status').textContent= typing==='s'?'typing…':'North Pole';
+  // scroll chat
+  const chat=document.getElementById('chat');const over=list.scrollHeight-chat.clientHeight;
+  const cur=parseFloat(list.dataset.y||0); const target=Math.max(0,over);
+  list.dataset.y=target; list.style.transform=`translateY(${-target}px)`;
+  // end card
+  const e=ease((T-END)/0.6);const end=document.getElementById('end');end.style.opacity=e;
+  end.querySelector('h2').style.transform=`translateY(${(1-ease((T-END-0.2)/0.6))*40}px)`;
+  [...end.querySelectorAll('.row')].forEach((r,i)=>{const q=ease((T-END-0.5-i*0.25)/0.5);r.style.opacity=q;r.style.transform=`translateX(${(1-q)*60}px)`});
+  end.querySelector('img').style.opacity=ease((T-END-1.3)/0.6);
+  end.querySelector('.photo').style.transform=`scale(${1+0.04*Math.max(0,T-END)/4})`;
+  // snow
+  cx.clearRect(0,0,1080,1920);
+  for(const f of fl){const y=(f.y+f.v*T)%1960-20;const x=f.x+Math.sin(f.w+T*1.3+f.y)*22;
+    cx.globalAlpha=f.a*(T>END?Math.max(0.25,1-(T-END)*1.5):1);cx.beginPath();cx.arc(x,y,f.r,0,6.283);cx.fillStyle=T>END?'#b9c6d3':'#fff';cx.fill();}
+}
+const BE=['🎄','🎁','❤️','⭐','🎅','❄️'];const bur=document.getElementById('burst');const parts=[];
+for(let i=0;i<26;i++){const d=document.createElement('div');d.textContent=BE[i%BE.length];d.style.cssText='position:absolute;font:80px sans-serif;left:0;top:0;opacity:0';bur.appendChild(d);parts.push({d,a:-Math.PI/2+(rnd()-.5)*2.6,v:900+rnd()*900,r:(rnd()-.5)*4,s:.6+rnd()*.7});}
+const _r=render;render=function(T){_r(T);const t0=msgs[8][1]+TYP;const u=T-t0;for(const q of parts){if(u<0||u>1.6){q.d.style.opacity=0;continue;}
+const x=380+Math.cos(q.a)*q.v*u, y=1640+Math.sin(q.a)*q.v*u+900*u*u; q.d.style.opacity=Math.max(0,1-u/1.6);q.d.style.transform=`translate(${x}px,${y}px) rotate(${q.r*u}rad) scale(${q.s})`;}};
+window.render=render;window.warm=async()=>{els.forEach(e=>e.style.display='block');await document.fonts.ready;await new Promise(r=>setTimeout(r,1500));await document.fonts.ready;};window.DUR=DUR;
+</script></body></html>
