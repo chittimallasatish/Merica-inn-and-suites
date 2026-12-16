@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:70px 70px 0 0;color:#012A4D;padding:70px 90px 0;box-shadow:0 -30px 80px rgba(0,0,0,.3)}
+.sheet h2{font:700 80px/1.1 Merri}
+.sheet .r{display:flex;justify-content:space-between;padding:28px 0;border-top:2px solid #dde3ea;font:400 41px Rubik}.sheet .rows{margin-top:40px}
+.sheet .r:last-child{border-bottom:2px solid #dde3ea}.sheet b{font-weight:500}.n2{color:#DA2E34}
+.sheet .lg{position:absolute;bottom:64px;left:50%;width:380px;margin-left:-190px}
+
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2);font-weight:700}
+
+body{background:#000;color:#fff}
+#bg{position:absolute;inset:-30px;background:url(night.jpg) 50% 30%/cover}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,30,.1) 40%,rgba(6,10,30,.88) 100%)}
+#cap{position:absolute;left:80px;right:80px;bottom:210px}
+#cap h1{font:700 84px/1.12 Merri;text-shadow:0 2px 20px rgba(0,0,0,.5)}#cap p{font:400 50px/1.5 Rubik}#cap .ls{margin-top:26px}
+.pp{position:absolute;top:-40px;bottom:-40px;width:580px;background-color:#b3202a;background-image:radial-gradient(circle,rgba(255,255,255,.9) 5px,transparent 6px),radial-gradient(circle,rgba(255,255,255,.45) 3px,transparent 4px);background-size:120px 120px,120px 120px;background-position:0 0,60px 60px;box-shadow:0 0 60px rgba(0,0,0,.5)}
+#pl{left:-40px}#pr{right:-40px}
+.rb{position:absolute;background:linear-gradient(90deg,#0f5132,#1c7a4c 30%,#16653f 70%,#0f5132);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#rv{left:470px;width:140px;top:-40px;bottom:-40px}#rh{top:760px;height:140px;left:-40px;right:-40px;background:linear-gradient(180deg,#0f5132,#1c7a4c 30%,#16653f 70%,#0f5132)}
+#bow{position:absolute;left:0;top:0}
+#tag{position:absolute;left:590px;top:900px;width:420px;height:200px;background:#fbf6ea;border-radius:14px;transform-origin:20px 20px;box-shadow:0 14px 30px rgba(0,0,0,.35);padding:34px 30px 0 56px;font:700 54px/1.2 Caveat;white-space:nowrap;color:#1b2a55}
+#tag:before{content:"";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;background:#b3202a;box-shadow:inset 0 0 0 5px #e9c877}
+#msg{position:absolute;left:0;right:0;top:330px;text-align:center;font:700 92px/1.12 Merri;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+</style></head><body><div id="bg"></div><div id="sh"></div>
+<div id="cap"><h1>Christmas at Merica Inn&nbsp;&amp;&nbsp;Suites</h1><div class="ls"><p>Free hot breakfast, 6&nbsp;AM to 9&nbsp;AM.</p><p>Free parking for trucks and trailers.</p><p>Check-out at 2:30&nbsp;PM, no late fee.</p></div></div>
+<div class="pp" id="pl"></div><div class="pp" id="pr"></div><div class="rb" id="rh"></div><div class="rb" id="rv"></div>
+<svg id="bow" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="bg2" transform="translate(540,830)"><path d="M0 0 C-90 -150 -330 -130 -290 0 C-330 110 -90 110 0 0Z" fill="#1c7a4c"/><path d="M0 0 C90 -150 330 -130 290 0 C330 110 90 110 0 0Z" fill="#16653f"/>
+<path d="M-20 20 L-130 300 L-60 262 L-16 318 L16 24Z" fill="#0f5132"/><path d="M20 20 L130 300 L60 262 L16 318 L-16 24Z" fill="#16653f"/><rect x="-52" y="-50" width="104" height="100" rx="30" fill="#239058"/></g></svg>
+<div id="tag">To: you<br>From: Merica</div><div id="msg">A little something<br>for Christmas.</div>
+<div class="sheet" id="sheet" style="height:900px"><h2>Unwrap a longer<br>morning.</h2><div class="rows"><div class="r"><span>Book direct</span><b><span class="n2">10%</span> off</b></div><div class="r"><span>Check-out</span><b><span class="n2">2:30 PM</span>, no late fee</b></div><div class="r"><span>Stays of 2+ nights</span><b>December 18 to 27</b></div></div><img class="lg" src="logo.png"></div>
+<script>const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), cl=x=>Math.max(0,Math.min(1,x));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+window.warm=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));await new Promise(r=>setTimeout(r,1500));};
+const OPEN=2.6,END=8.8,DUR=13.2;const ps=[...document.querySelectorAll('#cap p')];
+function render(T){bg.style.transform=`scale(${1.03+0.05*cl((T-OPEN)/(DUR-OPEN))})`;
+ const u=ease((T-OPEN+0.7)/0.6),o=ease((T-OPEN)/1.0);
+ tag.style.transform=`rotate(${8+Math.sin(T*2.2)*6}deg) translateY(${u*1400}px)`;msg.style.opacity=ease((T-0.3)/0.5)*(1-ease((T-OPEN+0.6)/0.4));
+ bg2.setAttribute('transform',`translate(540,830) scale(${1+0.03*Math.sin(T*3)-u}) rotate(${u*40})`);bow.style.opacity=1-u;
+ rh.style.transform=`translateX(${u*1300}px)`;rv.style.transform=`translateY(${u*2100}px)`;
+ pl.style.transform=`translateX(${-o*700}px) rotate(${-o*8}deg)`;pr.style.transform=`translateX(${o*700}px) rotate(${o*8}deg)`;
+ const h=ease((T-OPEN-0.7)/0.6);cap.querySelector('h1').style.opacity=h;cap.querySelector('h1').style.transform=`translateY(${(1-h)*24}px)`;
+ ps.forEach((e,i)=>{const a=ease((T-OPEN-1.8-i*1.2)/0.5);e.style.opacity=a});
+ const e=ease((T-END)/0.7);sheet.style.transform=`translateY(${(1-e)*1000}px)`;cap.style.opacity=1-e;
+ [...sheet.querySelectorAll('.r')].forEach((r,i)=>r.style.opacity=ease((T-END-0.6-i*0.28)/0.5));}
+window.render=render;window.DUR=DUR;</script></body></html>

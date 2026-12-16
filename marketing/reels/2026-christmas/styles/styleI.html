@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:70px 70px 0 0;color:#012A4D;padding:70px 90px 0;box-shadow:0 -30px 80px rgba(0,0,0,.3)}
+.sheet h2{font:700 80px/1.1 Merri}
+.sheet .r{display:flex;justify-content:space-between;padding:28px 0;border-top:2px solid #dde3ea;font:400 41px Rubik}.sheet .rows{margin-top:40px}
+.sheet .r:last-child{border-bottom:2px solid #dde3ea}.sheet b{font-weight:500}.n2{color:#DA2E34}
+.sheet .lg{position:absolute;bottom:64px;left:50%;width:380px;margin-left:-190px}
+
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2);font-weight:700}
+
+body{background:#0c1d33;color:#fff}
+#tp{position:absolute;left:0;right:0;top:0;height:560px;background:url(lobby.jpg) 50% 45%/cover}
+#tg{position:absolute;left:0;right:0;top:0;height:562px;background:linear-gradient(180deg,rgba(12,29,51,.25),rgba(12,29,51,.2) 55%,#0c1d33 100%)}
+#hd{position:absolute;left:70px;right:70px;top:470px;display:flex;justify-content:space-between;align-items:flex-end}
+#hd h1{font:700 72px/1.05 Merri;white-space:nowrap}#hd span{font:500 38px Rubik;color:#9fb4cc;white-space:nowrap}
+#rows{position:absolute;left:70px;right:70px;top:640px}
+.rw{display:flex;align-items:center;height:104px;border-top:2px solid rgba(255,255,255,.14);font:500 46px Rubik}
+.rw .nm{flex:1}.rw .rm{width:240px;white-space:nowrap;color:#9fb4cc;font-weight:400}.rw .st{width:300px;text-align:right}
+.rw .st b{display:inline-block;font-weight:500;padding:8px 22px;border-radius:12px;background:rgba(255,255,255,.1);color:#c9d6e6}
+.rw .st b.in{background:#1f9d5b;color:#fff}
+#foot{position:absolute;left:70px;right:70px;top:1610px;font:400 44px/1.35 Rubik;color:#dbe6f2}
+</style></head><body><div id="tp"></div><div id="tg"></div>
+<div id="hd"><h1>Tonight's arrivals</h1><span>December 24</span></div><div id="rows"></div>
+<div id="foot">Nine check-ins and a sleigh in the lot.<br>Pets are welcome, $25 per pet, per night.</div>
+<div class="sheet" id="sheet" style="height:900px"><h2>Room for you too.</h2><div class="rows"><div class="r"><span>Book direct</span><b><span class="n2">10%</span> off</b></div><div class="r"><span>Check-out</span><b><span class="n2">2:30 PM</span>, no late fee</b></div><div class="r"><span>Stays of 2+ nights</span><b>December 18 to 27</b></div></div><img class="lg" src="logo.png"></div>
+<script>const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), cl=x=>Math.max(0,Math.min(1,x));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+window.warm=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));await new Promise(r=>setTimeout(r,1500));};
+const N=['S. Claus','Dasher','Dancer','Prancer','Vixen','Comet','Cupid','Donner','Blitzen'];
+N.forEach((n,i)=>rows.insertAdjacentHTML('beforeend',`<div class="rw"><span class="nm">${n}</span><span class="rm">Room ${101+i}</span><span class="st"><b>Due in</b></span></div>`));
+const R=[...document.querySelectorAll('.rw')],T0=1.4,STEP=0.62,END=9.6,DUR=13.6;
+function render(T){tp.style.transform=`scale(${1.02+0.04*cl(T/DUR)})`;
+ R.forEach((r,i)=>{const a=ease((T-0.3-i*0.07)/0.4);r.style.opacity=a;const t=(T-T0-i*STEP)/0.36;const b=r.querySelector('b');
+  if(t>0.5){b.textContent='Checked in';b.className='in'}else{b.textContent='Due in';b.className=''}
+  const k=t<=0||t>=1?1:Math.abs(1-2*t);b.style.transform=`scaleY(${k})`;});
+ const f=ease((T-T0-9*STEP-0.2)/0.6);foot.style.opacity=f;
+ const e=ease((T-END)/0.7);sheet.style.transform=`translateY(${(1-e)*1000}px)`;
+ [...sheet.querySelectorAll('.r')].forEach((r,i)=>r.style.opacity=ease((T-END-0.6-i*0.28)/0.5));}
+window.render=render;window.DUR=DUR;</script></body></html>

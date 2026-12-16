@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:70px 70px 0 0;color:#012A4D;padding:70px 90px 0;box-shadow:0 -30px 80px rgba(0,0,0,.3)}
+.sheet h2{font:700 80px/1.1 Merri}
+.sheet .r{display:flex;justify-content:space-between;padding:28px 0;border-top:2px solid #dde3ea;font:400 41px Rubik}.sheet .rows{margin-top:40px}
+.sheet .r:last-child{border-bottom:2px solid #dde3ea}.sheet b{font-weight:500}.n2{color:#DA2E34}
+.sheet .lg{position:absolute;bottom:64px;left:50%;width:380px;margin-left:-190px}
+
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2);font-weight:700}
+
+body{background:#1a1a1a}
+#pg{position:absolute;inset:0;background:#f3eee2;color:#1c1b19;padding:70px 64px;transform-origin:50% 50%}
+#mast{text-align:center;font:700 104px/1 Merri;letter-spacing:-1px;padding-bottom:22px;border-bottom:8px double #1c1b19}
+#dl{display:flex;justify-content:space-between;font:500 30px Rubik;padding:16px 4px;border-bottom:2px solid #1c1b19}
+#hl{font:700 96px/1.04 Merri;margin-top:34px;letter-spacing:-2px}
+#dk{font:400 38px/1.3 Rubik;margin-top:18px;color:#3b3a36}
+#pic{margin-top:30px;height:470px;position:relative;overflow:hidden}
+#pic div{position:absolute;inset:0;background:url(sunset.jpg) 50% 62%/cover}
+#pc{font:400 28px Rubik;color:#55534d;margin-top:10px}
+#cols{display:flex;gap:30px;margin-top:30px;border-top:2px solid #1c1b19;padding-top:26px}
+.c{flex:1;position:relative;padding:8px}.c+.c{border-left:2px solid #c9c2b2;padding-left:30px}
+.c h3{font:700 38px/1.12 Merri}.c p{font:400 30px/1.32 Rubik;margin-top:14px;color:#2c2b28}
+.c i{position:absolute;inset:0;background:#DA2E34;opacity:0;border-radius:6px;mix-blend-mode:multiply}
+#ft{position:absolute;left:64px;right:64px;bottom:60px;border-top:8px double #1c1b19;padding-top:26px;display:flex;justify-content:space-between;align-items:center}
+#ft div{font:500 31px/1.3 Rubik;white-space:nowrap}#ft b{font:700 40px Merri;display:block}#ft img{width:270px}
+</style></head><body><div id="pg"><div id="mast">The Merica Times</div><div id="dl"><span>Wills Point, Texas</span><span>Christmas edition, 2026</span></div>
+<div id="hl">Santa books direct, saves 10%</div><div id="dk">North Pole traveler picks Merica Inn &amp; Suites for December 24.</div>
+<div id="pic"><div></div></div><div id="pc">The Merica Inn &amp; Suites entrance at dusk. Sleigh not pictured.</div>
+<div id="cols"><div class="c"><i></i><h3>Sleigh parking confirmed</h3><p>Parking is free, with room for trucks and trailers.</p></div><div class="c"><i></i><h3>Breakfast served hot</h3><p>Free every morning, 6&nbsp;AM to 9&nbsp;AM.</p></div><div class="c"><i></i><h3>Reindeer to sleep in</h3><p>Check-out is 2:30&nbsp;PM, with no late fee.</p></div></div>
+<div id="ft"><div><b>10% off when you book direct</b>Stays of 2+ nights, December 18 to 27</div><img src="logo.png"></div></div>
+<script>const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), cl=x=>Math.max(0,Math.min(1,x));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+window.warm=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));await new Promise(r=>setTimeout(r,1500));};
+const DUR=12.5;const pd=document.querySelector('#pic div'),cs=[...document.querySelectorAll('.c')];
+function render(T){const s=ease(T/1.0);pg.style.transform=`rotate(${(1-s)*-540}deg) scale(${0.05+0.95*s+0.02*cl((T-1)/DUR)})`;
+ const g=1-ease((T-9.3)/1.2);pd.style.filter=`grayscale(${g}) contrast(${1+0.15*g})`;pd.style.transform=`scale(${1.02+0.05*cl(T/DUR)})`;
+ cs.forEach((c,i)=>{const t=T-3.2-i*1.9;const a=cl(t/0.3)*(1-cl((t-1.6)/0.3));c.querySelector('i').style.opacity=0.16*a;c.style.transform=`scale(${1+0.03*a})`});
+ const f=cl((T-9.3)/0.4);ft.style.transform=`scale(${1+0.02*Math.sin(cl((T-9.3)/1.2)*Math.PI)})`;}
+window.render=render;window.DUR=DUR;</script></body></html>
