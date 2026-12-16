@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif}
+
+body{background:#000;color:#fff}
+.ph{position:absolute;inset:0;background-size:cover;opacity:0}
+#grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82) 100%)}
+#logo{position:absolute;top:90px;left:50%;width:340px;margin-left:-170px}
+.cap{position:absolute;left:80px;right:80px;bottom:190px;opacity:0}
+.cap .w{font:500 36px Rubik;opacity:.75;margin-bottom:10px}
+.cap .l{font:700 70px/1.16 Merri;margin-bottom:38px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.cap .l2{font:400 54px/1.25 Rubik}
+#dim{position:absolute;inset:0;background:rgba(3,14,28,.72);opacity:0}
+#end{position:absolute;left:90px;right:90px;top:520px;opacity:0}
+#end h2{font:700 88px/1.12 Merri}
+#end .r{display:flex;justify-content:space-between;padding:32px 0;border-top:2px solid rgba(255,255,255,.3);font:400 44px Rubik}
+#end .rows{margin-top:70px}#end .r:last-child{border-bottom:2px solid rgba(255,255,255,.3)}#end b{font-weight:500}
+</style></head><body><div id="phs"></div><div id="grad"></div><div id="dim"></div><div id="caps"></div>
+<div id="end"><h2>Santa's deal,<br>now yours.</h2><div class="rows"><div class="r"><span>Book direct</span><b>10% off</b></div><div class="r"><span>Check-out</span><b>2:30 PM, no late fee</b></div><div class="r"><span>Stays of 2+ nights</span><b>December 18 to 27</b></div></div></div>
+<img id="logo" src="logo_white.png"><script>const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), cl=x=>Math.max(0,Math.min(1,x));
+window.warm=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));await new Promise(r=>setTimeout(r,1500));};
+
+const S=[['night.jpg','50% 40%',"Got a room for December&nbsp;24?","We do. Welcome to Merica."],
+['sunset.jpg','50% 60%',"I'm bringing a sleigh and nine reindeer.","Truck and trailer parking is free. The sleigh fits."],
+['breakfast.jpg','55% 50%',"Is there breakfast?","Hot and free, 6&nbsp;AM to 9&nbsp;AM."],
+['beds.jpg','50% 50%',"Long night. Can I sleep in?","Check out at 2:30&nbsp;PM. No late fee."],
+['lobby.jpg','50% 50%',"Booked. See you on the 24th.","Merry Christmas, Santa."]];
+const LEN=2.7,END=S.length*LEN,DUR=END+4,X=0.7;
+S.forEach(s=>{phs.insertAdjacentHTML('beforeend',`<div class="ph" style="background-image:url(${s[0]});background-position:${s[1]}"></div>`);
+caps.insertAdjacentHTML('beforeend',`<div class="cap"><div class="w">Santa</div><div class="l">${s[2]}</div><div class="w">Front desk</div><div class="l2">${s[3]}</div></div>`)});
+phs.insertAdjacentHTML('beforeend',`<div class="ph" style="background-image:url(night.jpg);background-position:50% 40%"></div>`);
+function render(T){[...phs.children].forEach((p,i)=>{const t0=i*LEN,e=i==S.length;const a=e?cl((T-END)/X):cl((T-t0+(i==0?1:0))/X)*(1-cl((T-t0-LEN)/X));p.style.opacity=a;
+ const k=cl((T-t0)/(LEN+X+(e?4:0)));const dir=i%2?-1:1;p.style.transform=`scale(${1.06+0.05*k}) translateX(${dir*(k-0.5)*20}px)`});
+ [...caps.children].forEach((c,i)=>{const t=T-i*LEN;const out=1-cl((t-LEN+0.3)/0.3);c.style.opacity=out*(t>0?1:0);
+  const [w1,l1,w2,l2]=c.children;const a=ease((t-0.2)/0.4),b=ease((t-1.2)/0.4);w1.style.opacity=.75*a;l1.style.opacity=a;l1.style.transform=`translateY(${(1-a)*20}px)`;w2.style.opacity=.75*b;l2.style.opacity=b;l2.style.transform=`translateY(${(1-b)*20}px)`});
+ const e=ease((T-END)/0.7);dim.style.opacity=e;end.style.opacity=e;grad.style.opacity=1-e;
+ end.querySelector('h2').style.transform=`translateY(${(1-ease((T-END-0.2)/0.7))*30}px)`;[...end.querySelectorAll('.r')].forEach((r,i)=>r.style.opacity=ease((T-END-0.7-i*0.3)/0.5));}
+window.render=render;window.DUR=DUR;</script></body></html>

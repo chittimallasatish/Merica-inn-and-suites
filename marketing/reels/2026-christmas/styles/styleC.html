@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif}
+
+body{background:#143a2d;color:#012A4D}
+#tex{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.10),rgba(0,0,0,.22) 85%)}
+.pol{position:absolute;background:#fff;padding:22px 22px 80px;box-shadow:0 22px 50px rgba(0,0,0,.4)}
+.pol div{width:100%;height:100%;background-size:cover}
+#p1{left:70px;top:120px;width:470px;height:540px}#p1 div{background-image:url(night.jpg);background-position:50% 35%}
+#p2{right:70px;top:170px;width:470px;height:540px}#p2 div{background-image:url(breakfast.jpg);background-position:55% 50%}
+#paper{position:absolute;left:70px;right:70px;top:620px;height:1100px;background:#fbf8f0;box-shadow:0 30px 70px rgba(0,0,0,.42);padding:90px 56px}
+#paper .ln{font:700 70px/1.65 Caveat;color:#1b2a55;white-space:nowrap}
+#paper .sig{text-align:right;font-size:104px;margin-top:20px}
+#reply{position:absolute;left:70px;right:70px;top:620px;height:1100px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.42);padding:80px 76px;border-radius:8px}
+#reply h2{font:700 74px/1.12 Merri}
+#reply .r{display:flex;justify-content:space-between;padding:27px 0;border-top:2px solid #dde3ea;font:400 39px Rubik}#reply .rows{margin-top:40px}
+#reply .r:last-child{border-bottom:2px solid #dde3ea}#reply b{font-weight:500}#reply .n2{color:#DA2E34}
+#reply p{font:400 32px Rubik;color:#5B6B7C;margin-top:26px}#reply img{position:absolute;bottom:64px;left:50%;width:360px;margin-left:-180px}
+</style></head><body><div id="tex"></div>
+<div class="pol" id="p1"><div></div></div><div class="pol" id="p2"><div></div></div>
+<div id="paper"><div class="ln">Dear Merica,</div><div class="ln">I need a room for December 24.</div><div class="ln">Parking for one sleigh.</div><div class="ln">A hot breakfast.</div><div class="ln">And a late check-out, please.</div><div class="ln sig">Santa</div></div>
+<div id="reply"><h2>Dear Santa,<br>it's all here.</h2><div class="rows">
+<div class="r"><span>Parking</span><b>Free, trailers too</b></div><div class="r"><span>Hot breakfast</span><b>Free, 6 AM to 9 AM</b></div><div class="r"><span>Check-out</span><b><span class="n2">2:30 PM</span>, no late fee</b></div><div class="r"><span>Book direct</span><b><span class="n2">10%</span> off</b></div></div>
+<p>Stays of 2 nights or more, December 18 to 27.</p><img src="logo.png"></div><script>const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), cl=x=>Math.max(0,Math.min(1,x));
+window.warm=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));await new Promise(r=>setTimeout(r,1500));};
+
+const L=[...document.querySelectorAll('.ln')];const T0=1.0,STEP=1.2,W=0.95,END=T0+L.length*STEP+0.7,DUR=END+4.3;
+function render(T){const a1=ease((T-0.1)/0.6),a2=ease((T-0.3)/0.6);
+ p1.style.transform=`translateY(${(1-a1)*-80}px) rotate(${-5+0.6*Math.sin(T*0.5)}deg)`;p1.style.opacity=a1;
+ p2.style.transform=`translateY(${(1-a2)*-80}px) rotate(${4+0.6*Math.sin(T*0.5+1)}deg)`;p2.style.opacity=a2;
+ const pa=ease((T-0.4)/0.7);paper.style.opacity=pa;const e=ease((T-END)/0.8);
+ paper.style.transform=`translateY(${(1-pa)*120}px) rotate(${-1.2-e*3}deg) translateX(${-e*40}px)`;
+ L.forEach((l,i)=>{const k=cl((T-T0-i*STEP)/W);const sig=i==L.length-1;l.style.clipPath=sig?`inset(-20% 0 -20% ${ (1-k)*0+ 0}%)`:`inset(-20% ${(1-k)*100}% -20% 0)`;if(sig){l.style.opacity=k>0?1:0;l.style.clipPath=`inset(-20% ${(1-k)*38}% -20% 0)`;}});
+ reply.style.opacity=e>0?1:0;reply.style.transform=`translateY(${(1-e)*1400}px) rotate(${(1-e)*4+1}deg)`;
+ [...reply.querySelectorAll('.r')].forEach((r,i)=>r.style.opacity=ease((T-END-0.7-i*0.28)/0.5));reply.querySelector('p').style.opacity=ease((T-END-2.0)/0.5);}
+window.render=render;window.DUR=DUR;</script></body></html>

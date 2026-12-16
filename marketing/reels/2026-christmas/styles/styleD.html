@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:70px 70px 0 0;color:#012A4D;padding:70px 90px 0;box-shadow:0 -30px 80px rgba(0,0,0,.3)}
+.sheet h2{font:700 80px/1.1 Merri}
+.sheet .r{display:flex;justify-content:space-between;padding:28px 0;border-top:2px solid #dde3ea;font:400 41px Rubik}.sheet .rows{margin-top:40px}
+.sheet .r:last-child{border-bottom:2px solid #dde3ea}.sheet b{font-weight:500}.n2{color:#DA2E34}
+.sheet .lg{position:absolute;bottom:64px;left:50%;width:380px;margin-left:-190px}
+
+body{background:#0a1226;color:#fff}
+#bg{position:absolute;inset:-30px;background:url(sunset.jpg) 50% 100%/cover}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,30,.55) 0%,rgba(6,10,30,.05) 35%,rgba(6,10,30,0) 55%,rgba(6,10,30,.85) 100%)}
+#moon{position:absolute;left:600px;top:300px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffdf2,#f6ecc6 70%,#eadb9f);box-shadow:0 0 140px 30px rgba(255,244,200,.45)}
+#team{position:absolute;left:0;top:0}
+#cap{position:absolute;left:80px;right:80px;bottom:200px}
+#cap h1{font:700 80px/1.14 Merri;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+#cap p{font:400 50px/1.5 Rubik;margin-top:6px}#cap .ls{margin-top:30px}
+#snow,#lights{position:absolute;inset:0}
+</style></head><body><div id="bg"></div><div id="sh"></div><div id="moon"></div>
+<svg id="team" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="tg" fill="#0b1230" stroke="#0b1230" stroke-linecap="round" stroke-linejoin="round"></g></svg>
+<svg id="lights" viewBox="0 0 1080 1920"></svg><canvas id="snow" width="1080" height="1920"></canvas>
+<div id="cap"><h1>Santa's stopping in Wills&nbsp;Point.</h1><div class="ls"><p>Sleigh parking is free. Trucks and trailers too.</p><p>Hot breakfast is free, 6&nbsp;AM to 9&nbsp;AM.</p><p>Check-out is 2:30&nbsp;PM.</p></div></div>
+<div class="sheet" id="sheet" style="height:900px"><h2>Park here.<br>Sleep in.</h2><div class="rows"><div class="r"><span>Book direct</span><b><span class="n2">10%</span> off</b></div><div class="r"><span>Check-out</span><b><span class="n2">2:30 PM</span>, no late fee</b></div><div class="r"><span>Stays of 2+ nights</span><b>December 18 to 27</b></div></div><img class="lg" src="logo.png"></div>
+<script>const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), cl=x=>Math.max(0,Math.min(1,x));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+window.warm=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));await new Promise(r=>setTimeout(r,1500));};
+
+function deer(x,y){return `<g transform="translate(${x},${y})"><ellipse cx="0" cy="0" rx="50" ry="22" transform="rotate(-8)" stroke="none"/>
+<path d="M34 -8 L58 -46" stroke-width="22" fill="none"/><ellipse cx="72" cy="-52" rx="21" ry="12" transform="rotate(14 72 -52)" stroke="none"/>
+<ellipse cx="52" cy="-64" rx="11" ry="4.5" transform="rotate(-40 52 -64)" stroke="none"/>
+<path d="M58 -60 L48 -100 M53 -82 L36 -94 M50 -92 L60 -108 M64 -60 L76 -96 M71 -80 L86 -90" stroke-width="5" fill="none"/>
+<ellipse cx="-50" cy="-10" rx="10" ry="6" stroke="none"/>
+<g class="fl" fill="none" stroke-width="9"><path d="M30 8 L62 30 L90 22"/><path d="M22 12 L50 40 L76 40"/></g>
+<g class="bl" fill="none" stroke-width="9"><path d="M-34 8 L-66 28 L-96 22"/><path d="M-26 12 L-56 40 L-84 44"/></g></g>`}
+const sl=`<g><path d="M-74 -8 C-74 -48 -44 -50 -42 -20 L40 -20 C60 -20 70 -34 70 -54 C90 -40 88 12 50 24 L-52 24 C-66 24 -74 10 -74 -8Z" stroke="none"/>
+<path d="M-86 44 L52 44 C84 44 96 24 90 6" fill="none" stroke-width="7"/><path d="M-40 24 L-40 44 M30 24 L30 44" stroke-width="6"/>
+<circle cx="-48" cy="-46" r="32" stroke="none"/><ellipse cx="2" cy="-42" rx="27" ry="32" stroke="none"/><circle cx="8" cy="-82" r="16" stroke="none"/>
+<path d="M-8 -88 L24 -92 L-24 -118 Z" stroke-width="4"/><circle cx="-26" cy="-120" r="7" stroke="none"/><path d="M12 -48 L50 -40" stroke-width="11" fill="none"/>
+<path d="M50 -40 L640 -150" stroke-width="2.5" fill="none"/></g>`;
+tg.innerHTML=sl+deer(250,-60)+deer(440,-98)+deer(630,-136);
+// string lights
+const cols=['#ff5a4f','#ffd36b','#5fd08a','#7fb6ff'];let L='';const bulbs=[];
+[[-30,70,540,210,1110,70]].forEach(s=>{L+=`<path d="M${s[0]} ${s[1]} Q${s[2]} ${s[3]} ${s[4]} ${s[5]}" stroke="#141a2e" stroke-width="5" fill="none"/>`;
+ for(let i=1;i<12;i++){const t=i/12,u=1-t;const x=u*u*s[0]+2*u*t*s[2]+t*t*s[4],y=u*u*s[1]+2*u*t*s[3]+t*t*s[5];const c=cols[i%4];
+ L+=`<circle class="gl" cx="${x}" cy="${y+26}" r="34" fill="${c}" opacity=".3"/><rect x="${x-6}" y="${y-2}" width="12" height="12" rx="2" fill="#141a2e"/><ellipse class="bb" cx="${x}" cy="${y+26}" rx="11" ry="16" fill="${c}"/>`;}});
+lights.innerHTML=L;const gl=[...lights.querySelectorAll('.gl')];
+const fl=[];for(let i=0;i<90;i++)fl.push({x:rnd()*1080,y:rnd()*1920,r:1.5+rnd()*4,v:40+rnd()*70,w:rnd()*6.28,a:.3+rnd()*.5});const sn=snow.getContext('2d');
+const END=8.6,DUR=13;const ps=[...document.querySelectorAll('#cap p')];
+function render(T){bg.style.transform=`scale(${1.02+0.04*cl(T/DUR)})`;
+ const p=cl((T-0.6)/7.4);const x=-900+p*2300,y=760-250*Math.sin(Math.PI*(0.1+0.8*p));const tilt=-12+ -6*Math.cos(Math.PI*p);
+ tg.setAttribute('transform',`translate(${x},${y}) rotate(${tilt}) scale(1.0)`);
+ const g=Math.sin(T*7)*13;document.querySelectorAll('.fl').forEach(e=>e.setAttribute('transform',`rotate(${g} 26 10)`));document.querySelectorAll('.bl').forEach(e=>e.setAttribute('transform',`rotate(${-g} -30 10)`));
+ gl.forEach((e,i)=>e.setAttribute('opacity',0.22+0.2*(0.5+0.5*Math.sin(T*2.2+i*1.7))));
+ const h=ease((T-0.3)/0.6);cap.querySelector('h1').style.opacity=h;cap.querySelector('h1').style.transform=`translateY(${(1-h)*24}px)`;
+ ps.forEach((e,i)=>{const a=ease((T-2.4-i*1.6)/0.5);e.style.opacity=a;e.style.transform=`translateY(${(1-a)*18}px)`});
+ const e=ease((T-END)/0.7);sheet.style.transform=`translateY(${(1-e)*1000}px)`;cap.style.opacity=1-e;
+ [...sheet.querySelectorAll('.r')].forEach((r,i)=>r.style.opacity=ease((T-END-0.6-i*0.28)/0.5));
+ sn.clearRect(0,0,1080,1920);sn.fillStyle='#fff';for(const s of fl){sn.globalAlpha=s.a;sn.beginPath();sn.arc(s.x+Math.sin(s.w+T)*18,(s.y+s.v*T)%1940-10,s.r,0,6.3);sn.fill();}}
+window.render=render;window.DUR=DUR;</script></body></html>

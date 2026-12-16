@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:70px 70px 0 0;color:#012A4D;padding:70px 90px 0;box-shadow:0 -30px 80px rgba(0,0,0,.3)}
+.sheet h2{font:700 80px/1.1 Merri}
+.sheet .r{display:flex;justify-content:space-between;padding:28px 0;border-top:2px solid #dde3ea;font:400 41px Rubik}.sheet .rows{margin-top:40px}
+.sheet .r:last-child{border-bottom:2px solid #dde3ea}.sheet b{font-weight:500}.n2{color:#DA2E34}
+.sheet .lg{position:absolute;bottom:64px;left:50%;width:380px;margin-left:-190px}
+
+body{background:radial-gradient(ellipse at 50% 30%,#b41f2a,#7d0f18 90%);color:#fff}
+#gar{position:absolute;left:0;top:0}
+.orn{position:absolute;top:60px;width:270px;margin-left:-135px;transform-origin:50% 0}
+.orn .st{width:3px;background:#e9c877;margin:0 auto}
+.orn .cp{width:54px;height:30px;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#b98c2f,#f6dc94,#b98c2f);margin:0 auto -8px;position:relative;z-index:2}
+.orn .ball{width:270px;height:270px;border-radius:50%;background-size:cover;border:9px solid #f0d58a;box-shadow:0 24px 50px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.orn .ball:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.5),rgba(255,255,255,0) 38%),radial-gradient(circle at 60% 110%,rgba(0,0,0,.35),rgba(0,0,0,0) 55%)}
+.lab{position:absolute;width:320px;margin-left:-160px;text-align:center;font:500 35px/1.2 Rubik}
+#hd{position:absolute;left:0;right:0;top:1170px;text-align:center}
+#hd h1{font:700 96px/1.1 Merri}#hd p{font:400 44px Rubik;margin-top:18px;opacity:.9}
+#santa{position:absolute;right:90px;top:-178px;width:270px}
+</style></head><body>
+<div id="orns"></div><svg id="gar" width="1080" height="330" viewBox="0 0 1080 330"></svg>
+<div id="hd"><h1>All the trimmings.</h1><p>Christmas at Merica Inn &amp; Suites</p></div>
+<div class="sheet" id="sheet" style="height:820px">
+<svg id="santa" viewBox="0 0 270 190"><ellipse cx="135" cy="200" rx="92" ry="50" fill="#fff"/><ellipse cx="135" cy="150" rx="72" ry="52" fill="#f2c4a0"/>
+<path d="M54 118 Q62 30 140 26 Q200 26 224 78 L212 118 Z" fill="#DA2E34"/><path d="M186 40 Q246 50 244 104" fill="none" stroke="#DA2E34" stroke-width="30" stroke-linecap="round"/><circle cx="244" cy="110" r="18" fill="#fff"/>
+<rect x="42" y="100" width="186" height="34" rx="17" fill="#fff"/>
+<circle cx="108" cy="152" r="6.5" fill="#1b2a55"/><circle cx="162" cy="152" r="6.5" fill="#1b2a55"/><circle cx="90" cy="170" r="13" fill="#e88f86" opacity=".65"/><circle cx="180" cy="170" r="13" fill="#e88f86" opacity=".65"/>
+<ellipse cx="113" cy="186" rx="27" ry="12" transform="rotate(-12 113 186)" fill="#fff"/><ellipse cx="157" cy="186" rx="27" ry="12" transform="rotate(12 157 186)" fill="#fff"/><circle cx="135" cy="172" r="12" fill="#e9a58c"/>
+<rect x="6" y="160" width="52" height="34" rx="16" fill="#DA2E34"/><rect x="212" y="160" width="52" height="34" rx="16" fill="#DA2E34"/></svg>
+<h2>Merry Christmas<br>from Merica.</h2><div class="rows"><div class="r"><span>Book direct</span><b><span class="n2">10%</span> off</b></div><div class="r"><span>Check-out</span><b><span class="n2">2:30 PM</span>, no late fee</b></div><div class="r"><span>Stays of 2+ nights</span><b>December 18 to 27</b></div></div><img class="lg" src="logo.png"></div>
+<script>const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), cl=x=>Math.max(0,Math.min(1,x));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+window.warm=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));await new Promise(r=>setTimeout(r,1500));};
+
+let G='';const gy=x=>70+70*Math.sin(Math.PI*x/1080);const gs=['#0f3d27','#17502f','#1f6a3e','#2a8250','#124a2c'];
+for(let i=0;i<300;i++){const x=-20+rnd()*1120,y=gy(x)+(rnd()-.5)*70;const a0=rnd()*6.28;for(let k=0;k<5;k++){const a=a0+(k-2)*0.28,l=46+rnd()*46;G+=`<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*l}" y2="${y+Math.sin(a)*l*0.8}" stroke="${gs[(i+k)%5]}" stroke-width="5" stroke-linecap="round"/>`;}}
+for(let i=0;i<16;i++){const x=30+i*68+rnd()*20,y=gy(x)+(rnd()-.5)*50;G+=`<circle class="tw" cx="${x}" cy="${y}" r="20" fill="#ffe7a0" opacity=".25"/><circle cx="${x}" cy="${y}" r="7" fill="#fff3c4"/>`;}
+gar.innerHTML=G;const tw=[...gar.querySelectorAll('.tw')];
+const O=[[190,210,'breakfast.jpg','55% 50%','Free hot breakfast'],[540,470,'sunset.jpg','50% 62%','Truck and trailer parking'],[890,250,'beds.jpg','50% 55%','2:30 PM check-out']];
+O.forEach(o=>{orns.insertAdjacentHTML('beforeend',`<div class="orn" style="left:${o[0]}px"><div class="st" style="height:${o[1]}px"></div><div class="cp"></div><div class="ball" style="background-image:url(${o[2]});background-position:${o[3]}"></div></div><div class="lab" style="left:${o[0]}px;top:${60+o[1]+22+270+26}px">${o[4]}</div>`)});
+const os=[...document.querySelectorAll('.orn')],ls=[...document.querySelectorAll('.lab')];
+const END=8.0,DUR=12.6;
+function render(T){tw.forEach((e,i)=>e.setAttribute('opacity',0.15+0.25*(0.5+0.5*Math.sin(T*2.4+i*2.1))));
+ os.forEach((o,i)=>{const t=T-0.5-i*1.5;const d=ease(t/0.8);const sw=t>0?Math.sin(t*2.6)*(5*Math.exp(-t*0.6)+1.2):0;o.style.transform=`translateY(${(1-d)*-1100}px) rotate(${sw}deg)`;
+  const a=ease((t-0.9)/0.5);ls[i].style.opacity=a*(1-ease((T-END)/0.4));});
+ const h=ease((T-5.2)/0.6);hd.style.opacity=h*(1-ease((T-END+0.1)/0.4));hd.style.transform=`translateY(${(1-h)*26}px)`;
+ const e=ease((T-END)/0.7);sheet.style.transform=`translateY(${(1-e)*900}px)`;
+ const s=ease((T-END-0.9)/0.6);santa.style.transform=`translateY(${(1-s)*190+Math.sin(T*3)*4*s}px) rotate(${Math.sin(T*2)*2*s}deg)`;
+ [...sheet.querySelectorAll('.r')].forEach((r,i)=>r.style.opacity=ease((T-END-0.6-i*0.28)/0.5));}
+window.render=render;window.DUR=DUR;</script></body></html>

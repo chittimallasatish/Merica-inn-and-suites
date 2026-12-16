@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Caveat;src:url(caveat-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif}
+
+body{background:#000;color:#fff}
+#bg{position:absolute;inset:-40px;background:url(sunset.jpg) 50% 70%/cover}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,28,.55),rgba(3,14,28,.25) 40%,rgba(3,14,28,.55))}
+#date{position:absolute;top:150px;width:100%;text-align:center;font:500 46px Rubik;opacity:.92}
+#time{position:absolute;top:200px;width:100%;text-align:center;font:500 230px/1.1 Rubik;letter-spacing:-4px}
+.n{position:absolute;left:44px;right:44px;top:560px;min-height:190px;border-radius:46px;background:rgba(244,246,249,.93);color:#012A4D;padding:30px 34px;display:flex;gap:28px;align-items:center;box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:0}
+.n .av{flex:none;width:104px;height:104px;border-radius:26px;background:#DA2E34;color:#fff;font:700 62px/104px Merri;text-align:center}
+.n .tt{display:flex;justify-content:space-between;font:500 36px Rubik}.n .tt span{font-weight:400;color:#5B6B7C;font-size:30px}
+.n .tx{font:400 39px/1.25 Rubik;margin-top:6px}
+#sheet{position:absolute;left:0;right:0;bottom:0;height:1130px;background:#fff;border-radius:70px 70px 0 0;color:#012A4D;padding:80px 90px 0;box-shadow:0 -30px 80px rgba(0,0,0,.3)}
+#sheet h2{font:700 84px/1.1 Merri}
+#sheet .r{display:flex;justify-content:space-between;padding:29px 0;border-top:2px solid #dde3ea;font:400 41px Rubik}#sheet .rows{margin-top:46px}
+#sheet .r:last-child{border-bottom:2px solid #dde3ea}#sheet b{font-weight:500}#sheet .n2{color:#DA2E34}
+#sheet p{font:400 34px Rubik;color:#5B6B7C;margin-top:30px}
+#sheet img{position:absolute;bottom:70px;left:50%;width:380px;margin-left:-190px}
+</style></head><body><div id="bg"></div><div id="sh"></div><div id="date">Wednesday, December 16</div><div id="time">9:41</div><div id="ns"></div>
+<div id="sheet"><h2>Yes to all four,<br>Santa.</h2><div class="rows">
+<div class="r"><span>Parking</span><b>Free, trailers too</b></div><div class="r"><span>Hot breakfast</span><b>Free, 6 AM to 9 AM</b></div><div class="r"><span>Check-out</span><b><span class="n2">2:30 PM</span>, no late fee</b></div><div class="r"><span>Book direct</span><b><span class="n2">10%</span> off</b></div></div>
+<p>Stays of 2 nights or more, December 18 to 27.</p><img src="logo.png"></div><script>const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), cl=x=>Math.max(0,Math.min(1,x));
+window.warm=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));await new Promise(r=>setTimeout(r,1500));};
+
+const M=["Got a room for December 24?","I'm bringing a sleigh and nine reindeer. Where do I park?","Is breakfast included? The cookies never last.","It's a long night. Can I sleep in?"];
+const T0=0.7,STEP=1.9,END=T0+M.length*STEP+0.6,DUR=END+4.4,H=214;
+M.forEach(m=>ns.insertAdjacentHTML('beforeend',`<div class="n"><div class="av">S</div><div style="flex:1"><div class="tt">Santa<span>now</span></div><div class="tx">${m}</div></div></div>`));
+function render(T){bg.style.transform=`scale(${1.02+0.03*cl(T/DUR)})`;
+ [...ns.children].forEach((n,i)=>{const t=T-T0-i*STEP;const a=ease(t/0.45);let y=0;for(let j=i+1;j<M.length;j++)y+=ease((T-T0-j*STEP)/0.45)*H;
+  const depth=Math.max(0,y/H);n.style.opacity=a;n.style.transform=`translateY(${y+(1-a)*-60}px) scale(${0.96+0.04*a})`;});
+ const e=ease((T-END)/0.7);sheet.style.transform=`translateY(${(1-e)*1200}px)`;
+ [...sheet.querySelectorAll('.r')].forEach((r,i)=>r.style.opacity=ease((T-END-0.6-i*0.28)/0.5));sheet.querySelector('p').style.opacity=ease((T-END-1.9)/0.5);}
+window.render=render;window.DUR=DUR;</script></body></html>
