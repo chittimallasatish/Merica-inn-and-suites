@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#06101c;font-family:Rubik,sans-serif;color:#012A4D}
+#ph{position:absolute;inset:-80px;background:url(photos/Building_night_4k.jpg) 50% 45%/cover;filter:blur(12px) brightness(.55)}
+#hook{position:absolute;left:60px;right:60px;top:130px;z-index:4;color:#fff;font:800 58px/1.15 Merri,sans-serif;text-align:center;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+#card{position:absolute;left:70px;right:70px;top:400px;z-index:5;background:#fff;border-radius:44px;padding:56px 56px 40px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#card .top{display:flex;align-items:center;gap:22px}
+#card .ok{width:84px;height:84px;border-radius:50%;background:#1a8f4c;color:#fff;font:700 54px/84px Rubik;text-align:center}
+#card h3{font:800 54px Merri}
+#card .sub{font:400 34px Rubik;color:#5B6B7C;margin-top:6px}
+#card .row{display:flex;justify-content:space-between;gap:20px;padding:24px 0;border-top:2px solid #dde3ea;font:400 38px Rubik}
+#card .row:first-of-type{margin-top:30px}
+#card .row b{font-weight:700;text-align:right}
+#stamp{position:absolute;left:200px;top:1290px;z-index:6;border:10px solid #DA2E34;color:#DA2E34;border-radius:24px;padding:10px 34px;font:800 92px Merri;transform-origin:50% 50%;opacity:0;background:rgba(255,255,255,.85)}
+#end{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;display:flex;flex-direction:column;align-items:center;padding:0 110px}
+#end .photo{margin-top:150px;width:860px;height:700px;border-radius:62px;background:url(photos/Building_night_4k.jpg) center 60%/cover;position:relative;box-shadow:0 1.4rem 3.6rem rgba(1,42,77,.18)}
+#end h2{font:800 74px/1.12 Merri;margin-top:70px;align-self:flex-start}
+#end .rows{align-self:stretch;margin-top:40px}
+#end .r{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-top:2px solid #dde3ea;font:400 42px Rubik}
+#end .r b{font-weight:700}
+#end img{width:520px;margin-top:70px}
+#snow{position:absolute;inset:0;z-index:8;pointer-events:none}
+</style></head><body>
+<div id="ph"></div>
+<div id="hook">Santa's booking just came in 👀</div>
+<div id="card">
+ <div class="top"><div class="ok">✓</div><div><h3>Booking confirmed</h3><div class="sub">Merica Inn &amp; Suites, Wills Point</div></div></div>
+ <div class="row"><span>Guest</span><b>S. Claus 🎅</b></div>
+ <div class="row"><span>Check-in</span><b>Dec 24</b></div>
+ <div class="row"><span>Check-out</span><b>Dec 25, 2:30 PM</b></div>
+ <div class="row"><span>Parking</span><b>1 sleigh, 9 reindeer</b></div>
+ <div class="row"><span>Breakfast</span><b>Free, 6 AM to 9 AM</b></div>
+ <div class="row"><span>Booked</span><b>Direct, 10% off</b></div>
+</div>
+<div id="stamp">NICE LIST ✓</div>
+<div id="end">
+  <div class="photo"></div>
+  <h2>Book like Santa.<br>Book direct.</h2>
+  <div class="rows">
+    <div class="r"><span>Book direct</span><b>10% off</b></div>
+    <div class="r"><span>Check-out</span><b>2:30 PM, no late fee</b></div>
+    <div class="r" style="border-bottom:2px solid #dde3ea"><span>Stays of 2+ nights</span><b>December 18 to 27</b></div>
+  </div>
+  <img src="photos/Merica-inn-suites-logo.png">
+</div>
+<canvas id="snow" width="1080" height="1920"></canvas>
+<script>
+const DUR=14.5, R0=1.6, STEP=0.85, STAMP=7.2, END=10.4;
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const fl=[];for(let i=0;i<150;i++)fl.push({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*6,v:50+rnd()*110,w:rnd()*6.28,a:.4+rnd()*.5});
+const sn=document.getElementById('snow').getContext('2d');
+const rows=[...document.querySelectorAll('#card .row')];
+const full=rows.map(r=>r.querySelector('b').textContent);
+function render(T){
+  const hk=document.getElementById('hook'); hk.style.opacity=ease(T/0.4); hk.style.transform=`translateY(${(1-ease(T/0.5))*-30}px)`;
+  const cd=document.getElementById('card'); const c=(T-0.5)/0.6; cd.style.opacity=c>0?1:0; cd.style.transform=`translateY(${(1-back(c))*500}px)`;
+  const ok=cd.querySelector('.ok'); ok.style.transform=`scale(${back((T-1.0)/0.5)})`;
+  rows.forEach((r,i)=>{const t=T-R0-i*STEP; r.style.opacity=t>0?1:0; const b=r.querySelector('b'); const chars=[...full[i]]; const n=Math.max(0,Math.min(chars.length,Math.floor(t/0.035))); b.textContent=chars.slice(0,n).join('');});
+  const st=document.getElementById('stamp'); const q=(T-STAMP)/0.35; st.style.opacity=q>0?1:0; st.style.transform=`rotate(-12deg) scale(${q<=0?3:q>=1?1:3-2*ease(q)})`;
+  document.body.style.transform= (T>STAMP+0.3&&T<STAMP+0.6)?`translate(${Math.sin(T*90)*6}px,${Math.cos(T*70)*6}px)`:'';
+  const e=ease((T-END)/0.6),en=document.getElementById('end'); en.style.opacity=e;
+  en.querySelector('h2').style.transform=`translateY(${(1-ease((T-END-0.2)/0.6))*40}px)`;
+  [...en.querySelectorAll('.r')].forEach((r,i)=>{const z=ease((T-END-0.5-i*0.25)/0.5);r.style.opacity=z;r.style.transform=`translateX(${(1-z)*60}px)`});
+  en.querySelector('img').style.opacity=ease((T-END-1.3)/0.6);
+  sn.clearRect(0,0,1080,1920);
+  for(const s of fl){const yy=(s.y+s.v*T)%1960-20;const xx=s.x+Math.sin(s.w+T*1.3+s.y)*22;sn.globalAlpha=s.a*(T>END?Math.max(0.25,1-(T-END)*1.5):1);sn.beginPath();sn.arc(xx,yy,s.r,0,6.283);sn.fillStyle=T>END?'#b9c6d3':'#fff';sn.fill();}
+}
+window.render=render;window.DUR=DUR;window.warm=async()=>{await document.fonts.ready;await new Promise(r=>setTimeout(r,1200));};
+</script></body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#06101c;font-family:Rubik,sans-serif;color:#012A4D}
+#ph{position:absolute;inset:-80px;background:url(photos/Building_night_4k.jpg) 50% 45%/cover;filter:blur(14px) brightness(.55)}
+#hook{position:absolute;left:70px;right:70px;top:120px;z-index:4;color:#fff;font:800 66px/1.12 Merri,sans-serif;text-align:center;white-space:nowrap;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+#hook small{display:block;font:500 40px Rubik;margin-top:18px;color:#d7e3f0}
+#grid{position:absolute;left:80px;right:80px;top:420px;display:grid;grid-template-columns:1fr 1fr;gap:34px;z-index:5}
+.cell{height:300px;perspective:1600px;position:relative}
+.back{position:absolute;inset:0;border-radius:34px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.back .e{font:96px/1 sans-serif}
+.back .t{font:700 40px/1.15 Rubik;margin-top:16px}
+.door{position:absolute;inset:0;border-radius:34px;transform-origin:0% 50%;backface-visibility:hidden;background:linear-gradient(145deg,#0b3d91,#082c6a);border:6px solid #e9eef5;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.door .n{color:#fff;font:800 120px Merri}
+.door .knob{position:absolute;right:26px;top:50%;width:22px;height:22px;border-radius:50%;background:#e9eef5;margin-top:-11px}
+.door .bow{position:absolute;top:-6px;left:50%;width:16px;height:calc(100% + 12px);margin-left:-8px;background:#DA2E34;opacity:.9}
+#gift{position:absolute;left:90px;right:90px;top:1420px;height:300px;z-index:6;border-radius:40px;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.4);opacity:0}
+#gift .big{font:800 96px/1 Merri;color:#012A4D}
+#gift .sm{font:500 42px Rubik;margin-top:14px;color:#5B6B7C}
+#end{position:absolute;inset:0;z-index:9;background:#fff;opacity:0;display:flex;flex-direction:column;align-items:center;padding:0 110px}
+#end .photo{margin-top:150px;width:860px;height:700px;border-radius:62px;background:url(photos/Building_night_4k.jpg) center 60%/cover;position:relative;box-shadow:0 1.4rem 3.6rem rgba(1,42,77,.18)}
+#end h2{font:800 74px/1.12 Merri;margin-top:70px;align-self:flex-start}
+#end .rows{align-self:stretch;margin-top:40px}
+#end .r{display:flex;justify-content:space-between;align-items:center;padding:30px 0;border-top:2px solid #dde3ea;font:400 42px Rubik}
+#end .r b{font-weight:700}
+#end img{width:520px;margin-top:70px}
+#snow{position:absolute;inset:0;z-index:8;pointer-events:none}
+</style></head><body>
+<div id="ph"></div>
+<div id="hook">Merica's advent calendar 🎄<small>Open a door, get a perk</small></div>
+<div id="grid"></div>
+<div id="gift"><div class="big">🎁 10% off</div><div class="sm">when you book direct</div></div>
+<div id="end">
+  <div class="photo"></div>
+  <h2>Every door opens<br>at Merica.</h2>
+  <div class="rows">
+    <div class="r"><span>Book direct</span><b>10% off</b></div>
+    <div class="r"><span>Check-out</span><b>2:30 PM, no late fee</b></div>
+    <div class="r" style="border-bottom:2px solid #dde3ea"><span>Stays of 2+ nights</span><b>December 18 to 27</b></div>
+  </div>
+  <img src="photos/Merica-inn-suites-logo.png">
+</div>
+<canvas id="snow" width="1080" height="1920"></canvas>
+<script>
+const P=[["18","🍳","Free hot breakfast"],["19","🚚","Truck & trailer parking"],["20","🕝","2:30 PM check-out"],["21","🐾","Pets welcome"],["22","⚡","EV & boat charging"],["23","📶","Free Wi-Fi"]];
+const g=document.getElementById('grid');
+P.forEach(p=>{g.insertAdjacentHTML('beforeend',`<div class="cell"><div class="back"><div class="e">${p[1]}</div><div class="t">${p[2]}</div></div><div class="door"><div class="bow"></div><div class="n">${p[0]}</div><div class="knob"></div></div></div>`)});
+const DUR=14.5, T0=1.3, STEP=0.95, GIFT=7.4, END=10.4;
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let seed=9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const fl=[];for(let i=0;i<150;i++)fl.push({x:rnd()*1080,y:rnd()*1920,r:2+rnd()*6,v:50+rnd()*110,w:rnd()*6.28,a:.4+rnd()*.5});
+const sn=document.getElementById('snow').getContext('2d');
+function render(T){
+  const hk=document.getElementById('hook'); hk.style.opacity=ease(T/0.4); hk.style.transform=`scale(${0.9+0.1*back(T/0.5)})`;
+  const cells=[...document.querySelectorAll('.cell')];
+  cells.forEach((c,i)=>{
+    const a=ease((T-0.3-i*0.08)/0.4); c.style.opacity=a; c.style.transform=`translateY(${(1-a)*80}px)`;
+    const t=(T-T0-i*STEP)/0.55; const d=c.querySelector('.door');
+    const ang=t<=0?0:Math.min(1,t)*-118 + (t>1? Math.sin((t-1)*9)*6*Math.exp(-(t-1)*4):0);
+    d.style.transform=`rotateY(${ang}deg)`;
+    const b=c.querySelector('.back'); const s=t>0.4?back((t-0.4)/0.6):0.85; b.style.transform=`scale(${0.85+0.15*s})`;
+    const shake=(t>-0.35&&t<0)?Math.sin(T*60)*3:0; d.style.marginLeft=shake+'px';
+  });
+  const gf=document.getElementById('gift'); const q=(T-GIFT)/0.6; gf.style.opacity=q>0?1:0; gf.style.transform=`scale(${q>0?back(q):0.3}) rotate(${(1-ease(q))*-6}deg)`;
+  const e=ease((T-END)/0.6),en=document.getElementById('end'); en.style.opacity=e;
+  en.querySelector('h2').style.transform=`translateY(${(1-ease((T-END-0.2)/0.6))*40}px)`;
+  [...en.querySelectorAll('.r')].forEach((r,i)=>{const z=ease((T-END-0.5-i*0.25)/0.5);r.style.opacity=z;r.style.transform=`translateX(${(1-z)*60}px)`});
+  en.querySelector('img').style.opacity=ease((T-END-1.3)/0.6);
+  sn.clearRect(0,0,1080,1920);
+  for(const s of fl){const yy=(s.y+s.v*T)%1960-20;const xx=s.x+Math.sin(s.w+T*1.3+s.y)*22;sn.globalAlpha=s.a*(T>END?Math.max(0.25,1-(T-END)*1.5):1);sn.beginPath();sn.arc(xx,yy,s.r,0,6.283);sn.fillStyle=T>END?'#b9c6d3':'#fff';sn.fill();}
+}
+window.render=render;window.DUR=DUR;window.warm=async()=>{await document.fonts.ready;await new Promise(r=>setTimeout(r,1200));};
+</script></body></html>
