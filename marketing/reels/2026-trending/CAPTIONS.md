@@ -1,7 +1,7 @@
 # Trending reels, Dec 2026: captions and posting notes
 
 Files are numbered in posting-priority order inside each audience. All 8 reels are 4K (2160x3840), 30 fps, with a title cover JPG beside each one. Every closer shows Call now (903) 873-7500, mericainnandsuites.com and the address.
-Sound: add a trending or Meta Sound Collection track in the app before posting (the files are silent, except The Checkout, which has its own trailer sound effects).
+Sound: every reel now has its own original music built in (composed for Merica, no licensing or credit needed). The Checkout has trailer-style sound effects. To ride a trend instead, you can still swap in a trending or Meta Sound Collection track in the app.
 FB: use the "Get calls" button on every reel. FB link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=<slug>. IG and TikTok: CTA lines stay in the caption.
 
 ## 1. Not really, okay (slug: not-really)
@@ -10,7 +10,7 @@ Told my family we're getting hotel rooms for Christmas. "You like that?" "Not re
 Give the family their own rooms this Christmas. Book direct and save 10%.
 📞 Call now (903) 873-7500 | 🌐 mericainnandsuites.com
 #notreally #christmaswithfamily #holidaytravel #willspointtx #easttexas #mericainnandsuites
-Sound tip: on TikTok/IG, search the trending "not really, okay" interview sound if your business account offers it.
+Sound tip: the reel has its own music. On TikTok/IG you can swap in the trending "not really, okay" interview sound if your business account offers it.
 
 ## 2. First Monday New Year's weekend (slug: first-monday-nye)
 Audience: Trade Days vendors and buyers.
