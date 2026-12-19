@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Rubik,sans-serif;color:#fff;
+ background:radial-gradient(90% 55% at 50% 40%,#0a3d6b 0%,#012A4D 55%,#00172b 100%)}
+.sc{position:absolute;inset:0;opacity:0;padding:0 84px;display:flex;flex-direction:column;justify-content:center}
+.el{will-change:transform,opacity}
+h1{font:800 118px/1.06 Merri,serif;letter-spacing:-1px}
+h2{font:700 74px/1.16 Merri,serif}
+.sub{font:500 46px/1.35 Rubik;color:#c8d4e1}
+.lab{font:500 40px/1.3 Rubik;color:#9fb3c8}
+.red{color:#ff5a5f}
+.big{font:800 250px/0.95 Merri,serif;letter-spacing:-4px}
+.tile{flex:1;background:#fff;color:#012A4D;border-radius:36px;padding:34px 0 30px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.tile .d{font:500 36px Rubik;color:#5B6B7C}
+.tile .n{font:800 104px/1.05 Merri,serif;margin-top:6px}
+.tile .m{font:700 34px Rubik;color:#DA2E34;margin-top:4px}
+.stat{display:flex;align-items:baseline;gap:30px;padding:30px 0;border-top:2px solid rgba(255,255,255,.18)}
+.stat:last-child{border-bottom:2px solid rgba(255,255,255,.18)}
+.stat .v{font:800 120px/1 Merri,serif;min-width:330px}
+.stat .k{font:500 48px/1.2 Rubik;color:#dbe5ef}
+.col{flex:1;border-radius:44px;padding:50px 40px;min-height:820px}
+.col.a{background:#fff;color:#012A4D}
+.col.b{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25)}
+.col h3{font:800 64px/1.1 Merri,serif;margin-bottom:30px}
+.col li{list-style:none;font:500 40px/1.3 Rubik;padding:22px 0;border-top:2px solid rgba(1,42,77,.12);display:flex;gap:18px}
+.col.b li{border-color:rgba(255,255,255,.2)}
+.ck{flex:none;width:50px;height:50px;border-radius:50%;background:#DA2E34;color:#fff;font:700 32px/50px Rubik;text-align:center}
+.tl{position:relative;margin-top:50px;padding-left:120px}
+.tl .line{position:absolute;left:44px;top:20px;width:6px;background:#ff5a5f;border-radius:3px}
+.tl .row{position:relative;padding:22px 0 30px}
+.tl .dot{position:absolute;left:-94px;top:30px;width:42px;height:42px;border-radius:50%;background:#fff;border:8px solid #ff5a5f}
+.tl .t{font:800 54px/1.1 Merri,serif;color:#ff5a5f}
+.tl .w{font:500 44px/1.3 Rubik;margin-top:6px}
+.panel{position:relative;border-radius:61px;background-size:cover;background-position:center 55%;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.panel:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 13px 1px rgba(0,0,0,.25)}
+.card{background:#fff;color:#012A4D;border-radius:50px;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:44px 52px 46px}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:40px;padding:28px 0;border-top:2px solid #dde3ea;font:400 40px/1.3 Rubik;color:#5B6B7C}
+.r:last-child{border-bottom:2px solid #dde3ea}
+.r b{font-weight:700;color:#012A4D;text-align:right}
+#map{position:relative;height:900px;margin-top:40px;border-radius:50px;background:#0d355c;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}
+.pin{position:absolute;transform:translate(-50%,-100%)}
+.pin .b{width:70px;height:70px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ff5a5f;margin:0 auto;box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.pin .b:after{content:"";position:absolute;left:22px;top:22px;width:26px;height:26px;border-radius:50%;background:#fff}
+.pin .lb{position:absolute;white-space:nowrap;font:700 40px/1.2 Rubik;background:#fff;color:#012A4D;padding:16px 26px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+#bar{position:absolute;left:0;top:0;height:10px;background:#ff5a5f;z-index:70}
+</style></head><body>
+
+<!-- 0 hook -->
+<div class="sc" id="s0">
+  <div class="lab el" data-in="0" data-fx="none">Canton First Monday Trade Days</div>
+  <h1 class="el" data-in="0" data-fx="none" style="margin-top:30px">Showing up on Monday?</h1>
+  <h1 class="el red" data-in="0" data-fx="none" style="margin-top:40px;font-size:150px">You missed it.</h1>
+</div>
+<!-- 1 dates -->
+<div class="sc" id="s1">
+  <h2 class="el" data-in="0.1">It runs Thursday to Sunday.</h2>
+  <div style="display:flex;gap:22px;margin-top:60px">
+    <div class="tile el" data-in="0.35" data-fx="flip"><div class="d">Thu</div><div class="n">31</div><div class="m">Dec</div></div>
+    <div class="tile el" data-in="0.55" data-fx="flip"><div class="d">Fri</div><div class="n">1</div><div class="m">Jan</div></div>
+    <div class="tile el" data-in="0.75" data-fx="flip"><div class="d">Sat</div><div class="n">2</div><div class="m">Jan</div></div>
+    <div class="tile el" data-in="0.95" data-fx="flip"><div class="d">Sun</div><div class="n">3</div><div class="m">Jan</div></div>
+  </div>
+  <p class="sub el" data-in="1.3" style="margin-top:56px">And this time, it's New Year's weekend.</p>
+</div>
+<!-- 2 big numbers -->
+<div class="sc" id="s2">
+  <h2 class="el" data-in="0.05">The world's largest flea market, by the numbers</h2>
+  <div style="margin-top:50px">
+    <div class="stat el" data-in="0.3"><div class="v red"><span class="cnt" data-to="450" data-in="0.3">0</span></div><div class="k">acres of booths</div></div>
+    <div class="stat el" data-in="0.7"><div class="v red">1000s</div><div class="k">of vendors</div></div>
+    <div class="stat el" data-in="1.1"><div class="v red"><span class="cnt" data-to="4" data-in="1.1">0</span></div><div class="k">days, 8 AM to 5 PM</div></div>
+    <div class="stat el" data-in="1.5"><div class="v red">1</div><div class="k">New Year's countdown</div></div>
+  </div>
+</div>
+<!-- 3 vendors vs buyers -->
+<div class="sc" id="s3">
+  <h2 class="el" data-in="0.05">Which one are you?</h2>
+  <div style="display:flex;gap:26px;margin-top:50px">
+    <div class="col a el" data-in="0.3" data-fx="left"><h3>Selling</h3><ul>
+      <li class="el" data-in="0.8"><span class="ck">✓</span>Trailer full of inventory</li>
+      <li class="el" data-in="1.1"><span class="ck">✓</span>Booth set up by 8 AM</li>
+      <li class="el" data-in="1.4"><span class="ck">✓</span>4 long days on your feet</li></ul></div>
+    <div class="col b el" data-in="0.45" data-fx="right"><h3>Shopping</h3><ul>
+      <li class="el" data-in="0.95"><span class="ck">✓</span>Miles of aisles to walk</li>
+      <li class="el" data-in="1.25"><span class="ck">✓</span>Big finds to haul home</li>
+      <li class="el" data-in="1.55"><span class="ck">✓</span>Best deals on Sunday</li></ul></div>
+  </div>
+  <p class="sub el" data-in="1.9" style="margin-top:50px">Either way, you need a bed nearby.</p>
+</div>
+<!-- 4 vendor timeline -->
+<div class="sc" id="s4">
+  <div class="lab el" data-in="0">For vendors</div>
+  <h2 class="el" data-in="0.1" style="margin-top:16px">A Trade Days day, done right</h2>
+  <div class="tl"><div class="line" data-in="0.4"></div>
+    <div class="row el" data-in="0.5"><div class="dot"></div><div class="t">6:00 AM</div><div class="w">Hot breakfast in the lobby</div></div>
+    <div class="row el" data-in="1.0"><div class="dot"></div><div class="t">6:30 AM</div><div class="w">Hitch up from our free trailer parking</div></div>
+    <div class="row el" data-in="1.5"><div class="dot"></div><div class="t">7:00 AM</div><div class="w">17 minutes to the grounds</div></div>
+    <div class="row el" data-in="2.0"><div class="dot"></div><div class="t">5:00 PM</div><div class="w">Close the booth, drive back</div></div>
+    <div class="row el" data-in="2.5"><div class="dot"></div><div class="t">9:00 PM</div><div class="w">Quiet room. Trailer right outside.</div></div>
+  </div>
+</div>
+<!-- 5 buyers -->
+<div class="sc" id="s5" style="justify-content:flex-start;padding-top:190px">
+  <div class="panel el" data-in="0" style="height:760px;background-image:url(photos/king.jpg)"></div>
+  <div class="lab el" data-in="0.2" style="margin-top:56px">For shoppers</div>
+  <h2 class="el" data-in="0.3" style="margin-top:12px">Found the farmhouse table? Bring the trailer.</h2>
+  <p class="sub el" data-in="0.9" style="margin-top:26px">Free truck and trailer parking, plus a microwave and fridge for your food-stall leftovers.</p>
+</div>
+<!-- 6 map -->
+<div class="sc" id="s6" style="justify-content:flex-start;padding-top:180px">
+  <h2 class="el" data-in="0">Skip the hotel hunt in Canton.</h2>
+  <div id="map" class="el" data-in="0.15">
+    <svg width="912" height="900" style="position:absolute;inset:0">
+      <g stroke="rgba(255,255,255,.07)" stroke-width="2">
+        <path d="M0 150 H912 M0 330 H912 M0 510 H912 M0 690 H912 M150 0 V900 M380 0 V900 M610 0 V900 M840 0 V900"/></g>
+      <path id="route" d="M170 230 C 330 250, 420 330, 520 380 S 700 430, 760 470" fill="none" stroke="#ff5a5f" stroke-width="14" stroke-linecap="round" stroke-dasharray="1200" stroke-dashoffset="1200"/>
+    </svg>
+    <div class="pin el" data-in="0.3" data-fx="pop" style="left:170px;top:230px"><div class="b"></div><div class="lb" style="left:-20px;top:-110px">Merica Inn & Suites</div></div>
+    <div class="pin el" data-in="1.5" data-fx="pop" style="left:760px;top:470px"><div class="b"></div><div class="lb" style="right:-40px;top:40px">First Monday grounds</div></div>
+    <div class="el" data-in="1.2" style="position:absolute;left:70px;top:640px;text-align:left;white-space:nowrap"><div style="font:800 140px/1 Merri,serif" class="red"><span class="cnt" data-to="17" data-in="1.2">0</span> min</div><div class="sub" style="margin-top:6px">14 miles on Hwy 64</div></div>
+  </div>
+  <p class="sub el" data-in="1.8" style="margin-top:44px">Canton rooms fill fast on New Year's weekend.</p>
+</div>
+<!-- 7 2027 -->
+<div class="sc" id="s7" style="justify-content:flex-start;padding-top:170px">
+  <div class="panel el" data-in="0" style="height:900px;background-image:url(photos/building.jpg)"></div>
+  <h2 class="el" data-in="0.25" style="margin-top:60px">Trade Days all day.</h2>
+  <h2 class="el" data-in="0.6" style="margin-top:10px">Ring in <span class="yr red">2026</span> at night.</h2>
+</div>
+<!-- 8 closer -->
+<div class="sc" id="s8" style="padding:0 66px">
+  <div class="card el" data-in="0">
+    <h2 class="el" data-in="0.15" style="font-size:62px">Book your Trade Days room</h2>
+    <p class="el" data-in="0.3" style="font:500 40px/1.4 Rubik;color:#5B6B7C;margin-top:14px">December 31 to January 3. Book direct and save 10%.</p>
+    <div style="margin-top:30px">
+      <div class="r el" data-in="0.5"><span>Call now</span><b>(903) 873-7500</b></div>
+      <div class="r el" data-in="0.7"><span>Book now</span><b>mericainnandsuites.com</b></div>
+      <div class="r el" data-in="0.9"><span>Truck and trailer parking</span><b>Free</b></div>
+      <div class="r el" data-in="1.1"><span>Find us</span><b>3135 Goodnight Blvd,<br>Wills Point, TX 75169</b></div>
+    </div>
+    <img class="el" data-in="1.3" src="photos/logo.png" style="display:block;width:400px;margin:36px auto 0">
+  </div>
+</div>
+<div id="flash"></div><div id="bar"></div>
+<script>
+// beat-locked: 124 bpm, bar = 1.935 s
+const B=60/124*4;
+const S=[['s0',0,1.6*B],['s1',1.6*B,3*B],['s2',3*B,4.5*B],['s3',4.5*B,6.2*B],['s4',6.2*B,8*B],['s5',8*B,9.3*B],['s6',9.3*B,10.9*B],['s7',10.9*B,12.1*B],['s8',12.1*B,15.4*B]];
+const DUR=15.4*B, COVER=1.0;
+const cl=x=>Math.min(1,Math.max(0,x)), eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)}, back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function render(T){
+  S.forEach(([id,a,b],k)=>{const el=document.getElementById(id),last=k===S.length-1;
+    const on=T>=a&&(last||T<b);el.style.opacity=on?1:0;if(!on)return;
+    const out=last?1:cl((b-T)/0.25);
+    const p=(T-a)/(b-a);el.style.transform=`scale(${1+0.03*p})`;el.style.opacity=out;
+    el.querySelectorAll('.el').forEach(e=>{const t=+e.dataset.in||0,fx=e.dataset.fx||'up',u=(T-a-t)/0.45;
+      if(fx==='none'){e.style.opacity=1;e.style.transform='';return}
+      const v=eo(u),bk=back(u);e.style.opacity=cl(u*2.2);
+      if(fx==='flip')e.style.transform=`perspective(900px) rotateX(${(1-v)*-90}deg)`;
+      else if(fx==='left')e.style.transform=`translateX(${(1-v)*-160}px)`;
+      else if(fx==='right')e.style.transform=`translateX(${(1-v)*160}px)`;
+      else if(fx==='pop')e.style.transform=`translate(-50%,-100%) scale(${Math.max(0,bk)})`;
+      else e.style.transform=`translateY(${(1-v)*50}px) scale(${0.96+0.04*bk})`;});
+    el.querySelectorAll('.cnt').forEach(c=>{const t=+c.dataset.in,to=+c.dataset.to;c.textContent=Math.round(to*eo((T-a-t)/1.1))});
+    const ln=el.querySelector('.tl .line');if(ln){const rows=el.querySelectorAll('.tl .row');const h=rows[rows.length-1].offsetTop+20;ln.style.height=(h*eo((T-a-0.4)/2.4))+'px'}
+    const rt=el.querySelector('#route');if(rt)rt.setAttribute('stroke-dashoffset',1200*(1-eo((T-a-0.4)/1.2)));
+    const yr=el.querySelector('.yr');if(yr)yr.textContent=(T-a)>1.5?'2027':'2026';
+  });
+  // white flash on the hook slam and on the 2027 flip
+  let f=0;for(const h of [S[7][1]+1.5]){const d=T-h;if(d>=0&&d<0.3)f=Math.max(f,0.35*(1-d/0.3))}
+  document.getElementById('flash').style.opacity=f;
+  document.getElementById('bar').style.width=(1080*T/DUR)+'px';
+}
+window.render=render;window.DUR=DUR;window.COVER=COVER;
+window.warm=async()=>{await document.fonts.ready;await new Promise(r=>setTimeout(r,1200));};
+render(0);
+</script></body></html>

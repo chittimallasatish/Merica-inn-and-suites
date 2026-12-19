@@ -1,7 +1,20 @@
 # Trending reels, Dec 2026: captions and posting notes
 
 Files are numbered in posting-priority order inside each audience. All 8 reels are 4K (2160x3840), 30 fps, with a title cover JPG beside each one. Every closer shows Call now (903) 873-7500, mericainnandsuites.com and the address.
-Sound: every reel now has its own original music built in (composed for Merica, no licensing or credit needed). The Checkout has trailer-style sound effects. To ride a trend instead, you can still swap in a trending or Meta Sound Collection track in the app.
+Sound (updated 12/19): every reel now uses a professionally produced track from Pixabay Music. The Pixabay Content License allows free commercial use on social media with no credit needed. You may not resell the track by itself. Some Pixabay tracks are registered for YouTube Content ID, so on YouTube a claim can show up; it is cleared by pasting the track's Pixabay link into the dispute. Facebook, Instagram and TikTok are fine.
+
+| Reel | Track (Pixabay) | Artist | Link |
+| --- | --- | --- | --- |
+| 1 Not really | Christmas Event Upbeat (Once Upon a Christmas) | BombinSound | https://pixabay.com/music/christmas-christmas-event-upbeat-once-upon-a-christmas-638761/ |
+| 2 First Monday | Upbeat Country | Positive_Sound | https://pixabay.com/music/modern-country-upbeat-country-491574/ |
+| 3 Random day | Upbeat Acoustic | The_Mountain | https://pixabay.com/music/instrumental-upbeat-acoustic-593084/ |
+| 4 In-laws | Comedy Funny Quirky Background Music | STAROSTIN | https://pixabay.com/music/cartoons-comedy-funny-quirky-background-music-541752/ |
+| 5 Work crews | Upbeat Country Music | Tunetank | https://pixabay.com/music/upbeat-upbeat-country-music-414651/ |
+| 6 Lobby elf | Upbeat Christmas | AtlasAudio | https://pixabay.com/music/christmas-upbeat-christmas-621615/ |
+| 7 The Checkout | Epic Trailer (plus our trailer hits) | The_Mountain | https://pixabay.com/music/build-up-scenes-epic-trailer-576568/ |
+| 8 January lake | Ukulele Upbeat | The_Mountain | https://pixabay.com/music/happy-childrens-tunes-ukulele-upbeat-646760/ |
+
+Trending sound option, added in the app: business accounts can only use cleared sounds. On TikTok, open Add sound > Commercial Music Library > Trending. On Instagram/Facebook, pick from the reel composer's music for business accounts. Mood to search for each reel: 1 "holiday pop", 2 and 5 "country upbeat", 3 "feel good", 4 "funny", 6 "christmas", 7 "epic", 8 "summer ukulele / acoustic". Lower the original sound to 0 if you swap.
 FB: use the "Get calls" button on every reel. FB link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=<slug>. IG and TikTok: CTA lines stay in the caption.
 
 ## 1. Not really, okay (slug: not-really)
@@ -12,12 +25,14 @@ Give the family their own rooms this Christmas. Book direct and save 10%.
 #notreally #christmaswithfamily #holidaytravel #willspointtx #easttexas #mericainnandsuites
 Sound tip: the reel has its own music. On TikTok/IG you can swap in the trending "not really, okay" interview sound if your business account offers it.
 
-## 2. First Monday New Year's weekend (slug: first-monday-nye)
+## 2. First Monday New Year's weekend, premium (slug: first-monday-nye)
 Audience: Trade Days vendors and buyers.
-Vendors and buyers: ring in 2027 at Canton First Monday Trade Days, December 31 to January 3. 🎉 Sell or shop all day, count down all night, and sleep 15 minutes from the grounds. Free truck and trailer parking, hot breakfast 6 AM to 9 AM.
-Rooms near the grounds sell out on New Year's weekend. Book direct and save 10%.
+Showing up to First Monday on Monday? You missed it. 😅 Canton Trade Days runs Thursday to Sunday, and this time it's New Year's weekend: December 31 to January 3. 🎉
+Vendors: hot breakfast at 6 AM, free trailer parking, 17 minutes (14 miles) to the grounds, and a quiet room at night.
+Shoppers: found the farmhouse table? Bring the trailer, we've got room.
+Skip the hotel hunt in Canton. Book direct and save 10%.
 📞 (903) 873-7500 | 🌐 mericainnandsuites.com
-#firstmonday #cantontradedays #cantontx #newyears2027 #willspointtx #easttexas
+#firstmonday #cantontradedays #cantontx #firstmondaytradedays #fleamarket #newyears2027 #vendorlife #willspointtx #easttexas
 
 ## 3. A random day in... (slug: random-day-2026)
 Audience: every guest type, one per month: road trippers, work crews, anglers and kids' fishing families, business travelers, family visitors and Trade Days vendors.
