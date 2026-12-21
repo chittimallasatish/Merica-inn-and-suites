@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset=utf-8><style>
+@font-face{font-family:M;src:url(m.woff2)}@font-face{font-family:R;src:url(r.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:#fff;font-family:R;color:#012A4D;overflow:hidden}
+.ph{position:absolute;left:60px;top:70px;width:960px;height:1110px;border-radius:61px;overflow:hidden;box-shadow:0 27px 69px rgba(1,42,77,.12)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph:after{content:'';position:absolute;inset:0;border-radius:61px;box-shadow:inset 0 0 13px 1px rgba(255,255,255,.55)}
+.tx{position:absolute;left:80px;right:80px;top:1250px}
+h1{font-family:M;font-weight:700;font-size:84px;line-height:1.15;margin:0 0 28px}
+p{font-size:44px;line-height:1.35;color:#5B6B7C;margin:0}
+.lg{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);height:96px}
+.cl{text-align:center;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card{background:#fff;border-radius:50px;box-shadow:0 27px 69px rgba(1,42,77,.14);padding:80px 70px;width:820px;text-align:center}
+.card img{width:600px}.card h1{font-size:68px;margin:50px 0 30px}.card p{font-size:42px;margin:10px 0}
+.red{color:#DA2E34}
+</style></head><body><div id=s></div><script>
+const S={
+1:{img:'golden.jpg',pos:'50% 60%',h:'Your Lake Tawakoni base camp',p:'Merica Inn & Suites in Wills Point, Texas'},
+2:{img:'room.jpg',pos:'40% 50%',h:'Rest up between fishing days',p:'Quiet rooms with a microwave and mini fridge'},
+3:{img:'breakfast.jpg',pos:'30% 50%',h:'Free hot breakfast',p:'6 AM to 9 AM, before you hit the water'},
+4:{img:'golden.jpg',pos:'50% 50%',z:'transform:scale(1.7);transform-origin:50% 78%',h:'Free boat charging',p:'Free parking for trucks, trailers and boats'},
+5:{img:'lobby.jpg',pos:'50% 60%',h:'10% off when you book direct',p:'Call us or book on our website'},
+};
+const n=+location.hash.slice(1),d=document.getElementById('s');
+if(S[n]){const s=S[n];d.innerHTML=`<div class=ph><img src="${s.img}" style="object-position:${s.pos};${s.z||''}"></div><div class=tx><h1>${s.h}</h1><p>${s.p}</p></div><img class=lg src=logo.png>`}
+else d.innerHTML=`<div class="tx cl" style="position:absolute;left:0;right:0"><div class=card><img src=logo.png><h1>Book direct, save 10%</h1><p>mericainnandsuites.com</p><p>(903) 873-7500</p><p style="font-size:36px;margin-top:30px">3135 Goodnight Blvd<br>Wills Point, TX 75169</p></div></div>`;
+</script></body></html>
