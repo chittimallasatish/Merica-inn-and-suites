@@ -9,7 +9,7 @@
 - Earlier cut (graphics only): Merica-Operation-Bag-Part-1-4K.mp4.
 
 ## Caption (IG / TikTok)
-Someone stole Santa's bag. 4 days until Christmas. 🎅
+Santa's bag is gone. 4 days until Christmas. 🎅
 His magic is fading, so he set up base in Wills Point. Part 2 tomorrow.
 📞 Call now (903) 873-7500
 🛏️ Book now at mericainnandsuites.com (book direct and save 10%)

@@ -177,3 +177,8 @@ All five clips PRINT, no retakes (0 extra credits). Shoot cost: 5 clips x 24 cre
 | E | 2.5 | 5.5 | Drags, stops, hood turns to lens; no face. |
 
 Continuity note: Santa's coat differs slightly between C and D (jacket length, cap). Judged fine in the edit; D is the one to retake if the owner minds.
+
+## 9. Owner notes after first viewing (Dec 21)
+
+- Opening line must be "SANTA'S BAG IS GONE." (owner rejected "Someone robbed Santa."). Fixed.
+- The hotel logo must always be shown in its real colours (navy and red on white), never recoloured or inverted. Key card is now white with the real logo; closing card shows the logo on a white plate. Fixed.
