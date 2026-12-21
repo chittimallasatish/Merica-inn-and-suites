@@ -1,0 +1,166 @@
+<!doctype html><meta charset="utf-8">
+<!-- Operation Bag Parts 2-5 (movie-crew cuts). One engine, one config per part (opbag-cfg.js), opened as opbag.html?part=N.
+     Plan: marketing/reels/2026-santa-bag/PRODUCTION-PARTS-2-5.md. Clip frames come from opbag-prep.py. Filmed by film-opbag.js. -->
+<style>
+@font-face{font-family:Osw;src:url(fonts/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Osw;src:url(fonts/oswald-latin-500-normal.woff2);font-weight:500}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;width:1080px;height:1920px;overflow:hidden}
+#st{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Osw;color:#f4ecdf}
+.lay{position:absolute;inset:0;width:1080px;height:1920px}
+#bg{object-fit:cover}
+#phw{overflow:hidden;opacity:0;background:#000}
+#phi,#spi{position:absolute;max-width:none}
+.t{position:absolute;left:50px;right:50px;text-align:center;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.1;
+   text-shadow:0 4px 30px rgba(0,0,0,.95),0 0 90px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.9);opacity:0}
+.g{color:#f0b85a}.sp{letter-spacing:.28em;font-weight:500}
+#grain{mix-blend-mode:overlay;opacity:.16;background-size:540px 540px}
+#vig{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 48%,rgba(0,0,10,.5) 100%)}
+#lut{background:linear-gradient(180deg,rgba(10,60,90,.55),rgba(10,40,70,.2) 45%,rgba(255,170,80,.28));mix-blend-mode:soft-light;opacity:.55}
+#gradb{background:linear-gradient(180deg,rgba(0,0,0,0) 52%,rgba(0,0,0,.6) 63%,rgba(0,0,0,.6) 77%,rgba(0,0,0,0) 90%);opacity:0}
+#gradt{background:linear-gradient(180deg,rgba(0,0,0,0) 6%,rgba(0,0,0,.6) 13%,rgba(0,0,0,.6) 28%,rgba(0,0,0,0) 40%);opacity:0}
+#gradm{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 40%,rgba(0,0,0,.55) 58%,rgba(0,0,0,0) 68%);opacity:0}
+.mt{position:absolute;left:0;right:0;opacity:0}
+.mlab{position:absolute;left:0;right:0;text-align:center;font-size:64px;font-weight:700;letter-spacing:.06em;text-shadow:0 4px 30px #000,0 0 60px #000;transform:translateY(-50%)}
+.mbar{position:absolute;left:190px;right:190px;height:34px;border:3px solid rgba(244,236,223,.85);border-radius:20px;box-shadow:0 0 40px rgba(0,0,0,.8);background:rgba(0,0,0,.35);transform:translateY(-50%)}
+.mfill{position:absolute;left:4px;top:4px;bottom:4px;border-radius:14px;background:linear-gradient(90deg,#ffdf9a,#f0b85a);box-shadow:0 0 26px #f0b85a}
+.mt.row .mlab{left:90px;right:auto;width:470px;text-align:left;font-size:54px}
+.mt.row .mbar{left:580px;right:90px}
+#card{background:#000;opacity:0}
+.sn{position:absolute;border-radius:50%;background:#fff}
+#keyw{position:absolute;left:190px;top:520px;width:700px;height:440px;opacity:0}
+#key{position:absolute;inset:0;border-radius:38px;overflow:hidden;background:linear-gradient(135deg,#ffffff 0%,#f4f1ea 60%,#e6e1d6 100%);border:3px solid rgba(240,184,90,.9);box-shadow:0 50px 90px rgba(0,0,0,.85)}
+.kstripe{position:absolute;left:0;right:0;top:0;height:92px;background:linear-gradient(90deg,#012A4D,#0d3a63)}
+.klogo{position:absolute;left:60px;top:150px;width:580px}
+.krk{position:absolute;right:48px;bottom:36px;font-size:34px;font-weight:700;letter-spacing:.22em;color:#012A4D}
+.kshine{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.3) 48%,rgba(255,255,255,0) 60%)}
+#bow{position:absolute;right:-70px;top:-90px;width:260px;opacity:0}
+#burst{position:absolute;left:-160px;top:100px;width:1400px;height:1200px;background:radial-gradient(ellipse at 50% 50%,rgba(255,214,140,.75),rgba(240,184,90,.35) 30%,rgba(240,184,90,0) 66%);opacity:0}
+#spot{opacity:0;background:radial-gradient(ellipse 80% 46% at 50% 40%,#27414d 0%,#101c24 55%,#05090d 100%)}
+#spbeam{position:absolute;left:140px;top:-60px;width:800px;height:1420px;background:linear-gradient(180deg,rgba(255,220,160,.22),rgba(255,220,160,0) 85%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(18px)}
+#spc{position:absolute;left:80px;top:417px;width:920px;height:768px;border-radius:30px;overflow:hidden;border:7px solid #f4ecdf;box-shadow:0 40px 90px rgba(0,0,0,.9),0 0 80px rgba(240,184,90,.18);background:#0b1218}
+#rib{position:absolute;left:44px;top:440px;transform-origin:0 0;background:linear-gradient(90deg,#ffdf9a,#f0b85a);color:#1a1205;font-weight:700;font-size:54px;letter-spacing:.2em;padding:10px 40px 10px 46px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.7);opacity:0}
+.ico{position:absolute;opacity:0;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8))}
+#cork{opacity:0}
+.bc{position:absolute;background:linear-gradient(160deg,#f3ead2,#dccfae);box-shadow:0 14px 30px rgba(0,0,0,.6);border-radius:6px;opacity:0}
+.bc .pin{position:absolute;left:50%;top:14px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a6,#b9862e 70%);box-shadow:0 5px 8px rgba(0,0,0,.5)}
+.bx{position:absolute;inset:0;opacity:0}
+#mapo{opacity:0}
+.mp{position:absolute;transform:translate(-50%,-100%);opacity:0}
+.ml{position:absolute;transform:translate(-50%,0);font-weight:700;font-size:56px;letter-spacing:.1em;white-space:nowrap;text-shadow:0 2px 12px #000,0 0 40px #000;opacity:0}
+#cta{opacity:0}
+#ctabg{background:url(file:///home/user/work/bag/p25/photos/building.jpg) center 58%/cover;filter:blur(14px) brightness(.36) saturate(.9);transform:scale(1.12)}
+.cl{position:absolute;left:60px;right:60px;text-align:center;opacity:0}
+#streak{opacity:0}
+</style>
+<div id="st">
+ <img id="bg" class="lay">
+ <div id="phw" class="lay"><img id="phi"></div>
+ <div id="streak" class="lay"><svg class="lay" viewBox="0 0 1080 1920"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#f0b85a" stop-opacity="0"/><stop offset="1" stop-color="#fff2c9"/></linearGradient><filter id="sb"><feGaussianBlur stdDeviation="3"/></filter></defs><path id="stp" fill="none" stroke="url(#sg)" stroke-width="7" stroke-linecap="round" filter="url(#sb)"/><circle id="std" r="9" fill="#fff6d8" filter="url(#sb)"/></svg></div>
+ <div id="spot" class="lay"><div id="spbeam"></div><div id="spc"><img id="spi"></div><div id="rib">WINNER</div>
+  <svg id="ic-mw" class="ico" style="left:700px;top:1040px" width="120" height="100" viewBox="0 0 120 100"><rect x="4" y="10" width="112" height="78" rx="12" fill="#101820" stroke="#f0b85a" stroke-width="6"/><rect x="16" y="22" width="64" height="54" rx="6" fill="none" stroke="#f0b85a" stroke-width="5"/><circle cx="98" cy="36" r="6" fill="#f0b85a"/><circle cx="98" cy="60" r="6" fill="#f0b85a"/></svg>
+  <svg id="ic-fr" class="ico" style="left:840px;top:1020px" width="100" height="130" viewBox="0 0 100 130"><rect x="10" y="6" width="80" height="116" rx="12" fill="#101820" stroke="#f0b85a" stroke-width="6"/><line x1="10" y1="48" x2="90" y2="48" stroke="#f0b85a" stroke-width="5"/><line x1="26" y1="22" x2="26" y2="36" stroke="#f0b85a" stroke-width="6" stroke-linecap="round"/><line x1="26" y1="62" x2="26" y2="88" stroke="#f0b85a" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg id="ic-wf" class="ico" style="left:810px;top:440px" width="150" height="120" viewBox="0 0 150 120"><circle cx="75" cy="100" r="11" fill="#f0b85a"/><path id="wf1" d="M48 76 A38 38 0 0 1 102 76" fill="none" stroke="#f0b85a" stroke-width="10" stroke-linecap="round"/><path id="wf2" d="M30 56 A64 64 0 0 1 120 56" fill="none" stroke="#f0b85a" stroke-width="10" stroke-linecap="round"/><path id="wf3" d="M12 36 A90 90 0 0 1 138 36" fill="none" stroke="#f0b85a" stroke-width="10" stroke-linecap="round"/></svg>
+ </div>
+ <div id="cork" class="lay"><canvas id="corkc" width="540" height="960" class="lay"></canvas><div class="lay" style="background:radial-gradient(ellipse 75% 50% at 42% 36%,rgba(255,196,120,.28),rgba(0,0,0,0) 60%,rgba(0,0,10,.62) 100%)"></div>
+  <svg id="yarn" class="lay" viewBox="0 0 1080 1920"><path id="y1" fill="none" stroke="#c9252c" stroke-width="9" stroke-linecap="round" style="filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))"/></svg>
+  <div class="bc" id="bc1" style="left:150px;top:400px;width:420px;height:500px;transform:rotate(-4deg)"><div class="pin"></div>
+   <svg viewBox="0 0 200 200" style="position:absolute;left:60px;top:100px;width:300px"><g stroke="#3b6f96" stroke-width="12" stroke-linecap="round" fill="none"><line x1="100" y1="14" x2="100" y2="186"/><line x1="25" y1="57" x2="175" y2="143"/><line x1="25" y1="143" x2="175" y2="57"/><path d="M78 30 L100 52 L122 30M78 170 L100 148 L122 170M28 85 L58 78 L50 48M172 115 L142 122 L150 152M28 115 L58 122 L50 152M172 85 L142 78 L150 48"/></g></svg>
+   <svg class="bx" id="bx1" viewBox="0 0 200 240"><g stroke="#c9252c" stroke-width="20" stroke-linecap="round"><line x1="30" y1="40" x2="170" y2="200"/><line x1="170" y1="40" x2="30" y2="200"/></g></svg></div>
+  <div class="bc" id="bc2" style="left:520px;top:520px;width:420px;height:500px;transform:rotate(3deg)"><div class="pin"></div>
+   <svg viewBox="0 0 200 200" style="position:absolute;left:60px;top:110px;width:300px"><g fill="#33475c"><rect x="10" y="90" width="34" height="100"/><rect x="50" y="40" width="40" height="150"/><rect x="96" y="70" width="30" height="120"/><rect x="132" y="20" width="36" height="170"/><rect x="172" y="110" width="22" height="80"/></g><g fill="#f0b85a"><rect x="58" y="54" width="8" height="10"/><rect x="74" y="54" width="8" height="10"/><rect x="58" y="80" width="8" height="10"/><rect x="140" y="36" width="8" height="10"/><rect x="154" y="60" width="8" height="10"/><rect x="140" y="84" width="8" height="10"/><rect x="18" y="104" width="8" height="10"/><rect x="104" y="86" width="8" height="10"/></g></svg>
+   <svg class="bx" id="bx2" viewBox="0 0 200 240"><g stroke="#c9252c" stroke-width="20" stroke-linecap="round"><line x1="30" y1="40" x2="170" y2="200"/><line x1="170" y1="40" x2="30" y2="200"/></g></svg></div>
+ </div>
+ <div id="pinw" class="lay" style="opacity:0;overflow:hidden;transform-origin:50% 38%"><img id="pini" style="position:absolute;max-width:none" src="file:///home/user/work/bag/p25/photos/building.jpg"><div id="pinp" style="position:absolute;left:50%;top:26px;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a6,#b9862e 70%);box-shadow:0 8px 12px rgba(0,0,0,.6)"></div></div>
+ <div id="mapo" class="lay">
+  <svg class="lay" viewBox="0 0 1080 1920"><path id="my" fill="none" stroke="#e23a40" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 0" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,.7))"/></svg>
+  <div class="mp" id="mp-wp"><svg viewBox="-50 -110 100 120" width="110" height="132"><path d="M0 0 C-30 -40 -40 -60 -40 -80 A40 40 0 1 1 40 -80 C40 -60 30 -40 0 0Z" fill="#da2e34" stroke="#fff" stroke-width="5"/><circle cy="-80" r="15" fill="#fff"/></svg></div><div class="ml" id="ml-wp">MERICA INN &middot; WILLS POINT</div>
+  <div class="mp" id="mp-ca"><svg viewBox="-50 -110 100 120" width="90" height="108"><path d="M0 0 C-30 -40 -40 -60 -40 -80 A40 40 0 1 1 40 -80 C40 -60 30 -40 0 0Z" fill="#f0b85a" stroke="#fff" stroke-width="5"/><circle cy="-80" r="15" fill="#fff"/></svg></div><div class="ml" id="ml-ca">FIRST MONDAY &middot; CANTON</div>
+  <div class="mp" id="mp-lk"><svg viewBox="-50 -110 100 120" width="90" height="108"><path d="M0 0 C-30 -40 -40 -60 -40 -80 A40 40 0 1 1 40 -80 C40 -60 30 -40 0 0Z" fill="#eaf7ff" stroke="#5db8ee" stroke-width="5"/><circle cy="-80" r="15" fill="#fff"/></svg></div><div class="ml" id="ml-lk" style="display:none"></div>
+ </div>
+ <div id="gradb" class="lay"></div><div id="gradt" class="lay"></div><div id="gradm" class="lay"></div>
+ <div id="card" class="lay"><div id="burst"></div><div id="snow" class="lay"></div></div>
+ <div id="keyw"><div id="key"><div class="kstripe"></div><img src="file:///home/user/work/bag/p25/photos/logo.png" class="klogo"><div class="krk">ROOM KEY</div><div class="kshine"></div></div>
+  <svg id="bow" viewBox="0 0 200 180"><g fill="#c9252c" stroke="#8e1418" stroke-width="4"><path d="M100 90 C60 30 10 30 14 80 C16 120 60 120 100 90Z"/><path d="M100 90 C140 30 190 30 186 80 C184 120 140 120 100 90Z"/><path d="M92 96 L60 172 L88 156 L100 110Z"/><path d="M108 96 L140 172 L112 156 L100 110Z"/><rect x="84" y="74" width="32" height="32" rx="8"/></g></svg></div>
+ <div id="cta" class="lay"><div id="ctabg" class="lay"></div>
+  <div id="lplate" style="position:absolute;left:170px;top:340px;width:740px;height:200px;background:#fff;border-radius:22px;box-shadow:0 10px 50px rgba(0,0,0,.7)"><img src="file:///home/user/work/bag/p25/photos/logo.png" style="position:absolute;left:40px;top:21px;width:660px"></div>
+  <div class="cl" id="c0" style="top:568px;font-size:50px;letter-spacing:.08em;font-weight:700;line-height:1.2"><div id="c0a" style="color:#f0b85a"></div><div id="c0b" style="color:#fff"></div></div>
+  <div class="cl" id="c1" style="top:790px"><div style="font-size:44px;letter-spacing:.3em;font-weight:500">CALL NOW</div><div style="font-size:124px;font-weight:700;letter-spacing:.02em;line-height:1.1">(903) 873-7500</div></div>
+  <div class="cl" id="c2" style="top:1030px"><div style="font-size:44px;letter-spacing:.3em;font-weight:500">BOOK NOW</div><div style="font-size:76px;font-weight:700;letter-spacing:.02em;line-height:1.2">mericainnandsuites.com</div></div>
+  <div class="cl" id="c3" style="top:1250px"><span style="display:inline-block;background:#f0b85a;color:#0b1420;font-size:60px;font-weight:700;letter-spacing:.06em;padding:16px 44px;border-radius:14px;box-shadow:0 0 60px rgba(240,184,90,.5)">BOOK DIRECT AND SAVE 10%</span></div>
+ </div>
+ <div id="meters" class="lay"></div>
+ <div id="txt" class="lay"></div>
+ <div id="lut" class="lay"></div>
+ <div id="vig" class="lay"></div>
+ <div id="grain" class="lay"></div>
+</div>
+<script src="opbag-cfg.js"></script>
+<script>
+const $=id=>document.getElementById(id), cl=x=>Math.min(1,Math.max(0,x)), ez=x=>{x=cl(x);return 1-Math.pow(1-x,3)}, sm=x=>{x=cl(x);return x*x*(3-2*x)}, mix=(a,b,q)=>a+(b-a)*q;
+const PART=+(new URLSearchParams(location.search).get('part')||2), C=window.CFGS[PART], SH=C.shots, TX=C.text, MT=C.meters||[];
+const FR='file:///home/user/work/bag/p25/s/', PH='file:///home/user/work/bag/p25/photos/';
+const DIM={building:[3840,4800],entrance8k:[6144,7680],king:[3840,2880],room:[3840,2880],breakfast:[3840,2880],lobby:[3840,5120],map:[2160,3840]};
+$('txt').innerHTML=TX.map((t,i)=>`<div class="t" id="t${i}" style="top:${t[2]*1920}px;font-size:${t[3]}px">${t[4]}</div>`).join('');
+$('meters').innerHTML=MT.map((m,i)=>`<div class="mt${m.row?' row':''}" id="m${i}"><div class="mlab" style="top:${(m.row?m.y:m.y-0.05)*1920}px">${m.label}: <span class="g" id="mv${i}"></span></div><div class="mbar" style="top:${m.y*1920}px"><div class="mfill" id="mf${i}"></div></div></div>`).join('');
+$('c0a').textContent=C.cta[0];$('c0b').textContent=C.cta[1];
+(function(){const c=document.createElement('canvas');c.width=c.height=540;const x=c.getContext('2d'),d=x.createImageData(540,540);let s=7;
+ for(let i=0;i<d.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=110+(s>>16)%36;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;
+ let h='',r=3;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+ for(let i=0;i<70;i++){const z=2+rnd()*6;h+=`<div class="sn" data-x="${rnd()*1080}" data-y="${rnd()*1920}" data-v="${60+rnd()*160}" data-p="${rnd()*6}" style="width:${z}px;height:${z}px;opacity:${.25+rnd()*.5}"></div>`}
+ $('snow').innerHTML=h;
+ // cork texture
+ const k=$('corkc').getContext('2d'),e=k.createImageData(540,960);s=11;
+ for(let i=0;i<e.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const n=(s>>16)%60, b=(s>>8)%7==0?-34:0;e.data[i]=120+n*.8+b;e.data[i+1]=84+n*.6+b;e.data[i+2]=50+n*.4+b;e.data[i+3]=255}
+ k.putImageData(e,0,0);k.filter='blur(0.6px)';k.drawImage($('corkc'),0,0);})();
+async function setImg(e,src){if(e.dataset.src!==src){e.src=src;e.dataset.src=src;await e.decode().catch(()=>{})}}
+function place(img,name,r,W){const [iw,ih]=DIM[name],sc=W/(r[2]*iw);img.style.width=iw*sc+'px';img.style.left=-r[0]*iw*sc+'px';img.style.top=-r[1]*ih*sc+'px'}
+const lerp3=(a,b,q)=>[mix(a[0],b[0],q),mix(a[1],b[1],q),mix(a[2],b[2],q)];
+function keyAt(x,y,sc,rot,T,t0,bow){const w=$('keyw');w.style.opacity=1;w.style.left=(x-350)+'px';w.style.top=(y-220)+'px';w.style.transform=`rotate(${rot}deg) scale(${sc})`;
+ w.querySelector('.kshine').style.transform=`translateX(${-70+140*cl((T-t0-0.3)/1.8)}%)`;$('bow').style.opacity=bow?1:0}
+async function render(T,force){
+ const si=force!=null?force:Math.max(0,SH.findIndex(x=>T>=x.s&&T<x.e)), s=SH[si<0?SH.length-1:si], k=s.k, u=T-s.s, d=s.e-s.s, p=u/d, n=Math.round(T*30);
+ const bg=$('bg');bg.style.opacity=0;bg.style.filter='';['phw','spot','cork','pinw','mapo','card','keyw','cta','streak','burst','rib'].forEach(i=>$(i).style.opacity=0);
+ ['ic-mw','ic-fr','ic-wf','bc1','bc2','bx1','bx2'].forEach(i=>$(i).style.opacity=0);$('snow').style.opacity=0;
+ if(k==='clip'){bg.style.opacity=1;const dir=FR+s.id+'/';const fi=Math.max(1,Math.min(s.n,Math.round((u+0.2)*30)+1));await setImg(bg,dir+String(fi).padStart(4,'0')+'.jpg');
+  bg.style.transformOrigin=s.org||'50% 50%';bg.style.transform=`scale(${(s.sc||1)*(1+0.035*Math.max(0,p))})`;bg.style.filter=s.filt||''}
+ if(k==='photo'||k==='map'){const w=$('phw'),im=$('phi');w.style.opacity=1;await setImg(im,PH+s.img+'.jpg');place(im,s.img,lerp3(s.a,s.b,sm(cl(p))),1080);im.style.filter=s.filt||(/building|entrance/.test(s.img)?'saturate(.84) contrast(1.06) brightness(.9)':'sepia(.3) saturate(1.15) contrast(1.05) brightness(.97)');
+  if(s.streak){const q=cl((T-s.streak[0])/(s.streak[1]-s.streak[0]));$('streak').style.opacity=q>0&&q<1?Math.sin(Math.PI*q)**0.5:0;
+   const X=t=>-60+1200*t,Y=t=>610-330*Math.sin(Math.PI*(0.15+0.7*t));let dd='';for(let i=0;i<=20;i++){const t=Math.max(0,q-0.3)+ (q-Math.max(0,q-0.3))*i/20;dd+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1)}
+   $('stp').setAttribute('d',dd);$('std').setAttribute('cx',X(q));$('std').setAttribute('cy',Y(q))}}
+ if(k==='map'){$('mapo').style.opacity=cl((s.e-0.22-T)/0.15);const P={wp:[0.338,0.495],ca:[0.683,0.738],lk:[0.476,0.255]},z=s.a[2]/lerp3(s.a,s.b,sm(cl(p)))[2];
+  const pos=q=>[540+(q[0]-0.5)*1080*z,960+(q[1]-0.5)*1920*z];const [wx,wy]=pos(P.wp),[cx,cy]=pos(P.ca),[lx,ly]=pos(P.lk);
+  const pin=(id,x,y,a,lab,ly2)=>{const e=$('mp-'+id),l=$('ml-'+id);e.style.left=x+'px';e.style.top=(y-60*(1-ez(a)))+'px';e.style.opacity=cl(a*3);l.style.left=x+'px';l.style.top=(y+ly2)+'px';l.style.opacity=cl(a*2-0.6)};
+  pin('wp',wx,wy,cl((u-0.25)/0.4),1,14);pin('ca',cx,cy,cl((T-15.2)/0.4),1,-190);$('ml-wp').style.left=(wx+175)+'px';$('ml-ca').style.left=(cx-160)+'px';pin('lk',lx,ly,cl((T-16.5)/0.4),1,14);
+  const q=sm((T-14.4)/1.0);$('my').setAttribute('d',`M${wx} ${wy} L${mix(wx,cx,q)} ${mix(wy,cy,q)}`);$('my').style.opacity=q>0?1:0}
+ if(k==='spot'){$('spot').style.opacity=1;const c=$('spc'),im=$('spi');
+  if(s.key){im.style.opacity=0;c.style.opacity=0;keyAt(540,801,1.18+0.05*p,-7+3*p,T,s.s,0)}
+  else{c.style.opacity=1;im.style.opacity=1;await setImg(im,PH+s.img+'.jpg');place(im,s.img,lerp3(s.a,s.b,sm(cl(p))),920);im.style.filter=/building/.test(s.img)?'saturate(.92) contrast(1.05)':'sepia(.26) saturate(1.15) contrast(1.05)';
+   const gq=s.gold!=null?cl((T-s.gold)/0.3)*cl((s.e-0.22-T)/0.15):0;c.style.borderColor=gq>0?'#f0b85a':'#f4ecdf';c.style.boxShadow=`0 40px 90px rgba(0,0,0,.9),0 0 ${80+90*gq}px rgba(240,184,90,${.18+.5*gq})`;
+   if(s.gold!=null){const r=$('rib');r.style.opacity=gq;r.style.transform=`rotate(-7deg) scale(${2-ez(gq)})`}
+   if(s.ico==='mw'){const a=ez((T-s.icoT)/0.3);['ic-mw','ic-fr'].forEach((i,j)=>{const b=ez((T-s.icoT-0.15*j)/0.3);$(i).style.opacity=b;$(i).style.transform=`translateY(${(1-b)*30}px)`})}
+   if(s.ico==='wf'){$('ic-wf').style.opacity=cl((T-s.icoT+0.2)/0.2);[1,2,3].forEach(j=>{const ph=((T-s.icoT)/0.5)%1;$('wf'+j).style.opacity=T<s.icoT?0.25:(0.3+0.7*cl(1-Math.abs(ph*3-(j-0.5))))})}}}
+ if(k==='board'){$('cork').style.opacity=1;const a1=ez((T-s.c1)/0.3);const b1=$('bc1'),b2=$('bc2');b1.style.opacity=s.v===2?1:cl((T-s.c1)/0.15);const sl=sm((u-0.2)/0.4);b1.style.scale=s.v===2?mix(1,0.82,sl):(1.5-0.5*a1);
+  $('bx1').style.opacity=s.v===2?1:cl((T-s.x)/0.08);$('bx1').style.transform=`scale(${s.v===2?1:(2-ez((T-s.x)/0.2))})`;
+  if(s.v===2){const a2=ez((T-s.c1)/0.3);b2.style.opacity=cl((T-s.c1)/0.15);b2.style.scale=1.5-0.5*a2;$('bx2').style.opacity=cl((T-s.x)/0.08);$('bx2').style.transform=`scale(${2-ez((T-s.x)/0.2)})`;
+   const q=sm((T-s.c1)/0.6);$('y1').setAttribute('d',`M330 430 L${mix(330,730,q)} ${mix(430,550,q)}`);$('y1').style.opacity=1}
+  else{b1.style.left='330px';$('y1').style.opacity=0}
+  if(s.v===2)b1.style.left=mix(330,120,sl)+'px';$('cork').style.transform=`scale(${1+0.03*p})`}
+ if(k==='pin'){$('cork').style.opacity=1;$('bc1').style.opacity=0;$('bc2').style.opacity=0;$('y1').style.opacity=0;const w=$('pinw'),im=$('pini'),q=sm(cl((u-0.17)/1.0));w.style.opacity=1;
+  const sc=mix(0.58,1,q);w.style.transform=`scale(${sc*(1+0.04*cl((u-1)/(d-1)))}) rotate(${mix(3,0,q)}deg)`;w.style.border=`${mix(22,0,q)}px solid #f3ead2`;w.style.boxShadow=`0 30px 70px rgba(0,0,0,${.8*(1-q)})`;
+  place(im,'building',[0.148,0,0.703],1080);im.style.filter='saturate(.84) contrast(1.06) brightness(.9)';$('pinp').style.opacity=1-q}
+ if(k==='keybow'){$('card').style.opacity=1;$('snow').style.opacity=.6;const q=ez(u/0.5);$('burst').style.opacity=.9*cl(u/0.4);$('burst').style.transform=`scale(${0.7+0.4*ez(u/0.8)}) translateY(-120px)`;keyAt(540,720,1.1*(1+0.03*p),-5,T,s.s,1);$('keyw').style.opacity=1}
+ if(k==='part'){$('card').style.opacity=1;$('snow').style.opacity=1}
+ if(k==='part'||k==='keybow')document.querySelectorAll('.sn').forEach(e=>{const dd=e.dataset;e.style.left=(+dd.x+Math.sin(T*1.3+ +dd.p)*18)+'px';e.style.top=((+dd.y+T*dd.v)%1920)+'px'});
+ if(k==='cta'){$('cta').style.opacity=1;['c0','c1','c2','c3'].forEach(id=>{$(id).style.scale=1+0.035*u/5.5});$('lplate').style.scale=1+0.035*u/5.5;$('ctabg').style.transform=`scale(${1.12+0.03*u/5.5}) translateY(${-u*3}px)`;
+  [[s.s+0.5,'c1'],[s.s+0.9,'c2'],[s.s+0.35,'c3'],[s.s+0.35,'c0']].forEach(([t0,id])=>{const q=ez((T-t0)/0.35),e=$(id);e.style.opacity=q;e.style.transform=`translateY(${(1-q)*36}px)`})}
+ $('gradb').style.opacity=s.grad===1?1:0;$('gradt').style.opacity=s.grad===2?1:0;$('gradm').style.opacity=s.grad===3?1:0;
+ MT.forEach((m,i)=>{const e=$('m'+i);const on=T>=m.on&&T<m.off&&(force==null||(m.on>=s.s-0.01&&m.on<s.e));e.style.opacity=on?cl((T-m.on)/0.2)*cl((m.off-T)/0.15):0;
+  const v=mix(m.from,m.to,sm((T-m.a0)/(m.a1-m.a0)));$('mv'+i).textContent=Math.round(v)+'%';$('mf'+i).style.width=`calc(${Math.max(2,v)}% - 8px)`;$('mf'+i).style.opacity=v<14?(Math.sin(T*16)>0?1:.5):1});
+ TX.forEach((t,i)=>{const e=$('t'+i);const mine=force==null||(t[0]>=s.s-0.01&&t[0]<s.e);const a=t[5]?cl((t[1]-T)/0.2):cl((T-t[0])/0.2)*cl((t[1]-T)/0.14);e.style.opacity=(mine&&T>=t[0]&&T<t[1])?a:0;
+  e.style.transform=`translateY(-50%) scale(${1+0.035*cl((T-t[0])/(t[1]-t[0]))}) translateY(${t[5]?0:(1-ez((T-t[0])/0.25))*22}px)`});
+ $('grain').style.backgroundPosition=`${(n*137)%540}px ${(n*251)%540}px`;
+}
+window.render=render;window.CUTS=SH.slice(0,-1).map((x,i)=>[x.e,i,i+1]);
+</script>

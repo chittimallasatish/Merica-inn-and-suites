@@ -1,0 +1,68 @@
+# Operation Bag, Parts 2 to 5: captions
+
+All four are NOT POSTED. Nothing goes out without the owner's yes. How they were made: PRODUCTION-PARTS-2-5.md.
+Music is from Pixabay (free for commercial use, no credit needed). Natural sound comes from the Flow clips; other effects made in-house.
+
+## Part 2: Assemble the Crew (planned Dec 22)
+- File: Merica-Operation-Bag-Part-2-Film-4K.mp4 (36 s, 2160x3840, 30 fps, with sound). Cover: Merica-Operation-Bag-Part-2-Film-Cover.jpg.
+- Audience: Work crews (linemen, welders, road crews, drivers).
+- Footage: 6 Flow clips (5 new + 1 from Part 1), real entrance and breakfast photos.
+- Music: "Christmas Suspense Trailer" by Tunetank (Pixabay).
+- Date note: "3 days left" is true only if posted Dec 22.
+
+Caption (IG / TikTok / YouTube Shorts):
+Santa is hiring linemen, welders, road crews and drivers. 🎅
+Hot breakfast from 6 AM, free truck and trailer parking, CLC rates and long-stay discounts. Part 2 of 5.
+📞 Call now (903) 873-7500
+🛏️ Book now at mericainnandsuites.com (book direct and save 10%)
+#OperationBag #MericaInnAndSuites #Linemen #WorkCrew #WillsPointTX #EastTexas
+
+Facebook: same caption, "Get calls" button, link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=operation-bag-2
+
+## Part 3: The Gadgets (planned Dec 23 morning)
+- File: Merica-Operation-Bag-Part-3-Film-4K.mp4 (36 s, 2160x3840, 30 fps, with sound). Cover: Merica-Operation-Bag-Part-3-Film-Cover.jpg.
+- Audience: Everyone: families, road-trippers, crews (amenity list).
+- Footage: 3 Flow clips, real room, breakfast, lobby and entrance photos.
+- Music: "Sneaky Tiptoe Music" by alex-morgan (Pixabay), closing hit from "Christmas Suspense Trailer" by Tunetank.
+- Date note: No day count on screen.
+
+Caption (IG / TikTok / YouTube Shorts):
+Santa expected lasers. The elf gave him a king bed. 🎅
+Microwave, mini fridge, free Wi-Fi and free hot breakfast from 6 AM. Part 3 of 5.
+📞 Call now (903) 873-7500
+🛏️ Book now at mericainnandsuites.com (book direct and save 10%)
+#OperationBag #MericaInnAndSuites #KingBed #RoadTrip #WillsPointTX #EastTexas
+
+Facebook: same caption, "Get calls" button, link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=operation-bag-3
+
+## Part 4: Where Would a Thief Hide? (planned Dec 23 evening)
+- File: Merica-Operation-Bag-Part-4-Film-4K.mp4 (36 s, 2160x3840, 30 fps, with sound). Cover: Merica-Operation-Bag-Part-4-Film-Cover.jpg.
+- Audience: First Monday shoppers and vendors, Lake Tawakoni anglers.
+- Footage: 4 Flow clips (3 new + 1 from Part 1), satellite map (Copernicus Sentinel-2), real entrance and king room photos.
+- Music: "Christmas Suspense Trailer" by Tunetank (Pixabay).
+- Date note: "2 days left" and "Tomorrow: Christmas Eve" are true only if posted Dec 23.
+
+Caption (IG / TikTok / YouTube Shorts):
+Where would you hide Santa's bag? The thief picked well. 🎅
+14 miles, 17 minutes from First Monday Trade Days in Canton. Lake Tawakoni nearby. Part 4 of 5.
+📞 Call now (903) 873-7500
+🛏️ Book now at mericainnandsuites.com (book direct and save 10%)
+#OperationBag #MericaInnAndSuites #FirstMonday #CantonTX #LakeTawakoni #WillsPointTX
+
+Facebook: same caption, "Get calls" button, link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=operation-bag-4
+
+## Part 5: Mission Complete (planned Dec 24)
+- File: Merica-Operation-Bag-Part-5-Film-4K.mp4 (36 s, 2160x3840, 30 fps, with sound). Cover: Merica-Operation-Bag-Part-5-Film-Cover.jpg.
+- Audience: Everyone: thank-you to crews, families, anglers and First Monday shoppers.
+- Footage: 4 Flow clips, real room, breakfast, lobby and entrance photos.
+- Music: "Christmas Orchestral" by AtlasAudio (Pixabay).
+- Date note: "Christmas Eve" is true only if posted Dec 24.
+
+Caption (IG / TikTok / YouTube Shorts):
+The bag is back. The elf got a second chance. 🎅
+Thank you for staying with us this year. Merry Christmas, Wills Point.
+📞 Call now (903) 873-7500
+🛏️ Book now at mericainnandsuites.com (book direct and save 10%)
+#OperationBag #MericaInnAndSuites #MerryChristmas #ChristmasEve #WillsPointTX #EastTexas
+
+Facebook: same caption, "Get calls" button, link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=operation-bag-5
