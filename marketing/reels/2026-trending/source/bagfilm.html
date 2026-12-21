@@ -24,7 +24,7 @@ html,body{background:#000;width:1080px;height:1920px;overflow:hidden}
 #tint{background:#0b2a55;mix-blend-mode:soft-light;opacity:0}
 #lut{background:linear-gradient(180deg,rgba(10,60,90,.55),rgba(10,40,70,.2) 45%,rgba(255,170,80,.28));mix-blend-mode:soft-light;opacity:.55}
 #flash{opacity:0}
-#meter{position:absolute;left:190px;right:190px;top:1200px;height:34px;border:3px solid rgba(244,236,223,.85);border-radius:20px;opacity:0;box-shadow:0 0 40px rgba(0,0,0,.8)}
+#meter{position:absolute;left:190px;right:190px;top:1250px;height:34px;border:3px solid rgba(244,236,223,.85);border-radius:20px;opacity:0;box-shadow:0 0 40px rgba(0,0,0,.8)}
 #mfill{position:absolute;left:4px;top:4px;bottom:4px;border-radius:14px;background:linear-gradient(90deg,#ffdf9a,#f0b85a);box-shadow:0 0 26px #f0b85a}
 #card{background:#000;opacity:0}
 #key{position:absolute;left:190px;top:520px;width:700px;height:440px;border-radius:38px;opacity:0;overflow:hidden;background:linear-gradient(135deg,#ffffff 0%,#f4f1ea 60%,#e6e1d6 100%);border:3px solid rgba(240,184,90,.9);box-shadow:0 50px 90px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08) inset,0 2px 0 rgba(255,255,255,.25) inset}
@@ -53,7 +53,7 @@ html,body{background:#000;width:1080px;height:1920px;overflow:hidden}
   <div id="snow" class="lay"></div></div>
  <div id="cta" class="lay"><div id="ctabg" class="lay"></div>
   <div id="lplate" style="position:absolute;left:170px;top:400px;width:740px;height:200px;background:#fff;border-radius:22px;box-shadow:0 10px 50px rgba(0,0,0,.7)"><img src="photos/logo.png" style="position:absolute;left:40px;top:21px;width:660px"></div>
-  <div class="cl" id="c0" style="top:630px;font-size:50px;letter-spacing:.2em;font-weight:500;color:#f0b85a;opacity:1">SANTA PICKED HIS BASE.<div style="font-size:36px;letter-spacing:.3em;color:#f4ecdf;margin-top:10px">WILLS POINT, TEXAS</div></div>
+  <div class="cl" id="c0" style="top:630px;font-size:46px;letter-spacing:.14em;font-weight:500;color:#f0b85a;opacity:1">SANTA PICKED HIS BASE. <span style="color:#fff">YOU CAN TOO.</span><div style="font-size:36px;letter-spacing:.3em;color:#f4ecdf;margin-top:10px">WILLS POINT, TEXAS</div></div>
   <div class="cl" id="c1" style="top:770px"><div style="font-size:44px;letter-spacing:.3em;font-weight:500">CALL NOW</div><div style="font-size:124px;font-weight:700;letter-spacing:.02em;line-height:1.1">(903) 873-7500</div></div>
   <div class="cl" id="c2" style="top:1010px"><div style="font-size:44px;letter-spacing:.3em;font-weight:500">BOOK NOW</div><div style="font-size:76px;font-weight:700;letter-spacing:.02em;text-transform:none;line-height:1.2">mericainnandsuites.com</div></div>
   <div class="cl" id="c3" style="top:1230px"><span style="display:inline-block;background:#f0b85a;color:#0b1420;font-size:60px;font-weight:700;letter-spacing:.06em;padding:16px 44px;border-radius:14px;box-shadow:0 0 60px rgba(240,184,90,.5)">BOOK DIRECT AND SAVE 10%</span></div>
@@ -73,21 +73,24 @@ const FR='file:///home/user/work/bag/fr/', EA='file:///home/user/work/earth/fram
 const SH=[[0,2.5,'A',78],[2.5,5,'B',78],[5,9,'C',122],[9,11.5,'D',78],[11.5,18.5,'earth'],[18.5,22.5,'photo'],[22.5,25,'key'],[25,28,'E',92],[28,30.5,'part'],[30.5,36,'cta']];
 // text: [on,off,y px,size px,html,instant]
 const TX=[
- [0,2.5,1100,128,'SANTA&rsquo;S BAG<br><span class="g">IS GONE.</span>',1],
- [2.7,4.7,1010,42,'<span style="letter-spacing:.16em">THE ELVES SEARCHED EVERYWHERE.</span>'],
- [2.9,4.7,1100,112,'<span class="g">4 DAYS</span><br>UNTIL CHRISTMAS.'],
- [5.3,7.2,1030,92,'NO BAG. <span class="g">NO MAGIC.</span>'],
- [7.2,9.0,1030,92,'MAGIC: <span class="g" id="pct">12%</span>'],
- [9.9,11.2,1150,128,'NOT GREAT.'],
- [12.3,14.5,1290,112,'HE NEEDS <span class="g">A BASE.</span>'],
- [16.0,18.2,1260,100,'<span class="g">WILLS POINT,</span> TEXAS'],
- [18.9,22.35,1290,84,'<span class="g">BASE</span> OF OPERATIONS'],
- [19.9,22.35,1410,50,'<span style="letter-spacing:.07em">MERICA INN &amp; SUITES &middot; WILLS POINT, TX</span>'],
- [23.2,24.7,1100,120,'OPERATION BAG<br><span class="g">IS GO.</span>'],
+ [0,2.5,1010,44,'<span style="letter-spacing:.3em">DECEMBER 21 &middot; THE NORTH POLE</span>',1],
+ [0,2.5,1090,132,'SANTA&rsquo;S BAG<br><span class="g">IS GONE.</span>',1],
+ [2.7,4.7,1010,44,'<span style="letter-spacing:.2em">EVERY ELF IS OUT LOOKING.</span>'],
+ [2.9,4.7,1090,88,'<span class="g">4 DAYS LEFT</span><br>TO SAVE CHRISTMAS.'],
+ [5.3,7.2,1010,96,'NO BAG. NO MAGIC.<br><span class="g">NO CHRISTMAS.</span>'],
+ [7.2,9.0,1040,84,'SANTA&rsquo;S MAGIC: <span class="g" id="pct">12%</span>'],
+ [9.6,11.3,1130,92,'EVEN THE REINDEER<br><span class="g">IS WORRIED.</span>'],
+ [12.2,14.3,1290,82,'A RESCUE <span class="g">NEEDS A BASE.</span>'],
+ [14.5,16.0,1290,80,'SOMEWHERE WARM.<br>SOMEWHERE <span class="g">QUIET.</span>'],
+ [16.2,18.3,1260,100,'<span class="g">WILLS POINT,</span> TEXAS'],
+ [18.9,22.35,1290,66,'SANTA&rsquo;S <span class="g">BASE OF OPERATIONS</span>'],
+ [19.9,22.35,1385,38,'<span style="letter-spacing:.05em">HOT BREAKFAST AT 6 AM &middot; FREE SLEIGH PARKING</span>'],
+ [23.2,24.8,1100,104,'OPERATION BAG<br><span class="g">BEGINS TONIGHT.</span>'],
  [25.2,28.0,280,54,'<span style="letter-spacing:.3em">MEANWHILE&hellip;</span>'],
- [26.2,28.0,360,138,'WHO <span class="g">TOOK IT?</span>'],
- [28.2,30.5,880,150,'<span class="g">PART 1</span> OF 5'],
- [28.5,30.5,1100,80,'<span class="g">PART 2 TOMORROW.</span><br>FOLLOW TO SEE IT.'],
+ [26.0,28.0,360,118,'BUT WHO <span class="g">HAS THE BAG?</span>'],
+ [28.2,30.5,860,60,'<span style="letter-spacing:.3em">PART 1 OF 5</span>'],
+ [28.4,30.5,960,76,'<span class="g">TOMORROW:</span><br>SANTA BUILDS HIS CREW.'],
+ [28.9,30.5,1200,46,'<span style="letter-spacing:.2em">FOLLOW SO YOU DON&rsquo;T MISS IT</span>'],
 ];
 $('txt').innerHTML=TX.map((t,i)=>`<div class="t" id="t${i}" style="top:${t[2]}px;font-size:${t[3]}px">${t[4]}</div>`).join('');
 // grain tile, snow
