@@ -13,7 +13,7 @@ Sound (updated 12/19): every reel now uses a professionally produced track from 
 | 6 Lobby elf | Upbeat Christmas | AtlasAudio | https://pixabay.com/music/christmas-upbeat-christmas-621615/ |
 | 7 The Checkout | Epic Trailer (plus our trailer hits) | The_Mountain | https://pixabay.com/music/build-up-scenes-epic-trailer-576568/ |
 | 8 January lake | Ukulele Upbeat | The_Mountain | https://pixabay.com/music/happy-childrens-tunes-ukulele-upbeat-646760/ |
-| 9 Room Key (Santa parody) | Carol of the Bells (Christmas Epic Trailer) | VasilYatsevich | https://pixabay.com/music/christmas-carol-of-the-bells-christmas-epic-trailer-443834/ |
+| 9 and 10 Room Key (Santa parody, text and animated) | Carol of the Bells (Christmas Epic Trailer) | VasilYatsevich | https://pixabay.com/music/christmas-carol-of-the-bells-christmas-epic-trailer-443834/ |
 
 Trending sound option, added in the app: business accounts can only use cleared sounds. On TikTok, open Add sound > Commercial Music Library > Trending. On Instagram/Facebook, pick from the reel composer's music for business accounts. Mood to search for each reel: 1 "holiday pop", 2 and 5 "country upbeat", 3 "feel good", 4 "funny", 6 "christmas", 7 "epic", 8 "summer ukulele / acoustic". Lower the original sound to 0 if you swap.
 FB: use the "Get calls" button on every reel. FB link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=<slug>. IG and TikTok: CTA lines stay in the caption.
@@ -86,3 +86,11 @@ Even Santa books direct. Book direct and save 10%.
 #santa #christmasmovie #christmas2026 #holidaytravel #nicelist #willspointtx #easttexas #mericainnandsuites
 (Parody of a Christmas movie trailer. Original lines only: no movie name, clips, actors or logos.)
 Best posting window: Dec 21 to 23, before Christmas Eve.
+
+## 10. Santa at the front desk, animated version of #9 (slug: santa-desk)
+Same story as #9, now as a cartoon: Santa walks into the lobby, haggles with our front desk, gets the key. Character "voices" are cartoon babble with subtitles, so it works with the sound off too.
+Use the #9 caption, or this shorter one:
+Santa tried to pay for his room in candy canes. 🎅🍬 Our front desk drove a hard bargain: hot breakfast and sleigh parking... which were already free. 😂
+Even Santa books direct. Save 10% at mericainnandsuites.com
+📞 Call now (903) 873-7500
+#santa #christmas2026 #holidaytravel #animation #willspointtx #easttexas #mericainnandsuites
