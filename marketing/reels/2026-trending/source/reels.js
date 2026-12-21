@@ -11,6 +11,7 @@ const CLOSER=(head,sub,img)=>({d:6.2,step:0.35,lead:0.1,style:'padding:0 66px',h
   </div>
   <img class="logo ln" src="photos/logo.png" style="width:400px;margin-top:36px">
 </div>`});
+const HAT=`<svg class="ln" viewBox="0 0 200 170" style="width:260px;margin:70px auto 0;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))"><path d="M30 128 C40 60 90 20 150 30 C175 34 186 60 176 92 C168 70 150 62 140 70 C150 90 152 112 150 128 Z" fill="#c8262c"/><circle cx="178" cy="98" r="17" fill="#fff"/><rect x="18" y="122" width="150" height="34" rx="17" fill="#fff"/></svg>`;
 const REELS={
 /* 1 */ notreally:{theme:'cine',fx:'cine',flares:[[7.9,1000]],scenes:[
  {d:3.6,lead:0,step:0,html:`<div class="small ln">Told my family the plan…</div><h1 class="ln">"We're getting hotel rooms for Christmas this year."</h1>`},
@@ -94,4 +95,20 @@ const REELS={
    <div class="r ln"><span>Mini-fridge and microwave</span><b>Every room</b></div></div>`},
  {d:3.6,style:'justify-content:flex-start;padding-top:200px',html:`${P('king',1000)}<h2 class="ln" style="margin-top:70px">Fish all day.</h2><p class="s ln">Sleep warm all night.</p>`},
  CLOSER('Your January lake weekend starts here.','Book direct and save 10%.','building')]},
+/* 9 */ roomkey:{theme:'xmas',fx:'snow',flares:[[27.25,1000]],cover:28.6,scenes:[
+ {d:3.6,lead:0,step:0,html:`<div class="small ln">Three days before Christmas Eve…</div><h1 class="ln">Santa walks into a hotel in Wills Point.</h1>${HAT}`},
+ {d:3.0,html:`<div class="who ln">Santa</div><h1 class="ln">"I need a room. I've been flying all night."</h1>`},
+ {d:2.6,html:`<div class="who ln">Front desk</div><h1 class="ln">"Okay. Let's talk terms."</h1>`},
+ {d:3.6,step:1.3,html:`<div class="who ln">Santa</div><h1 class="ln">"I can pay you in candy canes."</h1><div class="who ln" style="margin-top:80px" data-t="1.5">Front desk</div><h1 class="ln" data-t="1.7">"…We take cards."</h1>`},
+ {d:3.0,step:1.0,html:`<div class="who ln">Front desk</div><h1 class="ln">"And I want two things."</h1><div class="ctr"><div class="big ln" style="margin-top:70px" data-t="1.5"><span class="steel">Two?!</span></div></div>`},
+ {d:4.0,step:0.7,style:'justify-content:flex-start;padding-top:200px',html:`${P('building',820,'center 55%')}<div class="who ln" style="margin-top:60px">Front desk</div><h2 class="ln">"Hot breakfast at 6 AM. And parking for the sleigh."</h2><p class="s ln" data-t="2.2"><b class="gold">Santa:</b> "Those are already free."</p>`},
+ {d:3.4,step:1.2,html:`<div class="who ln">Front desk</div><h1 class="ln">"Book direct. Save 10%."</h1><div class="who ln" style="margin-top:80px" data-t="1.4">Santa</div><h1 class="ln" data-t="1.6">"Welcome to the nice list."</h1>`},
+ {d:3.6,style:'justify-content:flex-start;padding-top:230px',html:`${P('breakfast',900)}<div class="who ln" style="margin-top:70px">Santa</div><h2 class="ln">"But first… I need to eat."</h2><p class="s ln">Free hot breakfast, every morning from 6 AM.</p>`},
+ {d:4.0,lead:0.15,step:0.5,html:`<div class="ctr"><div class="small ln">This Christmas</div><div class="big ln"><span class="steel">The Man<br>with the<br>Room Key</span></div><p class="s ln" style="margin-top:60px">Now checking in. Wills Point, Texas.</p></div>`},
+ {d:5.0,step:0.55,html:`<h2 class="ln">Santa's checklist</h2><div class="rows bare">
+   <div class="r ln"><span>The sleigh</span><b>Free truck and<br>trailer parking</b></div>
+   <div class="r ln"><span>The cookies</span><b>Free hot breakfast</b></div>
+   <div class="r ln"><span>The workshop</span><b>Fast free Wi-Fi</b></div>
+   <div class="r ln"><span>The nap</span><b>A king bed</b></div></div>`},
+ CLOSER('Even Santa books direct.','Book direct and save 10%.','building')]},
 };

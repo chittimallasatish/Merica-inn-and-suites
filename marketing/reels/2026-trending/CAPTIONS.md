@@ -13,6 +13,7 @@ Sound (updated 12/19): every reel now uses a professionally produced track from 
 | 6 Lobby elf | Upbeat Christmas | AtlasAudio | https://pixabay.com/music/christmas-upbeat-christmas-621615/ |
 | 7 The Checkout | Epic Trailer (plus our trailer hits) | The_Mountain | https://pixabay.com/music/build-up-scenes-epic-trailer-576568/ |
 | 8 January lake | Ukulele Upbeat | The_Mountain | https://pixabay.com/music/happy-childrens-tunes-ukulele-upbeat-646760/ |
+| 9 Room Key (Santa parody) | Carol of the Bells (Christmas Epic Trailer) | VasilYatsevich | https://pixabay.com/music/christmas-carol-of-the-bells-christmas-epic-trailer-443834/ |
 
 Trending sound option, added in the app: business accounts can only use cleared sounds. On TikTok, open Add sound > Commercial Music Library > Trending. On Instagram/Facebook, pick from the reel composer's music for business accounts. Mood to search for each reel: 1 "holiday pop", 2 and 5 "country upbeat", 3 "feel good", 4 "funny", 6 "christmas", 7 "epic", 8 "summer ukulele / acoustic". Lower the original sound to 0 if you swap.
 FB: use the "Get calls" button on every reel. FB link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=<slug>. IG and TikTok: CTA lines stay in the caption.
@@ -75,3 +76,13 @@ January is fishing season on Lake Tawakoni 🎣 Fishing tournaments, kids' fishi
 Fish all day, sleep warm all night. Book direct and save 10%.
 📞 (903) 873-7500 | 🌐 mericainnandsuites.com
 #laketawakoni #crappiefishing #stripedbass #texasfishing #mlkweekend #willspointtx
+
+## 9. The Man with the Room Key, Santa parody (slug: room-key)
+Audience: families and road trippers traveling for Christmas (plus a nod to crews: free truck and trailer parking).
+Santa walked into our front desk and tried to pay in candy canes. 🎅🍬 He asked for hot breakfast and parking for the sleigh. Both were already free. 😂
+This Christmas: The Man with the Room Key. Now checking in, Wills Point, Texas.
+Even Santa books direct. Book direct and save 10%.
+📞 Call now (903) 873-7500 | 🌐 mericainnandsuites.com
+#santa #christmasmovie #christmas2026 #holidaytravel #nicelist #willspointtx #easttexas #mericainnandsuites
+(Parody of a Christmas movie trailer. Original lines only: no movie name, clips, actors or logos.)
+Best posting window: Dec 21 to 23, before Christmas Eve.
