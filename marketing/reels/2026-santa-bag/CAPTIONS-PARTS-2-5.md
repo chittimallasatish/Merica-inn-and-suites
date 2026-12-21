@@ -66,3 +66,17 @@ Thank you for staying with us this year. Merry Christmas, Wills Point.
 #OperationBag #MericaInnAndSuites #MerryChristmas #ChristmasEve #WillsPointTX #EastTexas
 
 Facebook: same caption, "Get calls" button, link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=operation-bag-5
+
+## Full film: all 5 parts in one video
+- File: Merica-Operation-Bag-Full-Film-4K.mp4 (2 min 25 s, 2160x3840, 30 fps, with sound, about 200 MB). Cover: Merica-Operation-Bag-Full-Film-Cover.jpg. The mp4 is too large for the GitHub repo; it is in the project files and on the laptop.
+- How it was joined: Parts 1 to 4 without their "Part n of 5" card and closing card, Part 5 complete, a half-second dip to black between parts, one closing card at the end (source/join-opbag-full.sh).
+- Date note: it still says "4 days", "3 days" and "2 days" left inside the story, so it works best posted on or after Christmas Eve as the whole story. Over 90 seconds: fine for Facebook, YouTube (as a Short up to 3 minutes) and TikTok; Instagram shows reels over 3 minutes differently, this one is under.
+
+Caption (all platforms):
+Operation Bag, the whole story. Santa's bag went missing, East Texas crews answered the call, and the thief was hiding closer than anyone thought. 🎅
+Merry Christmas from Merica Inn & Suites, Wills Point.
+📞 Call now (903) 873-7500
+🛏️ Book now at mericainnandsuites.com (book direct and save 10%)
+#OperationBag #MericaInnAndSuites #WillsPointTX #EastTexas #SantaClaus #Christmas2026
+
+Facebook: same caption, "Get calls" button, link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=operation-bag-full
