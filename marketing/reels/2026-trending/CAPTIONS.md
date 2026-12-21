@@ -94,3 +94,10 @@ Santa tried to pay for his room in candy canes. 🎅🍬 Our front desk drove a 
 Even Santa books direct. Save 10% at mericainnandsuites.com
 📞 Call now (903) 873-7500
 #santa #christmas2026 #holidaytravel #animation #willspointtx #easttexas #mericainnandsuites
+
+## 11. Santa at the front desk, 3D version (slug: santa-desk-3d)
+Replaces #10. Fixed script: Santa is the guest, the front desk is staff.
+Santa tried to check in with his naughty-and-nice list and pay in candy canes. 🎅🍬 Our front desk had better ideas: free truck, trailer (and sleigh) parking, free hot breakfast from 6 AM, and 10% off when you book direct. 😂
+Even Santa books direct. 🌐 mericainnandsuites.com
+📞 Call now (903) 873-7500
+#santa #christmas2026 #holidaytravel #3danimation #willspointtx #easttexas #mericainnandsuites

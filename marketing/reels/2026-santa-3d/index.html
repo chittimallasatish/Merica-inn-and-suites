@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Rubik,sans-serif}
+canvas#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.ov{position:absolute;inset:0;pointer-events:none}
+#sub{position:absolute;left:70px;right:70px;bottom:205px;z-index:20;text-align:left}
+#who{font:700 36px/1 Rubik;letter-spacing:.22em;text-transform:uppercase;color:#f1c27a;margin-bottom:18px;text-shadow:0 3px 12px rgba(0,0,0,.9)}
+#line{font:800 64px/1.18 Merri,serif;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.8)}
+#subbg{position:absolute;top:auto;left:0;right:0;bottom:0;height:720px;z-index:19;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 45%,rgba(0,0,0,.8))}
+#intro{position:absolute;top:215px;left:0;right:0;text-align:center;z-index:20;font:500 46px/1.3 Rubik;color:#f6e7cf;text-shadow:0 3px 16px rgba(0,0,0,.9)}
+#dim{z-index:25;background:radial-gradient(90% 60% at 50% 45%,rgba(5,10,14,.55),rgba(3,5,8,.92))}
+.card{position:absolute;z-index:30;left:66px;right:66px}
+#title{top:330px;text-align:center;color:#fff}
+.small{font:500 44px/1.3 Rubik;color:#f1c27a}
+.big{font:800 150px/1.04 Merri,serif}
+.steel{background:linear-gradient(180deg,#ffffff 0%,#f4efe6 40%,#c9d3da 52%,#fff8ee 68%,#e0b27a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 20px rgba(0,0,0,.6)) drop-shadow(0 0 30px rgba(230,140,60,.35))}
+p.s{font:400 46px/1.42 Rubik;color:#e7dccd;margin-top:40px}
+#list{top:560px;color:#fff;padding:0 24px}
+h2{font:700 72px/1.2 Merri,serif}
+.rows{margin-top:44px}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:40px;padding:30px 0;border-top:2px solid rgba(255,255,255,.2);font:400 40px/1.3 Rubik;color:#e3d6c6}
+.r:last-child{border-bottom:2px solid rgba(255,255,255,.2)}
+.r b{font-weight:700;color:#fff;text-align:right}
+#closer{top:330px;background:#fff;color:#012A4D;border-radius:50px;box-shadow:0 27px 69px rgba(0,0,0,.5);padding:44px 52px 50px}
+#closer .r{border-color:#dde3ea;color:#5B6B7C}
+#closer .r b{color:#012A4D}
+#closer .panel{background:url(photos/building.jpg) center 55%/cover}
+.panel{height:500px;border-radius:40px;background:url(photos/building.jpg) center 55%/cover}
+h3{font:700 58px/1.22 Merri,serif;margin-top:44px}
+.logo{display:block;width:400px;margin:36px auto 0}
+.bar{position:absolute;left:0;right:0;height:140px;background:#000;z-index:50}
+#vig{z-index:40;background:radial-gradient(80% 62% at 50% 50%,transparent 55%,rgba(0,0,0,.6) 100%)}
+#grain{position:absolute;inset:0;z-index:45;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.07;pointer-events:none}
+#flare{z-index:41}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/jsm/"}}</script>
+</head><body>
+<canvas id="gl"></canvas>
+<div id="subbg" class="ov"></div>
+<div id="intro">Three days before Christmas Eve…</div>
+<div id="sub"><div id="who"></div><div id="line"></div></div>
+<div id="dim" class="ov" style="opacity:0"></div>
+<div id="title" class="card" style="opacity:0"><div class="small">This Christmas</div><div class="big"><span class="steel">The Man<br>with the<br>Room Key</span></div><p class="s">Now checking in. Wills Point, Texas.</p></div>
+<div id="list" class="card" style="opacity:0"><h2>Santa's checklist</h2><div class="rows">
+ <div class="r"><span>The sleigh</span><b>Free truck and<br>trailer parking</b></div>
+ <div class="r"><span>The cookies</span><b>Free hot breakfast</b></div>
+ <div class="r"><span>The workshop</span><b>Fast free Wi-Fi</b></div>
+ <div class="r"><span>The nap</span><b>A king bed</b></div></div></div>
+<div id="closer" class="card" style="opacity:0"><div class="panel"></div><h3>Even Santa books direct.</h3>
+ <p style="font:400 38px/1.4 Rubik;margin-top:16px;color:#5B6B7C">Book direct and save 10%.</p>
+ <div class="rows" style="margin-top:30px">
+  <div class="r"><span>Call now</span><b>(903) 873-7500</b></div>
+  <div class="r"><span>Book now</span><b>mericainnandsuites.com</b></div>
+  <div class="r"><span>Find us</span><b>3135 Goodnight Blvd,<br>Wills Point, TX 75169</b></div></div>
+ <img class="logo" src="photos/logo.png"></div>
+<canvas id="flare" class="ov" width="1080" height="1920"></canvas>
+<div id="vig" class="ov"></div><canvas id="grain" width="540" height="960"></canvas>
+<div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+<script src="timeline.js"></script>
+<script type="module" src="scene.js"></script>
+</body></html>
