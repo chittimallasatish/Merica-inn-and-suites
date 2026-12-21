@@ -92,6 +92,9 @@ const TX=[
  [28.4,30.3,960,76,'<span class="g">TOMORROW:</span><br>SANTA BUILDS HIS CREW.'],
  [28.9,30.3,1200,46,'<span style="letter-spacing:.2em">FOLLOW SO YOU DON&rsquo;T MISS IT</span>'],
 ];
+// Full-film cut (bagfilm.html?film=1): two lines changed so the film says WHY Santa comes to Texas (the thief's tracks lead there).
+if(new URLSearchParams(location.search).get('film')){const F={12.2:'THE THIEF&rsquo;S TRACKS <span class="g">HEAD SOUTH.</span>',18.9:'SANTA FOLLOWS. <span class="g">HIS BASE:</span>'};
+ TX.forEach(t=>{if(F[t[0]]&&t[3]>60)t[4]=F[t[0]]})}
 $('txt').innerHTML=TX.map((t,i)=>`<div class="t" id="t${i}" style="top:${t[2]}px;font-size:${t[3]}px">${t[4]}</div>`).join('');
 // grain tile, snow
 (function(){const c=document.createElement('canvas');c.width=c.height=540;const x=c.getContext('2d'),d=x.createImageData(540,540);let s=7;

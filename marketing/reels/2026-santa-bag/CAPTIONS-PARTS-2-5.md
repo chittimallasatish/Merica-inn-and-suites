@@ -69,7 +69,7 @@ Facebook: same caption, "Get calls" button, link: mericainnandsuites.com/?utm_so
 
 ## Full film: all 5 parts in one video
 - File: Merica-Operation-Bag-Full-Film-4K.mp4 (2 min 25 s, 2160x3840, 30 fps, with sound, about 200 MB). Cover: Merica-Operation-Bag-Full-Film-Cover.jpg. The mp4 is too large for the GitHub repo; it is in the project files and on the laptop.
-- How it was joined: Parts 1 to 4 without their "Part n of 5" card and closing card, Part 5 complete, a half-second dip to black between parts, one closing card at the end (source/join-opbag-full.sh).
+- How it was made (v2, story fixed 12/21): same pictures and music as the five parts, but the on-screen lines are rewritten so it reads as one story (thief's tracks lead to Texas, Santa bases at Merica, local crews search, the thief is in the same hotel, a tired elf gives the bag back). No "Part n of 5" tags or part cards, a half-second dip to black between chapters, one closing card. Line overrides: opbag-cfg.js FILM block and bagfilm.html?film=1; scripts film_render / join in source/join-opbag-full.sh.
 - Date note: it still says "4 days", "3 days" and "2 days" left inside the story, so it works best posted on or after Christmas Eve as the whole story. Over 90 seconds: fine for Facebook, YouTube (as a Short up to 3 minutes) and TikTok; Instagram shows reels over 3 minutes differently, this one is under.
 
 Caption (all platforms):

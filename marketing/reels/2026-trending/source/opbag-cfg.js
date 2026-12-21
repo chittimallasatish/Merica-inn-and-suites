@@ -73,3 +73,18 @@ window.CFGS={
   [24.7,26.3,0.50,96,'CHRISTMAS '+G('IS SAVED.')],
   [26.7,30.3,0.635,84,G('MERRY CHRISTMAS,<br>WILLS POINT.')],[28.0,30.3,0.732,46,'OPERATION BAG: MISSION COMPLETE.']]}
 };
+// Full-film cut (opbag.html?part=N&film=1): same shots and timings, but the lines are rewritten so the five parts read as ONE story.
+// No "PART n OF 5" tag, no social hooks that spoil the next scene. Key = "on time@y"; value = [html, size] or null to drop the line.
+const FILM={
+2:{'0@0.152':null,'0@0.68':['SANTA GOES UNDERCOVER.<br>'+G('EAST TEXAS HELPS.'),88],
+ '6@0.72':['WATCHES FROM<br>EVERY POLE.',60],'9.5@0.72':['KEEPS THE SLEIGH<br>READY TO FLY.',60],'13@0.72':['CHECKS EVERY ROAD<br>OUT OF TOWN.',60],
+ '19.2@0.645':['THEY CHECK IN AT SANTA&rsquo;S BASE.',62]},
+3:{'0@0.152':null,'0@0.67':['TO CATCH A THIEF,<br>'+G('SANTA NEEDS GEAR.'),100]},
+4:{'0@0.152':null,'0@0.68':['THE CREW REPORTS IN.<br>'+G('NO THIEF ON ANY ROAD.'),88],
+ '2.7@0.5':[G('2 DAYS LEFT.')+'<br>SO WHERE IS THE THIEF?',78],
+ '14.2@0.19':['NOT AT '+G('FIRST MONDAY,')+'<br>14 MILES AWAY.',76],'16.5@0.15':['NOT AT '+G('LAKE TAWAKONI.'),72],
+ '19.7@0.715':['THE SAME HOTEL AS SANTA.',62],'24.2@0.38':['ONE MISTAKE: ELF BOOTS<br>OUTSIDE THE DOOR.',64]},
+5:{'0@0.152':null,'2.7@0.635':['CHRISTMAS EVE. THE ELF<br>GAVE IT BACK AND SAID SORRY.',56],'4@0.728':[G('NO BAG, NO NIGHT SHIFT.<br>HE JUST WANTED TO SLEEP.'),58]}};
+if(new URLSearchParams(location.search).get('film'))for(const p in FILM){const c=window.CFGS[p];let used=0;
+ c.text=c.text.filter(t=>{const k=t[0]+'@'+t[2];if(!(k in FILM[p]))return true;used++;const v=FILM[p][k];if(!v)return false;t[4]=v[0];t[3]=v[1];return true});
+ if(used!==Object.keys(FILM[p]).length)throw new Error('film override key missed in part '+p)}
