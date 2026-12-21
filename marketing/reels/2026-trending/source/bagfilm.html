@@ -1,0 +1,146 @@
+<!doctype html><meta charset="utf-8">
+<!-- Operation Bag Part 1, movie-crew cut. Shot plan: marketing/reels/2026-santa-bag/PRODUCTION.md.
+     Sources: Google Flow clips (frames in /home/user/work/bag/fr/<A-E>/), Earth fly-in frames, real entrance photo. Filmed by film-bagfilm.js. -->
+<style>
+@font-face{font-family:Osw;src:url(fonts/oswald-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Osw;src:url(fonts/oswald-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Merri;src:url(fonts/merriweather-latin-800-normal.woff2);font-weight:800}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000;width:1080px;height:1920px;overflow:hidden}
+#st{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Osw;color:#f4ecdf}
+.lay{position:absolute;inset:0;width:1080px;height:1920px}
+#bg{object-fit:cover;transform-origin:50% 50%}
+#photo{background:url(photos/building.jpg) center 58%/cover;transform-origin:50% 60%;filter:saturate(.82) contrast(1.06) brightness(.9)}
+.t{position:absolute;left:40px;right:40px;text-align:center;font-weight:700;text-transform:uppercase;letter-spacing:.07em;line-height:1.08;
+   text-shadow:0 4px 30px rgba(0,0,0,.95),0 0 90px rgba(0,0,0,.8),0 2px 4px rgba(0,0,0,.9);opacity:0;transform-origin:50% 50%}
+.g{color:#f0b85a}
+.elbl{position:absolute;transform:translate(-50%,-50%);font-weight:700;letter-spacing:.18em;font-size:76px;color:#fff;text-shadow:0 2px 14px #000,0 0 40px #000;white-space:nowrap;opacity:0}
+.elbl .dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:#fff;margin-right:14px;box-shadow:0 0 18px #fff}
+.elbl.big2{font-size:86px;letter-spacing:.3em;color:rgba(255,255,255,.85)}
+.elbl.sm2{font-size:40px;font-weight:500;letter-spacing:.1em}
+.pinw{position:absolute;opacity:0;text-align:center}
+#grain{mix-blend-mode:overlay;opacity:.16;background-size:540px 540px}
+#vig{background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 48%,rgba(0,0,10,.5) 100%)}
+#tint{background:#0b2a55;mix-blend-mode:soft-light;opacity:0}
+#lut{background:linear-gradient(180deg,rgba(10,60,90,.55),rgba(10,40,70,.2) 45%,rgba(255,170,80,.28));mix-blend-mode:soft-light;opacity:.55}
+#flash{opacity:0}
+#meter{position:absolute;left:190px;right:190px;top:1200px;height:34px;border:3px solid rgba(244,236,223,.85);border-radius:20px;opacity:0;box-shadow:0 0 40px rgba(0,0,0,.8)}
+#mfill{position:absolute;left:4px;top:4px;bottom:4px;border-radius:14px;background:linear-gradient(90deg,#ffdf9a,#f0b85a);box-shadow:0 0 26px #f0b85a}
+#card{background:#000;opacity:0}
+#key{position:absolute;left:190px;top:520px;width:700px;height:440px;border-radius:38px;opacity:0;overflow:hidden;background:linear-gradient(135deg,#123f6b 0%,#052544 55%,#021a31 100%);border:3px solid rgba(240,184,90,.9);box-shadow:0 50px 90px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08) inset,0 2px 0 rgba(255,255,255,.25) inset}
+.kstripe{position:absolute;left:0;right:0;top:64px;height:78px;background:linear-gradient(#05080c,#151b22 50%,#05080c)}
+.klogo{position:absolute;left:44px;top:190px;width:470px;filter:brightness(0) invert(1)}
+.kchip{position:absolute;right:48px;top:186px;width:92px;height:70px;border-radius:12px;background:linear-gradient(135deg,#ffe2a6,#c98f35 60%,#f0b85a);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.krk{position:absolute;right:48px;bottom:40px;font-size:34px;font-weight:700;letter-spacing:.22em;color:#f0b85a}
+.kshine{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.22) 48%,rgba(255,255,255,0) 60%)}
+#burst{position:absolute;left:-160px;top:160px;width:1400px;height:1200px;background:radial-gradient(ellipse at 50% 50%,rgba(255,214,140,.95),rgba(240,184,90,.45) 30%,rgba(240,184,90,0) 66%);opacity:0}
+.sn{position:absolute;border-radius:50%;background:#fff}
+#cta{opacity:0}
+#ctabg{background:url(photos/building.jpg) center 58%/cover;filter:blur(14px) brightness(.36) saturate(.9);transform:scale(1.12)}
+.cl{position:absolute;left:70px;right:70px;text-align:center;opacity:0}
+</style>
+<div id="st">
+ <img id="bg" class="lay">
+ <div id="photo" class="lay" style="opacity:0"></div>
+ <div id="phg" class="lay" style="opacity:0;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.6) 70%,rgba(0,0,0,.6) 78%,rgba(0,0,0,0) 90%)"></div>
+ <div id="earthl" class="lay" style="opacity:0">
+  <div id="lbl-np" class="elbl"><span class="dot"></span>NORTH POLE</div><div id="lbl-tx" class="elbl big2">TEXAS</div><div id="lbl-dfw" class="elbl sm2">Dallas</div>
+  <div id="lbl-wp" class="pinw"><svg viewBox="-50 -110 100 120" width="120" height="144"><path d="M0 0 C-30 -40 -40 -60 -40 -80 A40 40 0 1 1 40 -80 C40 -60 30 -40 0 0Z" fill="#da2e34" stroke="#fff" stroke-width="5"/><circle cy="-80" r="15" fill="#fff"/></svg></div>
+ </div>
+ <div id="tint" class="lay"></div>
+ <div id="card" class="lay"><div id="burst"></div>
+  <div id="key"><div class="kstripe"></div><img src="photos/logo.png" class="klogo"><div class="kchip"></div><div class="krk">ROOM KEY</div><div class="kshine"></div></div>
+  <div id="snow" class="lay"></div></div>
+ <div id="cta" class="lay"><div id="ctabg" class="lay"></div>
+  <img src="photos/logo.png" style="position:absolute;left:190px;top:430px;width:700px;filter:brightness(0) invert(1) drop-shadow(0 6px 30px #000)">
+  <div class="cl" id="c0" style="top:610px;font-size:50px;letter-spacing:.2em;font-weight:500;color:#f0b85a;opacity:1">SANTA PICKED HIS BASE.<div style="font-size:36px;letter-spacing:.3em;color:#f4ecdf;margin-top:10px">WILLS POINT, TEXAS</div></div>
+  <div class="cl" id="c1" style="top:770px"><div style="font-size:44px;letter-spacing:.3em;font-weight:500">CALL NOW</div><div style="font-size:124px;font-weight:700;letter-spacing:.02em;line-height:1.1">(903) 873-7500</div></div>
+  <div class="cl" id="c2" style="top:1010px"><div style="font-size:44px;letter-spacing:.3em;font-weight:500">BOOK NOW</div><div style="font-size:76px;font-weight:700;letter-spacing:.02em;text-transform:none;line-height:1.2">mericainnandsuites.com</div></div>
+  <div class="cl" id="c3" style="top:1230px"><span style="display:inline-block;background:#f0b85a;color:#0b1420;font-size:60px;font-weight:700;letter-spacing:.06em;padding:16px 44px;border-radius:14px;box-shadow:0 0 60px rgba(240,184,90,.5)">BOOK DIRECT AND SAVE 10%</span></div>
+ </div>
+ <div id="meter"><div id="mfill"></div></div>
+ <div id="txt" class="lay"></div>
+ <div id="flash" class="lay"></div>
+ <div id="lut" class="lay"></div>
+ <div id="vig" class="lay"></div>
+ <div id="grain" class="lay"></div>
+</div>
+<script src="file:///home/user/work/earth/frames/labels.js"></script>
+<script>
+const $=id=>document.getElementById(id), cl=x=>Math.min(1,Math.max(0,x)), ez=x=>{x=cl(x);return 1-Math.pow(1-x,3)}, sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const FR='file:///home/user/work/bag/fr/', EA='file:///home/user/work/earth/frames/e';
+// shots: [start,end,kind,clip,frames]
+const SH=[[0,2.5,'A',78],[2.5,5,'B',78],[5,9,'C',122],[9,11.5,'D',78],[11.5,18.5,'earth'],[18.5,22.5,'photo'],[22.5,25,'key'],[25,28,'E',92],[28,30.5,'part'],[30.5,36,'cta']];
+// text: [on,off,y px,size px,html,instant]
+const TX=[
+ [0,2.5,1100,128,'SOMEONE<br><span class="g">ROBBED SANTA.</span>',1],
+ [2.7,4.7,1010,42,'<span style="letter-spacing:.16em">THE ELVES SEARCHED EVERYWHERE.</span>'],
+ [2.9,4.7,1100,112,'<span class="g">4 DAYS</span><br>UNTIL CHRISTMAS.'],
+ [5.3,7.2,1030,92,'NO BAG. <span class="g">NO MAGIC.</span>'],
+ [7.2,9.0,1030,92,'MAGIC: <span class="g" id="pct">12%</span>'],
+ [9.9,11.2,1150,128,'NOT GREAT.'],
+ [12.3,14.5,1290,112,'HE NEEDS <span class="g">A BASE.</span>'],
+ [16.0,18.2,1260,100,'<span class="g">WILLS POINT,</span> TEXAS'],
+ [18.9,22.35,1290,84,'<span class="g">BASE</span> OF OPERATIONS'],
+ [19.9,22.35,1410,50,'<span style="letter-spacing:.07em">MERICA INN &amp; SUITES &middot; WILLS POINT, TX</span>'],
+ [23.2,24.7,1100,120,'OPERATION BAG<br><span class="g">IS GO.</span>'],
+ [25.2,28.0,280,54,'<span style="letter-spacing:.3em">MEANWHILE&hellip;</span>'],
+ [26.2,28.0,360,138,'WHO <span class="g">TOOK IT?</span>'],
+ [28.2,30.5,880,150,'<span class="g">PART 1</span> OF 5'],
+ [28.5,30.5,1100,80,'<span class="g">PART 2 TOMORROW.</span><br>FOLLOW TO SEE IT.'],
+];
+$('txt').innerHTML=TX.map((t,i)=>`<div class="t" id="t${i}" style="top:${t[2]}px;font-size:${t[3]}px">${t[4]}</div>`).join('');
+// grain tile, snow
+(function(){const c=document.createElement('canvas');c.width=c.height=540;const x=c.getContext('2d'),d=x.createImageData(540,540);let s=7;
+ for(let i=0;i<d.data.length;i+=4){s=(s*1103515245+12345)&0x7fffffff;const v=110+(s>>16)%36;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+ x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`;
+ let h='',r=3;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+ for(let i=0;i<70;i++){const z=2+rnd()*6;h+=`<div class="sn" data-x="${rnd()*1080}" data-y="${rnd()*1920}" data-v="${60+rnd()*160}" data-p="${rnd()*6}" style="width:${z}px;height:${z}px;opacity:${.25+rnd()*.5}"></div>`}
+ $('snow').innerHTML=h;})();
+async function setBg(src){const e=$('bg');if(e.dataset.src!==src){e.src=src;e.dataset.src=src;await e.decode().catch(()=>{})}}
+function flash(col,a){const f=$('flash');f.style.background=col;f.style.opacity=a}
+async function render(T){
+ const s=SH.find(x=>T>=x[0]&&T<x[1])||SH[SH.length-1], k=s[2], u=T-s[0], n=Math.round(T*30);
+ const bg=$('bg');let bgOn=0,tint=0;bg.style.filter='';bg.style.transform='';
+ if(s[3]){bgOn=1;const fi=Math.min(s[3],Math.max(1,Math.round(u*30)+1));await setBg(FR+k+'/'+String(fi).padStart(4,'0')+'.jpg');
+  const push=1+0.035*(u/(s[1]-s[0]));let tr=`scale(${push})`;
+  if(k==='A'){bg.style.filter='brightness(1.35) contrast(1.05)';tr=`scale(${1+0.09*(u/2.5)})`}
+  if(k==='C'){bg.style.filter='saturate(.85) hue-rotate(-6deg) brightness(1.18)';tint=.45}
+  if(k==='D'&&T>11.38){const w=sm((T-11.38)/0.12);tr=`translateY(${w*500}px) scale(${push+0.4*w},${push+5*w})`;bg.style.filter=`blur(${w*30}px) brightness(${1-0.3*w})`}
+  bg.style.transform=tr}
+ if(k==='earth'){bgOn=1;const fi=Math.max(0,Math.min(209,Math.round(u*30)));await setBg(EA+String(fi).padStart(5,'0')+'.jpg');
+  if(u<0.12){const w=1-sm(u/0.12);bg.style.transform=`translateY(${-w*500}px) scale(${1+0.4*w},${1+5*w})`;bg.style.filter=`blur(${w*30}px) saturate(.9)`}else bg.style.filter=u>4.6?`saturate(${.9+.25*cl((u-4.6)/.6)}) contrast(${1+.18*cl((u-4.6)/.6)}) brightness(${1+.1*cl((u-4.6)/.6)})`:'saturate(.9)';
+  tint=.28*cl(1-(u-6)/0.8);
+  const L=(window.EARTH_LBL||{})[fi]||{};const place=(id,p,a)=>{const e=$(id);if(!p||a<=.01){e.style.opacity=0;return}e.style.opacity=a;e.style.left=p[0]+'px';e.style.top=p[1]+'px'};
+  place('lbl-np',L.np,cl(1-(u-1.9)/0.5)*cl((u-0.3)/0.3));
+  place('lbl-tx',L.tx,L.h<4500&&L.h>250?cl((4500-L.h)/1500)*cl((L.h-250)/300):0);
+  place('lbl-dfw',L.dfw,L.h<900&&L.h>40?cl((900-L.h)/300)*cl((L.h-40)/40):0);
+  const pk=ez((u-5.0)/0.45);place('lbl-wp',L.wp,pk*cl((6.75-u)/0.2));$('lbl-wp').style.transform=`translate(-50%,calc(-100% + ${-70*(1-pk)}px))`}
+ $('earthl').style.opacity=k==='earth'?1:0;bg.style.opacity=bgOn;$('tint').style.opacity=tint;
+ // photo
+ const ph=$('photo');ph.style.opacity=k==='photo'?1:0;$('phg').style.opacity=k==='photo'?cl((T-18.9)/0.3):0;if(k==='photo')ph.style.transform=`scale(${1.02+0.09*u/3.9})`;
+ // key card + part card
+ const card=$('card');card.style.opacity=(k==='key'||k==='part')?1:0;
+ const ky=$('key'),bu=$('burst');ky.style.opacity=0;bu.style.opacity=0;$('snow').style.opacity=k==='part'?1:0;
+ if(k==='key'&&T>=22.8){const q=cl((T-22.8)/0.2),sh=T<23.25?Math.sin(T*95)*14*(23.25-T)/0.45:0;ky.style.opacity=1;ky.style.filter=q<1?`blur(${(1-q)*14}px)`:'';
+  ky.style.transform=`perspective(1600px) translate(${sh}px,${-sh*.6}px) scale(${2.6-1.6*ez(q)}) rotateX(${18-6*ez(q)}deg) rotate(${-20+13*ez(q)}deg)`;ky.querySelector('.kshine').style.transform=`translateX(${-60+120*cl((T-23)/1.6)}%)`;
+  bu.style.opacity=q<1?q:Math.max(.42,1-(T-23.0)/0.9);bu.style.transform=`scale(${0.5+0.6*ez((T-22.8)/0.5)})`}
+ if(k==='part')document.querySelectorAll('.sn').forEach(e=>{const d=e.dataset;e.style.left=(+d.x+Math.sin(T*1.3+ +d.p)*18)+'px';e.style.top=((+d.y+T*d.v)%1920)+'px'});
+ // cta
+ const ct=$('cta');ct.style.opacity=k==='cta'?1:0;
+ if(k==='cta'){['c0','c1','c2','c3'].forEach(id=>{$(id).style.scale=1+0.035*u/5.5});document.querySelector('#cta img').style.scale=1+0.035*u/5.5;$('ctabg').style.transform=`scale(${1.12+0.03*u/5.5}) translateY(${-u*3}px)`;[[30.8,'c1'],[31.3,'c2'],[30.6,'c3']].forEach(([t0,id])=>{const q=ez((T-t0)/0.35),e=$(id);e.style.opacity=q;e.style.transform=`translateY(${(1-q)*36}px)`});
+  $('c0').style.opacity=ez((T-30.6)/0.4)}
+ // meter
+ const m=$('meter');m.style.opacity=(T>=5.3&&T<9)?cl((T-5.3)/0.2)*cl((9-T)/0.15):0;const lv=100-88*sm((T-5.4)/2.4);
+ $('mfill').style.width=`calc(${lv}% - 8px)`;$('mfill').style.opacity=lv<14?(Math.sin(T*16)>0?1:.45):1;
+ // text
+ TX.forEach((t,i)=>{const e=$('t'+i);const a=t[5]?cl((t[1]-T)/0.01+1)*(T<t[1]?1:0):cl((T-t[0])/0.2)*cl((t[1]-T)/0.14);e.style.opacity=(T>=t[0]&&T<t[1])?a:0;
+  e.style.transform=`scale(${1+0.035*cl((T-t[0])/(t[1]-t[0]))}) translateY(${t[5]?0:(1-ez((T-t[0])/0.25))*22}px)`});
+ // flashes: flare cut 5.0, bloom to gold 18.5, burst to white 25.0, gold dip 30.5, smash black handled by cuts
+ let fa=0,fc='#ffe9bf';const bump=(c,w1,w2)=>Math.max(0,T<c?1-(c-T)/w1:1-(T-c)/w2);
+ const g=bump(18.5,0.08,0.12)*0.75;if(g>fa){fa=g;fc='#ffd28a'}
+ flash(fc,cl(fa));
+ $('grain').style.backgroundPosition=`${(n*137)%540}px ${(n*251)%540}px`;
+}
+window.render=render;
+</script>
