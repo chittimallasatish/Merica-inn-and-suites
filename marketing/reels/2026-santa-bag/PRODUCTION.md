@@ -183,3 +183,25 @@ Continuity note: Santa's coat differs slightly between C and D (jacket length, c
 - Opening line must be "SANTA'S BAG IS GONE." (owner rejected "Someone robbed Santa."). Fixed.
 - The hotel logo must always be shown in its real colours (navy and red on white), never recoloured or inverted. Key card is now white with the real logo; closing card shows the logo on a white plate. Fixed.
 - Owner found the on-screen script "not strong". Rewritten (final lines): DECEMBER 21, THE NORTH POLE / SANTA'S BAG IS GONE. / EVERY ELF IS OUT LOOKING. 4 DAYS LEFT TO SAVE CHRISTMAS. / NO BAG. NO MAGIC. NO CHRISTMAS. / SANTA'S MAGIC: 12% / EVEN THE REINDEER IS WORRIED. / A RESCUE NEEDS A BASE. / SOMEWHERE WARM. SOMEWHERE QUIET. / WILLS POINT, TEXAS / SANTA'S BASE OF OPERATIONS, HOT BREAKFAST AT 6 AM, FREE SLEIGH PARKING / OPERATION BAG BEGINS TONIGHT. / MEANWHILE... BUT WHO HAS THE BAG? / PART 1 OF 5, TOMORROW: SANTA BUILDS HIS CREW. FOLLOW SO YOU DON'T MISS IT / SANTA PICKED HIS BASE. YOU CAN TOO. + CTA.
+
+## 10. Transitions supervisor
+
+Owner note (Dec 21): the transitions between clips were not smooth and not in one pattern, in picture and in sound. This applies to this reel and every future reel.
+
+One pattern is now used on all 9 cuts (2.5, 5, 9, 11.5, 18.5, 22.5, 25, 28, 30.5 s):
+
+- Picture: the same 10-frame cross-dissolve with a slight push-in on the outgoing shot. The whip pan and the gold flash are gone.
+- Sound: one continuous music bed held within about 2 dB, clip sound level-matched and cross-faded 0.3 s, and the same soft whoosh centred on every cut.
+
+Supervisor's first review and the fixes:
+
+| Cut | Finding | Fix |
+|---|---|---|
+| 2.5 | Hook title popped off inside the dissolve | Text now ends at 2.3, before the dissolve |
+| 9.0 | Music bed sagged before the cut | Level rider on the bed |
+| 11.5 | Bright flash into the Earth shot, level step | Earth shot opens darker and eases up; wind layer glues the sound |
+| 25.0 | Key card ghosted over the next shot, uneven sound | Card fades out by 24.8; wind layer under the next shot |
+| 28.0 | 11 dB jump at 27.6 | Rider and lower whoosh; a small dip remains at 27.4 to 27.6 |
+| 30.5 | Call and book lines popped in during the dissolve | Lines start after the dissolve ends |
+
+Final mix: -14.3 LUFS, true peak -1.4 dB. Tools: `film-bagfilm-x.js` (renders both sides of each cut) and `blend-x.py` (blends them), in `2026-trending/source/`.
