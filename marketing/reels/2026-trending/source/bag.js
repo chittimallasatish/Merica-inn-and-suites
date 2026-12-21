@@ -63,13 +63,23 @@ const KEY=`<svg id="key" viewBox="0 0 640 400" style="width:640px;display:block;
  <text x="46" y="300" font-family="Rubik" font-weight="500" font-size="30" letter-spacing="6" fill="#e8b66a">INN &amp; SUITES</text>
  <text x="596" y="350" text-anchor="end" font-family="Rubik" font-weight="700" font-size="30" fill="#c8d4e1">ROOM KEY</text></svg>`;
 
+window.setEarth=async T=>{const e=$('earth'); if(!e) return; const fi=Math.max(0,Math.min(209,Math.round((T-11.4)*30)));
+  const src='file:///home/user/work/earth/frames/e'+String(fi).padStart(5,'0')+'.jpg'; if(e.dataset.src!==src){e.src=src;e.dataset.src=src;await e.decode().catch(()=>{});}};
 const BAG={
- bag1:{theme:'xmas',fx:'snow',flares:[[20.0,700]],cover:1.2,
+ bag1:{theme:'xmas',fx:'snow',flares:[[21.8,700]],cover:1.2,
  scenes:[
  {d:3.0,lead:0,step:0,html:`<div class="ctr"><div class="who ln" style="color:#ff5a5f;font-size:46px">4 days to Christmas</div><div class="big ln"><span class="steel">Santa's bag<br>is gone.</span></div></div>`},
  {d:4.0,step:1.6,lead:0.1,style:'justify-content:flex-start;padding-top:190px',html:`${WALL}<h2 class="ln ctr" style="margin-top:40px" data-t="0.4">Somewhere up north…</h2><h2 class="ln ctr" data-t="2.0"><span class="red" style="color:#ff6b6f">somebody got naughty.</span></h2>`},
  {d:4.4,style:'justify-content:flex-start;padding-top:190px',html:`${SANTA}<div class="ctr" style="margin-top:50px"><h1 class="ln" data-t="1.0">No bag.</h1><h1 class="ln" data-t="2.0">No magic.</h1><h1 class="ln" data-t="3.0"><span style="color:#ff6b6f">No Christmas.</span></h1></div>`},
- {d:5.2,style:'justify-content:flex-start;padding-top:180px',html:`${MAP}<div class="ctr" style="margin-top:40px"><h2 class="ln" data-t="0.3">Every rescue needs a base.</h2><p class="s ln" data-t="1.9" style="margin-top:14px">Somewhere quiet. Somewhere central.</p><p class="s ln" data-t="3.2" style="margin-top:4px"><b class="gold">Free parking for a sleigh.</b></p></div>`},
+ {d:7.0,style:'padding:0;justify-content:flex-start',html:`<div id="earthwrap" style="position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden">
+   <img id="earth" style="position:absolute;inset:0;width:1080px;height:1920px">
+   <div style="position:absolute;left:0;right:0;bottom:0;height:720px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.78) 55%,rgba(0,0,0,.9))"></div>
+   <div id="lbl-np" class="elbl"><span class="dot"></span>NORTH POLE</div>
+   <div id="lbl-tx" class="elbl big2">TEXAS</div>
+   <div id="lbl-dfw" class="elbl sm2">Dallas</div>
+   <div id="lbl-wp" class="pinw"><svg viewBox="-50 -110 100 120" width="120" height="144"><path d="M0 0 C-30 -40 -40 -60 -40 -80 A40 40 0 1 1 40 -80 C40 -60 30 -40 0 0Z" fill="#da2e34" stroke="#fff" stroke-width="5"/><circle cy="-80" r="15" fill="#fff"/></svg><div class="pint">Wills Point, TX</div></div>
+   <div class="ctr" style="position:absolute;left:60px;right:60px;bottom:240px"><h2 class="ln" data-t="0.4">Every rescue needs a base.</h2><p class="s ln" data-t="3.4" style="margin-top:14px">Somewhere quiet. Somewhere central.</p><p class="s ln" data-t="5.4" style="margin-top:4px"><b class="gold">Free parking for a sleigh.</b></p></div>
+ </div>`},
  {d:3.4,step:0.6,style:'justify-content:flex-start;padding-top:190px',html:`<div class="panel ln" id="bld" style="height:1020px;background-image:url(photos/building.jpg);background-position:center 55%;background-size:115%"></div><div class="who ln" style="margin-top:50px;text-align:center">Base of operations</div><h1 class="ln ctr" style="font-size:84px">Merica Inn &amp; Suites</h1>`},
  {d:4.0,cut:1,lead:0.6,step:0.6,html:`<div class="ctr">${KEY}<div class="small ln" style="letter-spacing:.3em;text-transform:uppercase;color:#e8b66a">Operation</div><div class="big ln" style="font-size:190px"><span class="steel">BAG</span></div><h2 class="ln" style="margin-top:30px">…begins.</h2></div>`},
  {d:2.6,lead:0.1,step:0.6,html:`<div class="ctr"><div class="who ln">Part 1 of 5</div><h1 class="ln">Part 2 tomorrow.</h1><p class="s ln">Follow so you don't miss it.</p></div>`},
@@ -90,10 +100,17 @@ const BAG={
     const pt=rt.getPointAtLength(L*k), s=$('sleigh'); s.setAttribute('cx',pt.x); s.setAttribute('cy',pt.y); s.setAttribute('opacity',k>0.98?0:1);
     const pk=ez((T-13.9)/0.5); const pn=$('pin'); pn.setAttribute('opacity',pk); pn.setAttribute('transform',`translate(640,${770-60*(1-pk)})`);
     $('mapz').style.transform=`scale(${1+0.35*ez((T-14.2)/2.2)})`;}
+  // earth fly (scene 11.4 -> 18.4): labels follow the globe
+  if($('earth')&&window.EARTH_LBL){const fi=Math.max(0,Math.min(209,Math.round((T-11.4)*30))), L=EARTH_LBL[fi]||{}, tt=T-11.4;
+   const place=(id,p,a)=>{const e=$(id); if(!p||a<=0.01){e.style.opacity=0;return} e.style.opacity=a; e.style.left=p[0]+'px'; e.style.top=p[1]+'px';};
+   place('lbl-np',L.np, cl1(1-(tt-1.6)/0.6)*cl1(tt/0.4));
+   place('lbl-tx',L.tx, L.h<4500&&L.h>250? cl1((4500-L.h)/1500)*cl1((L.h-250)/300):0);
+   place('lbl-dfw',L.dfw, L.h<900&&L.h>40? cl1((900-L.h)/300)*cl1((L.h-40)/40):0);
+   const pk=ez((tt-5.6)/0.5); place('lbl-wp',L.wp, pk); $('lbl-wp').style.transform=`translate(-50%,calc(-100% + ${-70*(1-pk)}px))`;}
   // building push-in
-  const bl=$('bld'); if(bl) bl.style.backgroundSize=`${115+12*cl1((T-16.6)/3.4)}%`;
+  const bl=$('bld'); if(bl) bl.style.backgroundSize=`${115+12*cl1((T-18.4)/3.4)}%`;
   // key card slam at 20.0
-  const ky=$('key'); if(ky){const k=cl1((T-20.0)/0.28), sh=T>20.28&&T<20.6?Math.sin(T*90)*10*(20.6-T)/0.32:0;
-    ky.style.opacity=T<20?0:1; ky.style.transform=`translate(${sh}px,0) scale(${3-2*ez(k)}) rotate(${-24+18*ez(k)}deg)`;}
+  const ky=$('key'); if(ky){const k=cl1((T-21.8)/0.28), sh=T>22.08&&T<22.4?Math.sin(T*90)*10*(22.4-T)/0.32:0;
+    ky.style.opacity=T<21.8?0:1; ky.style.transform=`translate(${sh}px,0) scale(${3-2*ez(k)}) rotate(${-24+18*ez(k)}deg)`;}
  }}
 };

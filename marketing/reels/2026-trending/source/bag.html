@@ -72,12 +72,19 @@ p.s{font:400 46px/1.42 Rubik;margin-top:36px}
 #vig{position:absolute;inset:0;z-index:40;pointer-events:none;background:radial-gradient(75% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.65) 100%)}
 #grain{position:absolute;inset:0;z-index:45;width:1080px;height:1920px;mix-blend-mode:overlay;opacity:.2;pointer-events:none}
 .ctr{text-align:center}
+.elbl{position:absolute;transform:translate(-50%,-50%);font:700 40px/1 Rubik;letter-spacing:.2em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9),0 0 24px rgba(0,0,0,.6);white-space:nowrap;opacity:0;z-index:3}
+.elbl .dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:#ff5a5f;margin-right:14px;box-shadow:0 0 0 6px rgba(255,90,95,.35)}
+.elbl.big2{font:800 84px/1 Merri,serif;letter-spacing:.12em}
+.elbl.sm2{font:500 36px/1 Rubik;letter-spacing:.08em}
+.pinw{position:absolute;transform:translate(-50%,-100%);opacity:0;z-index:4;text-align:center;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.pinw svg{display:block;margin:0 auto}
+.pint{position:absolute;left:50%;top:160px;transform:translateX(-50%);white-space:nowrap;font:700 50px/1 Rubik;color:#fff;background:rgba(1,42,77,.85);padding:18px 30px;border-radius:20px;border:3px solid #e8b66a}
 </style></head><body>
 <div id="stage"></div>
 <canvas id="fx" width="1080" height="1920" style="position:absolute;inset:0;pointer-events:none;z-index:30"></canvas>
 <div id="vig"></div><canvas id="grain" width="540" height="960"></canvas>
 <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
-<script src="reels.js"></script><script src="bag.js"></script>
+<script src="reels.js"></script><script src="bag.js"></script><script src="file:///home/user/work/earth/frames/labels.js"></script>
 <script>
 const R=BAG[location.hash.slice(1)];
 document.body.className=R.theme;
