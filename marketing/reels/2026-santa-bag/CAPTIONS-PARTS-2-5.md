@@ -80,3 +80,14 @@ Merry Christmas from Merica Inn & Suites, Wills Point.
 #OperationBag #MericaInnAndSuites #WillsPointTX #EastTexas #SantaClaus #Christmas2026
 
 Facebook: same caption, "Get calls" button, link: mericainnandsuites.com/?utm_source=facebook&utm_campaign=operation-bag-full
+
+## Full film: new music (v3, Dec 21 evening)
+
+The Pixabay track by Tunetank was claimed on YouTube ("Scary Christmas", via CloudSystem) and the Short was blocked worldwide. The film's sound was rebuilt with music from the YouTube Studio Audio Library, all under the YouTube Audio Library licence (no credit needed). The picture is unchanged.
+
+- Chapters 1, 2 and 4: "Moving In The Shadows" by The Soundlings.
+- Chapter 3: "Sneaky Spelunking" by Joel Cummins.
+- Chapter 5: "Joy To The World" by DJ Williams.
+- Beds: `music-v3/part1-bed.wav` to `part5-bed.wav`. Builders: `2026-trending/source/music/build_bagfilm.py` (4th argument = bed) and `build_opbag.py`.
+- Do not use the Tunetank, AtlasAudio or Sonican tracks again: they are registered with Content ID. The separate Parts 1 to 5 files still carry the old music and must not be posted as they are.
+- One file for every platform: `Merica-Operation-Bag-Full-Film-1080-v3.mp4` (upload copy of the 4K master).
