@@ -1,7 +1,7 @@
 # Mix for Operation Bag Part 1, movie-crew cut (36 s). v3: continuous music bed, level-matched clip sound, the same whoosh on every cut. Cue sheet: marketing/reels/2026-santa-bag/PRODUCTION.md section 7.
 # Music: originally Pixabay "Christmas Suspense Trailer" by Tunetank (claimed on YouTube Dec 21; do not use). Re-score beds come from the YouTube Audio Library. Natural sound comes from the Google Flow clips; other effects are synthesised here.
 # Usage: python3 build_bagfilm.py track.mp3 <dir with A-E.mp4> out.wav
-import numpy as np, sys, subprocess, wave
+import numpy as np, sys, subprocess, wave, os
 SR=44100; rng=np.random.default_rng(21); D=36.0
 src,clips,out=sys.argv[1:4]; BED=sys.argv[4] if len(sys.argv)>4 else None   # optional 36 s music bed (re-score): replaces the Tunetank cue below
 def load(f,ss=None,t=None):
@@ -38,7 +38,7 @@ def ride(t0,t1,target=0.11,win=0.5,maxg=2.2):
     g=np.clip(target/env,1/maxg,maxg); g=np.convolve(g,np.ones(w_)/w_,'same')
     e=int(0.3*SR); r=np.ones(len(g)); r[:e]=np.linspace(0,1,e); r[-e:]=np.linspace(1,0,e)
     mus[i0:i1]=x*(1+(g-1)*r)[:,None]
-ride(1.0,22.3); ride(24.2,30.3)
+if not os.environ.get('OPBAG_NORIDE'): ride(1.0,22.3); ride(24.2,30.3)   # a written score carries its own dynamics
 def tt(d):return np.arange(int(d*SR))/SR
 def st(x):return np.stack([x,x],1).astype(np.float32)
 def whoosh(d=0.5):

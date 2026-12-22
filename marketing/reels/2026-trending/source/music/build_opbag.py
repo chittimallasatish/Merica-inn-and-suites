@@ -71,6 +71,8 @@ def nat(rows):
         put(fx,c,t0-pre,1.0,fi=0.3 if t0>0 else 0.02,fo=0.3)
 C=lambda k:f'{clips}/{k}.mp4'; E=f'{clips1}/E.mp4'
 put(fx,wind(36.0),0.0,0.055,fi=0.5,fo=1.5)   # one low glue layer under the whole reel so photo shots never drop to nothing
+if os.environ.get('OPBAG_NORIDE'):   # a written score carries its own dynamics: no rider, no gain cues
+    ride=lambda *a,**k: None; gain=lambda *a,**k: None
 if part==2:
     CUTS=[2.5,5,8.5,12,15.5,19,22.5,25,28,30.5]
     gain([(0,0),(20.5,0),(22.0,5),(25.0,5),(26.5,0),(36,0)]); ride(0.8,19.8,0.11); ride(20.0,26.3,0.10)
