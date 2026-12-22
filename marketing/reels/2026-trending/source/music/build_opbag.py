@@ -2,7 +2,7 @@
 # level-matched natural sound from the Flow clips cross-faded over the cuts, the SAME whoosh centred on every cut, story accents only.
 # Cue sheets: marketing/reels/2026-santa-bag/PRODUCTION-PARTS-2-5.md (music director section).
 # Usage: python3 build_opbag.py <part> <bed.wav> <dir with Part 2-5 clips> <dir with Part 1 clips> out.wav
-import numpy as np, sys, subprocess, wave
+import numpy as np, sys, subprocess, wave, os
 SR=44100; D=36.0; N=int(D*SR)
 part=int(sys.argv[1]); bedf,clips,clips1,out=sys.argv[2:6]
 rng=np.random.default_rng(20+part)
@@ -99,7 +99,10 @@ if part==4:
     put(fx,bell(2637,0.8,0.15),24.4,0.07); put(fx,sparkle(0.9),25.9,0.10); ticks(28.0,30.3); cta()
 if part==5:
     CUTS=[2.5,6,9.5,12,14.5,17,20,23.5,26.5,30.5]
-    gain([(0,0),(22.3,0),(22.8,-2.5),(30.3,-2.5),(30.6,-1),(36,-1)]); ride(0.8,30.2,0.085); gain([(0,0),(22.3,0),(22.45,-5),(22.9,-5),(23.2,0),(30.4,0),(30.5,3),(31.5,3),(33,0),(36,0)])
+    if os.environ.get('OPBAG_SCORE'):   # original score (santa_score.py): its own build to the tutti at 26.5 s is kept, not flattened
+        ride(0.8,25.6,0.085); gain([(0,0),(25.8,0),(26.5,2.5),(36,2.5)])
+    else:
+        gain([(0,0),(22.3,0),(22.8,-2.5),(30.3,-2.5),(30.6,-1),(36,-1)]); ride(0.8,30.2,0.085); gain([(0,0),(22.3,0),(22.45,-5),(22.9,-5),(23.2,0),(30.4,0),(30.5,3),(31.5,3),(33,0),(36,0)])
     nat([(C('5A'),0.3,0,2.5),(C('5B'),0.5,2.5,6),(C('5D'),3.0,23.5,26.5)])
     put(fx,sleigh(),0.0,0.10); put(fx,sparkle(0.9),0.3,0.09); put(fx,bell(880,2.2),7.5,0.15)
     put(fx,sparkle(0.8),21.5,0.07); put(fx,sparkle(0.9),22.5,0.06)
