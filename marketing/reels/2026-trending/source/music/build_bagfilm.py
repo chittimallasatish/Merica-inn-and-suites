@@ -1,9 +1,9 @@
 # Mix for Operation Bag Part 1, movie-crew cut (36 s). v3: continuous music bed, level-matched clip sound, the same whoosh on every cut. Cue sheet: marketing/reels/2026-santa-bag/PRODUCTION.md section 7.
-# Music: Pixabay "Christmas Suspense Trailer" by Tunetank. Natural sound comes from the Google Flow clips; other effects are synthesised here.
+# Music: originally Pixabay "Christmas Suspense Trailer" by Tunetank (claimed on YouTube Dec 21; do not use). Re-score beds come from the YouTube Audio Library. Natural sound comes from the Google Flow clips; other effects are synthesised here.
 # Usage: python3 build_bagfilm.py track.mp3 <dir with A-E.mp4> out.wav
 import numpy as np, sys, subprocess, wave
 SR=44100; rng=np.random.default_rng(21); D=36.0
-src,clips,out=sys.argv[1:4]
+src,clips,out=sys.argv[1:4]; BED=sys.argv[4] if len(sys.argv)>4 else None   # optional 36 s music bed (re-score): replaces the Tunetank cue below
 def load(f,ss=None,t=None):
     c=['ffmpeg','-v','error']+(['-ss',str(ss),'-t',str(t)] if ss is not None else [])+['-i',f,'-f','s16le','-ac','2','-ar',str(SR),'-']
     return np.frombuffer(subprocess.run(c,capture_output=True,check=True).stdout,np.int16).reshape(-1,2).astype(np.float32)/32768
@@ -16,15 +16,21 @@ def put(buf,s,t,g=1.0,fi=0.02,fo=0.05):
 def seg(t0,t1): return a[int(t0*SR):int(t1*SR)]
 def lp(s,n=40):
     k=np.ones(n)/n; return np.stack([np.convolve(s[:,c],k,'same') for c in (0,1)],1)
-# last big hit of the track: loudest 50 ms window after 50 s
-e=np.abs(a[int(50*SR):,0]); w=int(.05*SR); en=np.convolve(e,np.ones(w)/w,'same'); d=np.diff(en[::w]); END=50+np.argmax(d)*w/SR-0.03
-print('final hit at track',round(END,2))
-# MUSIC: one continuous bed. Reel t<22.5 plays track t+1.5 (so the track's own drop to silence arrives at 22.5);
-# from 22.5 it plays track t+3.2 (hit at 22.8); the last hit and ringing tail are spliced in at 30.5 under a 60 ms crossfade.
-put(mus,seg(1.5,24.0),0.0,0.8,fi=1.2,fo=0.04)
-h=seg(25.7,33.76); g=np.ones(len(h)); k0=int(2.2*SR); k1=int(3.0*SR); g[k0:k1]=np.linspace(1,0.75,k1-k0); g[k1:]=0.75
-put(mus,h*g[:,None],22.5,0.95,fi=0.0,fo=0.06)
-put(mus,seg(END,END+5.5),30.5,0.9,fi=0.0,fo=1.5)
+if BED:
+    # re-score (Dec 22): one continuous bed from the given file, a short drop to near silence before the hit at 22.8
+    b=load(BED)[:N]; mus[:len(b)]=b*0.5; k=int(1.2*SR); mus[:k]*=np.linspace(0,1,k)[:,None]
+    t=np.arange(N)/SR; g=np.interp(t,[0,22.3,22.5,22.78,22.82,36],[0,0,-40,-40,0,0]); mus*=(10**(g/20))[:,None]
+    f=np.ones(N); k=int(34.5*SR); f[k:]=np.linspace(1,0,N-k); mus*=f[:,None]
+else:
+    # last big hit of the track: loudest 50 ms window after 50 s
+    e=np.abs(a[int(50*SR):,0]); w=int(.05*SR); en=np.convolve(e,np.ones(w)/w,'same'); d=np.diff(en[::w]); END=50+np.argmax(d)*w/SR-0.03
+    print('final hit at track',round(END,2))
+    # MUSIC: one continuous bed. Reel t<22.5 plays track t+1.5 (so the track's own drop to silence arrives at 22.5);
+    # from 22.5 it plays track t+3.2 (hit at 22.8); the last hit and ringing tail are spliced in at 30.5 under a 60 ms crossfade.
+    put(mus,seg(1.5,24.0),0.0,0.8,fi=1.2,fo=0.04)
+    h=seg(25.7,33.76); g=np.ones(len(h)); k0=int(2.2*SR); k1=int(3.0*SR); g[k0:k1]=np.linspace(1,0.75,k1-k0); g[k1:]=0.75
+    put(mus,h*g[:,None],22.5,0.95,fi=0.0,fo=0.06)
+    put(mus,seg(END,END+5.5),30.5,0.9,fi=0.0,fo=1.5)
 # level rider: hold the music bed within about +/-2 dB between the hits, so no cut lands in a hole or on a bump
 def ride(t0,t1,target=0.11,win=0.5,maxg=2.2):
     i0,i1=int(t0*SR),int(t1*SR); x=mus[i0:i1]; w_=int(win*SR)
