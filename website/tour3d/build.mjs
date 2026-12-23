@@ -11,5 +11,6 @@ await build({ ...opt, entryPoints: ['src/engine.js'], outfile: 'dist/assets/tour
 await build({ ...opt, entryPoints: ['src/tour.js'], external: ['/assets/*'], outfile: 'dist/assets/tour.js', define: { STILLS_V: JSON.stringify(stills), ENGINE_URL: JSON.stringify('/assets/tour-3d.js?v=' + h('dist/assets/tour-3d.js')) } });
 await build({ entryPoints: ['src/tour.css'], minify: true, outfile: 'dist/assets/tour.css' });
 writeFileSync('dist/tour.html', page({ stills, js: h('dist/assets/tour.js'), css: h('dist/assets/tour.css'), dev: process.argv.includes('--dev') }));
-if (existsSync('stills')) cpSync('stills', 'dist/img/tour', { recursive: true });
+mkdirSync('dist/img', { recursive: true });
+if (existsSync('stills')) for (const f of readdirSync('stills')) cpSync('stills/' + f, 'dist/img/tour-' + f);
 for (const f of ['tour.html', 'assets/tour.js', 'assets/tour-3d.js', 'assets/tour.css']) console.log(f, (readFileSync('dist/' + f).length / 1024).toFixed(0) + ' KB');

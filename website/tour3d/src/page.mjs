@@ -20,7 +20,7 @@ export function page({ js, css, stills, dev }) {
 <div class="tr-actions"><button type="button" class="btn-red" data-tour="walk">Start the 3D tour</button><button type="button" class="btn-navy" data-tour="guided">Show me around</button><a class="tr-link" href="#rooms">Go to the room list</a></div>
 <p class="tr-save"><strong>Book Direct &amp; Save.</strong> Prefer to call? <a href="${PHONE.href}" data-call="page">${PHONE.text}</a></p>
 <noscript><p>The 3D tour needs JavaScript. Every room can be booked from the list below.</p></noscript></div>
-<img class="tr-pic" src="/img/tour/stop-4.webp?v=${stills}" width="960" height="540" alt="A drawing of the Standard King room from the 3D tour: a king bed, an armchair and a window" fetchpriority="high">
+<img class="tr-pic" src="/img/tour-stop-4.webp?v=${stills}" width="960" height="540" alt="A drawing of the Standard King room from the 3D tour: a king bed, an armchair and a window" fetchpriority="high">
 </div></section>
 <section id="rooms" tabindex="-1"><div class="container"><h2 class="section-title">All rooms</h2>
 <p class="tr-intro">Every room type we have, including the ones that are not in the 3D tour yet. The booking page shows the live price and availability, and it opens in a new tab.</p>

@@ -7,7 +7,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = matchMedia('(pointer: coarse)').matches;
-const still = i => `/img/tour/stop-${i}.webp?v=${STILLS_V}`;
+const still = i => `/img/tour-stop-${i}.webp?v=${STILLS_V}`;
 const placeName = z => PLACES.find(p => p.id === z).name;
 
 // ---------- booking panel ----------
