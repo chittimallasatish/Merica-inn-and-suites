@@ -1,6 +1,12 @@
 # Slept Right Through It: caption and posting notes
 
-NOT POSTED. Same video on every platform. Post Mon Dec 28 after Satish approves and the private YouTube music test passes (30 minutes or more).
+POSTED December 23, 2026, after Satish approved. Do not post again. Same video on every platform.
+
+- YouTube: https://youtube.com/shorts/tb8gJDPdHh8
+- Instagram: https://www.instagram.com/mericainnandsuites/reel/DhTEsUTqyUm/
+- Facebook: https://www.facebook.com/reel/2094963101212305/
+- TikTok: https://tiktok.com/@mericainnandsuites/video/7722538917362224397
+- Facebook groups: What's Happening At First Monday Trade Days (live), Canton Texas Buy Sell Trade (live), Canton First Monday Trade Days (waiting for admin approval)
 
 ## Caption
 
