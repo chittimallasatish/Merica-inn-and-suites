@@ -1,0 +1,9 @@
+{
+  "name": "merica-tour3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stills": "node stills.mjs", "build": "node build.mjs", "test": "node test/links.test.mjs && node test/browser.test.mjs" },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
