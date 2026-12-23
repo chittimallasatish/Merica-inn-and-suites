@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Slept Right Through It</title>
+<!-- Vertical reel, 1080x1920 CSS px, filmed at scale 2. window.render(t) draws the frame at t seconds. -->
+<style>
+@font-face{font-family:Merriweather;font-weight:700;src:url(fonts/merriweather-latin-700-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:400;src:url(fonts/rubik-latin-400-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:500;src:url(fonts/rubik-latin-500-normal.woff2)}
+@font-face{font-family:Rubik;font-weight:700;src:url(fonts/rubik-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#04101f;font-family:Rubik;color:#012A4D}
+.fill{position:absolute;inset:0}
+.plate{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:62% 42%}
+#fx{position:absolute;inset:0;width:1080px;height:1920px}
+.head{position:absolute;left:0;right:0;top:236px;text-align:center;color:#fff}
+.date{font-size:46px;font-weight:500}
+.clock{font-size:206px;font-weight:700;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums;letter-spacing:-4px}
+.clock small{font-size:56px;font-weight:500;letter-spacing:0;margin-left:14px}
+.dnd{position:absolute;left:50%;top:556px;transform:translateX(-50%);display:flex;gap:16px;align-items:center;height:72px;padding:0 32px;border-radius:36px;background:rgba(255,255,255,.17);color:#fff;font-size:36px;font-weight:500;white-space:nowrap}
+.note{position:absolute;left:54px;width:972px;top:1010px;height:196px;border-radius:44px;background:rgba(240,244,250,.94);display:flex;align-items:center;padding:0 36px;gap:30px;box-shadow:0 18px 50px rgba(0,8,24,.35)}
+.icon{flex:none;width:104px;height:104px;border-radius:28px;background:#012A4D;color:#fff;font-size:40px;font-weight:700;display:grid;place-items:center}
+.who{font-size:34px;font-weight:500;color:#5B6B7C;display:flex;justify-content:space-between}
+.body{flex:1}
+.msg{font-size:56px;font-weight:700;line-height:1.15;margin-top:6px;white-space:nowrap}
+#chat{position:absolute;left:0;right:0;top:700px;height:1220px;}
+.bar{display:flex;align-items:center;gap:26px;height:148px;padding:0 54px;border-bottom:2px solid #dde3ea;font-size:46px;font-weight:700}
+.bar .icon{width:88px;height:88px;font-size:34px;border-radius:50%}
+.b{position:absolute;padding:28px 40px;font-size:56px;font-weight:500;line-height:1.22;border-radius:48px;white-space:nowrap}
+.me{right:54px;background:#012A4D;color:#fff;border-bottom-right-radius:14px;transform-origin:100% 100%}
+.them{left:54px;background:#e9eef4;border-bottom-left-radius:14px;transform-origin:0 100%}
+.lab{position:absolute;font-size:32px;color:#5B6B7C;font-weight:500}
+.wash{background:linear-gradient(rgba(250,247,243,.72) 0 470px,rgba(250,247,243,0) 660px)}
+.sheet{position:absolute;left:0;right:0;top:700px;height:1220px;border-radius:60px 60px 0 0;background:#fff;box-shadow:0 -20px 60px rgba(1,42,77,.18)}
+.type{position:absolute;left:54px;right:54px;top:960px;height:92px;border:3px solid #dde3ea;border-radius:46px;padding:0 40px;line-height:86px;font-size:40px;color:#8492a2}
+.dots{display:flex;gap:16px;height:68px;align-items:center}
+.dots i{width:20px;height:20px;border-radius:50%;background:#5B6B7C}
+#card{background:#fff}
+.panel{position:absolute;left:40px;top:40px;width:1000px;height:620px;border-radius:62px;overflow:hidden}
+
+.panel img{width:1000px;height:620px;display:block}
+.panel:after{content:"";position:absolute;inset:0;border-radius:62px;box-shadow:inset 0 0 14px 1px rgba(255,255,255,.55)}
+.brand{position:absolute;left:70px;right:70px;top:698px;display:flex;justify-content:space-between;align-items:center}
+.brand img{height:104px}
+.brand span{font-size:42px;font-weight:500;color:#5B6B7C}
+h1{position:absolute;left:70px;top:832px;font:700 112px/1.1 Merriweather;letter-spacing:-2px;white-space:nowrap}
+.row{position:absolute;left:70px;right:70px;height:92px;display:flex;justify-content:space-between;align-items:center;font-size:50px;border-top:2px solid #dde3ea}
+.row b{font-weight:700}
+.row b.n{color:#DA2E34}
+.cta{position:absolute;left:70px;right:70px;top:1282px;height:206px;border-top:2px solid #dde3ea;padding-top:24px;font-size:50px}
+.cta div{display:flex;justify-content:space-between;align-items:baseline;height:86px}
+.cta span{color:#5B6B7C;font-weight:500}
+.cta b{font-size:60px;font-weight:700}
+.terms{position:absolute;left:70px;top:1182px;font-size:38px;color:#4a5a6b}
+.fine{position:absolute;left:70px;right:70px;top:1532px;font-size:34px;line-height:1.5;color:#5B6B7C}
+.cta .w b{font-size:52px}
+</style>
+<div class="fill" id="night">
+  <img class="plate" src="photos/night.jpg"><img class="plate" id="gold" src="photos/gold.jpg"><canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+<div class="fill" id="morn"><img class="plate" id="day" src="photos/morning.jpg"><div class="fill wash"></div><div class="sheet"></div></div>
+<div class="head" id="head"><div class="date"></div><div class="clock"></div></div>
+<div class="dnd" id="dnd"><svg width="38" height="38" viewBox="0 0 24 24"><path fill="#fff" d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9 9.9 9.9 0 1 0 12.9 12.9.7.7 0 0 0-.9-.9z"/></svg>Do Not Disturb</div>
+<div id="notes"></div>
+<div id="chat">
+  <div class="bar" id="bar"><div class="icon">NYE</div>NYE Crew</div>
+  <div class="lab" id="l1" style="right:62px;top:176px">You</div>
+  <div class="b me" id="b1" style="top:224px">I got a hotel room.<br>Slept right through it.</div>
+  <div class="b me" id="b2" style="top:440px">Best New Year ever.</div>
+  <div class="lab" id="l2" style="left:62px;top:572px">NYE Crew</div>
+  <div class="b them" id="dots" style="top:620px"><div class="dots"><i></i><i></i><i></i></div></div>
+  <div class="b them" id="b3" style="top:620px;font-weight:700">...got room for us?</div>
+  <div class="type" id="type">Message</div>
+</div>
+<div class="fill" id="card">
+  <div class="panel"><img id="ent" src="photos/entrance.jpg"></div>
+  <div class="brand"><img src="photos/Merica-inn-suites-logo.png"><span>Wills Point, TX</span></div>
+  <h1 id="h">Sleep into 2027.</h1>
+  <div id="rows">
+    <div class="row" style="top:990px"><span>Free hot breakfast</span><b>till 9 AM</b></div>
+    <div class="row" style="top:1084px"><span>Book direct</span><b>save <b class="n">10%</b></b></div>
+    <div class="terms">Direct bookings only. Subject to availability.</div>
+  </div>
+  <div class="cta" id="cta"><div><span>Call now</span><b>(903) 873-7500</b></div><div class="w"><span>Book now</span><b>mericainnandsuites.com</b></div></div>
+  <div class="fine" id="fine">3135 Goodnight Blvd, Wills Point, TX 75169</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const DUR=20, D=1/3;                         // length, dissolve length (10 frames)
+const CUT1=8.4, CUT2=14.5;                   // the two scene changes, same dissolve on both
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const out=x=>1-Math.pow(1-clamp(x),3);
+const ramp=(t,a,d)=>ease((t-a)/d);
+const CLOCK=[[0,'11:58','PM','Thursday, December 31'],[2.5,'11:59','PM','Thursday, December 31'],[4.5,'12:00','AM','Friday, January 1'],[CUT1+D/2,'8:02','AM','Friday, January 1']];
+const NOTES=[[-1,'Where ARE you??','11:58 PM'],[2.5,'Wait. Are you ASLEEP??','11:59 PM'],[4.65,'HAPPY NEW YEAR!!!','12:00 AM'],[7,'HELLO???','12:00 AM']];
+const GAP=214;
+$('notes').innerHTML=NOTES.map(n=>`<div class="note"><div class="icon">NYE</div><div class="body"><div class="who"><span>NYE Crew</span><span>${n[2]}</span></div><div class="msg">${n[1]}</div></div></div>`).join('');
+const noteEls=[...document.querySelectorAll('.note')];
+
+// fireworks seen through the sheer curtain: seeded, so every render is identical
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const BURSTS=[[4.55,925,735,95],[5.05,1010,690,75],[5.6,895,800,70],[6.05,985,770,85]].map(([t,x,y,r])=>({t,x,y,p:Array.from({length:46},()=>{const a=rnd()*6.283,s=(.35+.65*Math.sqrt(rnd()))*r;return[Math.cos(a)*s,Math.sin(a)*s,1.6+rnd()*2.2]})}));
+const MOTES=Array.from({length:26},()=>({x:560+rnd()*480,y:640+rnd()*360,vx:-14-rnd()*26,vy:-8+rnd()*22,r:1.8+rnd()*2.8,t:4.6+rnd()*1.3,l:1.4+rnd()*.8}));
+const glass=new Path2D('M853.2 655.8L1080 596.5V962.5L846.7 960.3Z');
+const ctx=$('fx').getContext('2d');
+function sparks(t){
+  ctx.clearRect(0,0,1080,1920);
+  if(t<4.5||t>8.5)return;
+  ctx.globalCompositeOperation='lighter';
+  ctx.save();ctx.clip(glass);
+  for(const b of BURSTS){const u=t-b.t;if(u<0||u>1.7)continue;const g=out(u/.9),a=Math.pow(1-u/1.7,1.4);
+    const h=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,190);h.addColorStop(0,`rgba(255,190,90,${.55*a})`);h.addColorStop(1,'rgba(255,170,60,0)');ctx.fillStyle=h;ctx.fillRect(700,500,380,560);
+    ctx.fillStyle=`rgba(255,226,160,${a})`;for(const p of b.p){ctx.beginPath();ctx.arc(b.x+p[0]*g,b.y+p[1]*g+26*u*u,p[2],0,6.3);ctx.fill()}}
+  ctx.restore();
+  for(const m of MOTES){const u=t-m.t;if(u<0||u>m.l)continue;const a=Math.sin(Math.PI*u/m.l);const x=m.x+m.vx*u,y=m.y+m.vy*u;
+    const h=ctx.createRadialGradient(x,y,0,x,y,m.r*4);h.addColorStop(0,`rgba(255,220,140,${.85*a})`);h.addColorStop(.3,`rgba(255,200,100,${.35*a})`);h.addColorStop(1,'rgba(255,190,80,0)');ctx.fillStyle=h;ctx.fillRect(x-20,y-20,40,40)}
+}
+function flash(t){let f=0;for(const b of BURSTS){const u=t-b.t;if(u>0)f+=Math.min(1,u/.08)*Math.exp(-u*2.4)*.75}return Math.min(.72,f)*(1-ramp(t,6.4,.6))}
+function pop(el,t,at,to=1){const k=out((t-at)/.28);el.style.opacity=clamp((t-at)/.14)*to;el.style.transform=`scale(${.86+.14*k})`}
+
+window.render=t=>{
+  const x1=ramp(t,CUT1,D), x2=ramp(t,CUT2,D);
+  // room
+  document.querySelectorAll('.plate').forEach(p=>p.style.transform=`translateY(${p.id==='day'?-210:0}px) scale(${1.012+.0035*t})`);
+  $('night').style.visibility=x1<1?'visible':'hidden';
+  $('gold').style.opacity=flash(t);sparks(t);
+  $('morn').style.opacity=x1;$('morn').style.visibility=x1>0&&x2<1?'visible':'hidden';
+  // clock: fades out before the dissolve and back in after it
+  const c=CLOCK.filter(k=>t>=k[0]).pop();
+  document.querySelector('.date').textContent=c[3];
+  document.querySelector('.clock').innerHTML=c[1]+`<small>${c[2]}</small>`;
+  const tick=t<CUT1&&c[0]>0?out((t-c[0])/.25):1;
+  const clear=1-ramp(t,CUT1-.25,.2);
+  const day=t>CUT1+D/2;
+  $('head').style.opacity=day?ramp(t,CUT1+D,.2)*(1-ramp(t,CUT2-.22,.18)):clear*(.35+.65*tick);
+  $('head').style.color=day?'#012A4D':'#fff';
+  document.querySelector('.clock').style.transform=`scale(${1+.05*(1-tick)})`;
+  $('dnd').style.opacity=clear;$('dnd').style.visibility=day?'hidden':'visible';
+  // notifications stack downwards, newest on top
+  noteEls.forEach((el,i)=>{const at=NOTES[i][0];let push=0;
+    for(let j=i+1;j<NOTES.length;j++)push+=out((t-NOTES[j][0])/.32);
+    const y=1000+push*GAP, a=clamp((t-at)/.16), s=.92+.08*out((t-at)/.3);
+    const old=push>0?1-.2*Math.min(1,push):1;
+    el.style.zIndex=i;el.style.opacity=a*old*clear*clamp(2-push);el.style.transform=`translateY(${y-1010}px) scale(${s})`;
+    el.style.visibility=t>=at&&t<CUT1?'visible':'hidden'});
+  // chat
+  const away=1-ramp(t,CUT2-.22,.18);
+  $('chat').style.visibility=x1===1&&x2===0?'visible':'hidden';
+  $('bar').style.opacity=ramp(t,CUT1+D,.2)*away;$('type').style.opacity=ramp(t,CUT1+D,.2)*away;
+  for(const e of ['b1','l1'])pop($(e),t,9.2,away);
+  pop($('b2'),t,10.9,away);
+  $('l2').style.opacity=clamp((t-12)/.15)*away;
+  pop($('dots'),t,12,1-ramp(t,12.55,.08));
+  [...$('dots').querySelectorAll('i')].forEach((d,i)=>d.style.opacity=.35+.65*Math.max(0,Math.sin((t-12)*9-i*.9)));
+  pop($('b3'),t,12.63,away);
+  // closing card
+  $('card').style.opacity=x2;$('card').style.visibility=x2>0?'visible':'hidden';
+  $('ent').style.transform=`scale(${1+.006*Math.max(0,t-CUT2)})`;
+  const late=(id,at)=>{const k=out((t-at)/.4);$(id).style.opacity=ramp(t,at,.3);$(id).style.transform=`translateY(${(1-k)*18}px)`};
+  late('h',CUT2+D);late('rows',CUT2+D+.35);late('cta',CUT2+D+.7);late('fine',CUT2+D+.7);
+};
+window.ready=Promise.all([document.fonts.load('700 50px Merriweather'),document.fonts.load('400 50px Rubik'),document.fonts.load('500 50px Rubik'),document.fonts.load('700 50px Rubik'),...[...document.images].map(i=>i.decode())]).then(()=>render(0));
+</script>
+</html>
