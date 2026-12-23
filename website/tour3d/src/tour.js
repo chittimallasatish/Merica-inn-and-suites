@@ -55,7 +55,7 @@ for (const d of [book]) d.addEventListener('click', e => { if (e.target === d ||
 
 // ---------- full-screen shell ----------
 let ui, tour, pics, mode = '', zone = 'lobby', opened = 0, before = null, seen = new Set(), inert = [];
-const MAP = `<svg viewBox="-12.6 -12.9 33.2 20" aria-hidden="true"><g class="r"><rect data-z="lobby" x="-6" y="-7" width="12" height="13"/><rect data-z="lobby" x="-11.6" y="-1.3" width="5.6" height="5.8"/><rect data-z="hall" x="6" y="-4.4" width="14" height="1.8"/><rect data-z="king" x="12" y="-12.3" width="3.95" height="7.9"/><rect data-z="queens" x="14.1" y="-2.6" width="3.95" height="8.6"/></g><path class="me" d="M0-1.1.75.8 0 .35-.75.8Z"/></svg>`;
+const MAP = `<svg viewBox="-13.2 -11 37 20.1" aria-hidden="true"><g class="r"><rect data-z="breakfast" x="-3.86" y="-10.47" width="7.72" height="8.52"/><rect data-z="hall" x="-10.2" y="-7.5" width="3.2" height="5.55"/><rect data-z="hall" x="-12.7" y="-1.95" width="36" height="1.95"/><rect data-z="lobby" x="-5.34" y="0" width="9.2" height="7.17"/><rect data-z="lobby" x="3.86" y="0" width="3.86" height="8.49"/><rect data-z="queens" x="7.72" y="0" width="3.86" height="8.55"/><rect data-z="king" x="19.3" y="0" width="3.86" height="8.45"/></g><path class="me" d="M0-1.1.75.8 0 .35-.75.8Z"/></svg>`;
 const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 function build() {
   ui = el(`<div id="t3" class="t3" role="dialog" aria-modal="true" aria-label="3D tour of Merica Inn &amp; Suites">

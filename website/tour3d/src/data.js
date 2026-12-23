@@ -44,54 +44,59 @@ export function bookingUrl(room, stay = {}) {
 
 // Information points. at = position in the 3D scene (metres). zone = where it can be seen from.
 export const SPOTS = [
-  { id: 'desk', zone: 'lobby', at: [0, 1.7, -6.6], label: 'Front desk', title: 'Front desk',
+  { id: 'desk', zone: 'lobby', at: [-3.3, 1.5, 4.8], label: 'Front desk', title: 'Front desk',
     text: 'Check-in starts at 3 PM and check-out is 12 PM. Late check-out until 2:30 PM is $25, subject to availability.', call: true },
-  { id: 'lounge', zone: 'lobby', at: [-9.3, 1.0, 1.6], label: 'Lobby lounge', title: 'Lobby lounge', photo: img('img_0917'),
+  { id: 'lounge', zone: 'lobby', at: [5.9, 1.0, 6.2], label: 'Lobby lounge', title: 'Lobby lounge', photo: img('img_0917'),
     text: 'Sit by the fireplace, or wait here for the rest of your group.' },
-  { id: 'breakfast', zone: 'lobby', at: [5.8, 1.6, 2], label: 'Breakfast room', title: 'Breakfast room', photo: img('img_0911'),
+  { id: 'to-breakfast', zone: 'lobby', at: [0, 1.6, -2.2], label: 'Breakfast room', go: 'breakfast' },
+  { id: 'to-hall', zone: 'lobby', at: [3.7, 1.7, -1], label: 'To the rooms', go: 'hall' },
+  { id: 'breakfast', zone: 'breakfast', at: [-3.5, 1.3, -5.1], label: 'Hot breakfast', title: 'Breakfast room', photo: img('img_0911'),
     text: 'Free hot breakfast every morning, 6 AM to 9 AM.' },
-  { id: 'to-hall', zone: 'lobby', at: [6.4, 1.6, -3.5], label: 'To the rooms', go: 'hall' },
-  { id: 'door-king', zone: 'hall', at: [15.1, 1.85, -4.3], label: 'Open Standard King', go: 'king' },
-  { id: 'door-queens', zone: 'hall', at: [17.2, 1.2, -2.7], label: 'Open Double Queen', go: 'queens' },
-  { id: 'door-suite', zone: 'hall', at: [11, 1.5, -2.7], label: 'King Suite', title: 'King Suite with sofa bed', photo: img('king-suite'), room: 'suite',
+  { id: 'b-lobby', zone: 'breakfast', at: [0, 1.6, -2], label: 'Back to the lobby', go: 'lobby' },
+  { id: 'door-queens', zone: 'hall', at: [8.33, 1.7, -.1], label: 'Open Double Queen', go: 'queens' },
+  { id: 'door-suite', zone: 'hall', at: [14.7, 1.4, -.1], label: 'King Suite', title: 'King Suite with sofa bed', photo: img('king-suite'), room: 'suite',
     text: 'A king bed and a pull-out couch. Sleeps 3. The 3D version of this room is on its way, and you can already book it.' },
-  { id: 'to-lobby', zone: 'hall', at: [6.3, 1.5, -3.5], label: 'Back to the lobby', go: 'lobby' },
+  { id: 'door-king', zone: 'hall', at: [19.9, 1.85, -.1], label: 'Open Standard King', go: 'king' },
+  { id: 'to-lobby', zone: 'hall', at: [3.7, 1.5, -.9], label: 'Back to the lobby', go: 'lobby' },
+  { id: 'elevator', zone: 'hall', at: [-10.1, 1.5, -3.4], label: 'Elevator', title: 'Elevator', text: 'The elevator goes up to the guest rooms on floors 2 and 3.' },
 
-  { id: 'k-bed', zone: 'king', at: [13.2, 0.95, -8.75], label: 'King bed', title: 'King bed', photo: img('king-size-bed'),
+  { id: 'k-bed', zone: 'king', at: [22, 0.95, 4.9], label: 'King bed', title: 'King bed', photo: img('king-size-bed'),
     text: 'One king bed with plush bedding, and a nightstand and lamp on each side. This room sleeps 2.' },
-  { id: 'k-tv', zone: 'king', at: [15.7, 1.55, -8.25], label: 'TV', title: 'Smart TV', photo: img('img_0894'), text: 'A flat-screen smart TV across from the bed.' },
-  { id: 'k-fridge', zone: 'king', at: [15.4, 0.62, -7.68], label: 'Microwave and fridge', title: 'Microwave and mini fridge', text: 'Both are in the cabinet under the TV, next to the drawers.' },
-  { id: 'k-desk', zone: 'king', at: [15.45, 1.1, -10.35], label: 'Desk', title: 'Desk and chair', text: 'A place to work, with a lamp and free Wi-Fi.' },
-  { id: 'k-bath', zone: 'king', at: [13, 1.5, -6.1], label: 'Bathroom', title: 'Bathroom', photo: img('rest-room'), text: 'A lighted mirror, a wide counter and fresh towels.' },
-  { id: 'k-exit', zone: 'king', at: [15.1, 1.5, -4.5], label: 'Back to the hallway', go: 'hall' },
+  { id: 'k-tv', zone: 'king', at: [19.6, 1.55, 4.9], label: 'TV', title: 'Smart TV', photo: img('img_0894'), text: 'A flat-screen smart TV across from the bed.' },
+  { id: 'k-fridge', zone: 'king', at: [19.9, 0.62, 4.33], label: 'Microwave and fridge', title: 'Microwave and mini fridge', text: 'Both are in the cabinet under the TV, next to the drawers.' },
+  { id: 'k-desk', zone: 'king', at: [19.8, 1.1, 6.8], label: 'Desk', title: 'Desk and chair', text: 'A place to work, with a lamp and free Wi-Fi.' },
+  { id: 'k-bath', zone: 'king', at: [20.95, 1.5, 1.4], label: 'Bathroom', title: 'Bathroom', photo: img('rest-room'), text: 'A lighted mirror, a wide counter and fresh towels.' },
+  { id: 'k-exit', zone: 'king', at: [19.9, 1.5, .1], label: 'Back to the hallway', go: 'hall' },
 
-  { id: 'q-beds', zone: 'queens', at: [15.4, 0.95, 2.2], label: 'Two queen beds', title: 'Two queen beds', photo: img('double-bed'),
+  { id: 'q-beds', zone: 'queens', at: [10.3, 0.95, 4.9], label: 'Two queen beds', title: 'Two queen beds', photo: img('double-bed'),
     text: 'Two queen beds with plush bedding and a nightstand between them. This room sleeps 4.' },
-  { id: 'q-tv', zone: 'queens', at: [17.8, 1.55, 1.25], label: 'TV', title: 'Smart TV', text: 'A flat-screen smart TV across from the beds.' },
-  { id: 'q-fridge', zone: 'queens', at: [17.5, 0.62, .7], label: 'Microwave and fridge', title: 'Microwave and mini fridge', text: 'Both are in the cabinet under the TV, next to the drawers.' },
-  { id: 'q-desk', zone: 'queens', at: [17.55, 1.1, 3.8], label: 'Desk', title: 'Desk and chair', text: 'A place to work, with a lamp and free Wi-Fi.' },
-  { id: 'q-bath', zone: 'queens', at: [15.1, 1.5, -.9], label: 'Bathroom', title: 'Bathroom', photo: img('rest-room'), text: 'A lighted mirror, a wide counter and fresh towels.' },
-  { id: 'q-exit', zone: 'queens', at: [17.2, 1.5, -2.5], label: 'Back to the hallway', go: 'hall' }
+  { id: 'q-tv', zone: 'queens', at: [8.05, 1.55, 5.05], label: 'TV', title: 'Smart TV', text: 'A flat-screen smart TV across from the beds.' },
+  { id: 'q-fridge', zone: 'queens', at: [8.3, 0.62, 4.48], label: 'Microwave and fridge', title: 'Microwave and mini fridge', text: 'Both are in the cabinet under the TV, next to the drawers.' },
+  { id: 'q-desk', zone: 'queens', at: [8.2, 1.1, 6.85], label: 'Desk', title: 'Desk and chair', text: 'A place to work, with a lamp and free Wi-Fi.' },
+  { id: 'q-bath', zone: 'queens', at: [9.35, 1.5, 1.4], label: 'Bathroom', title: 'Bathroom', photo: img('rest-room'), text: 'A lighted mirror, a wide counter and fresh towels.' },
+  { id: 'q-exit', zone: 'queens', at: [8.33, 1.5, .1], label: 'Back to the hallway', go: 'hall' }
 ];
 
 // Places on the map. look = direction in degrees (0 = away from the entrance, 90 = left, -90 = right).
+// gate = the floor points between the place and the middle of the hallway, used to walk from one place to another.
 export const PLACES = [
-  { id: 'lobby', name: 'Lobby', pos: [0, 4.4], look: 0 },
-  { id: 'hall', name: 'Hallway', pos: [11.9, -3.5], look: -90 },
-  { id: 'king', name: 'Standard King', pos: [15.05, -7.2], look: 40, room: 'king' },
-  { id: 'queens', name: 'Double Queen', pos: [17.1, .3], look: 140, room: 'queens' }
+  { id: 'lobby', name: 'Lobby', pos: [1.5, 6.2], look: 38, gate: [[1, 2]] },
+  { id: 'breakfast', name: 'Breakfast', pos: [-.15, -2.7], look: 4, gate: [] },
+  { id: 'hall', name: 'Hallway', pos: [6, -.98], look: -90, gate: [] },
+  { id: 'queens', name: 'Double Queen', pos: [8.75, 3], look: 212, room: 'queens', gate: [[8.35, 1.6], [8.33, .3]] },
+  { id: 'king', name: 'Standard King', pos: [20.3, 3], look: 212, room: 'king', gate: [[19.95, 1.6], [19.91, .3]] }
 ];
 // Shown on the map as not open yet. Each one moves into PLACES when its scene is built.
-export const COMING = ['King Suite', 'Breakfast', 'Conference hall', 'Pool', 'Fitness center', 'Parking and charging', 'Floors 2 and 3'];
+export const COMING = ['King Suite', 'Conference hall', 'Pool', 'Fitness center', 'Parking and charging', 'Floors 2 and 3'];
 
 // Guided tour. path = floor points to pass through on the way there.
 export const STOPS = [
-  { place: 'lobby', path: [[0, 4.6], [0, 1.4]], look: 0, tilt: -3, text: 'Welcome to Merica Inn & Suites in Wills Point, Texas. The front desk is straight ahead.' },
-  { place: 'lobby', path: [[-2.4, 1.5], [-5.2, 1.5]], look: 90, tilt: -8, text: 'The lobby lounge has a fireplace, a TV and plenty of seats.' },
-  { place: 'lobby', path: [[-2, 1], [1.9, 1.5]], look: -96, tilt: -2, text: 'The breakfast room is on this side. Hot breakfast is free, 6 AM to 9 AM.' },
-  { place: 'hall', path: [[3.4, -2.2], [5.8, -3.5], [8.6, -3.5]], look: -90, tilt: -2, text: 'This hallway leads to the guest rooms.' },
-  { place: 'king', path: [[13.4, -3.5], [15.1, -3.6], [15.1, -5.4], [15.05, -7.2]], look: 40, tilt: -13, text: 'This is the Standard King. It sleeps 2 and has an armchair by the window.' },
-  { place: 'king', path: [[14.7, -8.4], [14.5, -10.6]], look: -145, tilt: -9, text: 'Across from the bed are a smart TV, a microwave, a mini fridge and a desk.' },
-  { place: 'queens', path: [[14.75, -8.4], [15.05, -6], [15.1, -3.6], [17.1, -3.4], [17.2, -1.6], [17.1, .3]], look: 140, tilt: -13, text: 'Across the hall is the Double Queen. Two queen beds, and it sleeps 4.' },
-  { place: 'queens', path: [[16.9, 1.6], [16.6, 4.6]], look: 28, tilt: -9, text: 'Same smart TV, microwave, mini fridge and desk. Found your room? Book it right here.' }
+  { place: 'lobby', path: [[1.5, 6.2], [1.5, 5.4]], look: 62, tilt: -5, text: 'Welcome to Merica Inn & Suites in Wills Point, Texas. The front desk is on your left as you come in.' },
+  { place: 'lobby', path: [[2.4, 4.6], [4.4, 4.1]], look: 213, tilt: -9, text: 'The lobby lounge has a fireplace, a TV and plenty of seats.' },
+  { place: 'breakfast', path: [[1.6, 2.4], [0, -.6], [-.15, -2.7]], look: 4, tilt: -4, text: 'The breakfast room is straight ahead from the entrance. Hot breakfast is free, 6 AM to 9 AM.' },
+  { place: 'hall', path: [[1, -.98], [6, -.98]], look: -90, tilt: -2, text: 'This hallway leads to the guest rooms. The elevator is at the other end.' },
+  { place: 'queens', path: [[8.33, -.7], [8.33, .4], [8.35, 1.6], [8.75, 3]], look: 212, tilt: -12, text: 'This is the Double Queen. Two queen beds, and it sleeps 4.' },
+  { place: 'queens', path: [[8.85, 4], [8.9, 5.1], [9.4, 7.6]], look: 42, tilt: -10, text: 'Across from the beds are a smart TV, a microwave, a mini fridge and a desk.' },
+  { place: 'king', path: [[18, -.98], [19.8, -.8], [19.91, .4], [19.95, 1.6], [20.3, 3]], look: 212, tilt: -12, text: 'This is the Standard King. It sleeps 2 and has an armchair by the window.' },
+  { place: 'king', path: [[20.45, 4.2], [20.5, 5.6], [21.2, 7.4]], look: 42, tilt: -10, text: 'Same smart TV, microwave, mini fridge and desk. Found your room? Book it right here.' }
 ];

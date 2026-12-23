@@ -1,5 +1,5 @@
 // Runs the built page in Chromium: desktop, phone, keyboard only, slow connection and no-3D devices.
-import pw from 'playwright'; import assert from 'node:assert'; import { mkdirSync } from 'node:fs'; import { serve } from './server.mjs';
+import pw from 'playwright'; import assert from 'node:assert'; import { mkdirSync } from 'node:fs'; import { serve } from './server.mjs'; import { PLACES, STOPS } from '../src/data.js';
 const only = process.argv[2]; mkdirSync('test/shots', { recursive: true });
 const server = await serve(8125), U = 'http://localhost:8125/tour';
 const browser = await pw.chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -42,7 +42,7 @@ await test('booking: mistakes are explained', {}, async p => {
 });
 await test('desktop: lobby to king room to Cloudbeds', {}, async (p, c) => {
   await p.click('[data-tour=walk]'); await ready(p); await p.waitForTimeout(400); await shot(p, 'desk-lobby');
-  await p.keyboard.down('w'); await p.waitForTimeout(900); await p.keyboard.up('w'); assert.ok(await p.evaluate(() => mericaTour.me.z < 4.2), 'W walks forward');
+  await p.keyboard.down('w'); await p.waitForTimeout(900); await p.keyboard.up('w'); assert.ok(await p.evaluate(() => mericaTour.me.z < 6), 'W walks forward');
   const yaw = await p.evaluate(() => mericaTour.me.yaw); await p.mouse.move(640, 500); await p.mouse.down(); await p.mouse.move(800, 500, { steps: 4 }); await p.mouse.up(); assert.ok(await p.evaluate(() => mericaTour.me.yaw) > yaw, 'drag looks around');
   await p.click('.t3-mini'); await shot(p, 'desk-map'); await p.click('.t3-places [data-go=hall]'); await p.waitForFunction(() => mericaTour.zone === 'hall' && !mericaTour.flying, null, { timeout: 20000 }); await shot(p, 'desk-hall');
   await p.evaluate(() => document.querySelector('[data-spot=door-king]').click()); await p.waitForFunction(() => mericaTour.zone === 'king' && !mericaTour.flying, null, { timeout: 20000 }); await p.waitForTimeout(500); await shot(p, 'desk-king');
@@ -53,16 +53,20 @@ await test('desktop: lobby to king room to Cloudbeds', {}, async (p, c) => {
 });
 await test('walls: nobody walks through them', {}, async p => {
   await p.click('[data-tour=walk]'); await ready(p);
-  const bad = await p.evaluate(() => { const t = mericaTour; t.pause(); const out = []; for (const [x, z, a] of [[0, 4.4, 180], [0, 0, 90], [15, -6.3, -90], [17.15, -.8, -90], [15, -10, 0], [16.9, 4, 180], [10, -3.5, 0]]) { let q = { x, z }; const r = a * Math.PI / 180; for (let i = 0; i < 300; i++) { const n = { x: q.x - Math.sin(r) * .05, z: q.z - Math.cos(r) * .05 }; if (!t.free(n.x, n.z)) break; q = n; if (i === 299) out.push([x, z, a]); } } return out; });
-  assert.deepEqual(bad.filter(b => b[2] !== 90), []);
+  const bad = await p.evaluate(() => { const t = mericaTour; t.pause(); const out = []; for (const [x, z, a] of [[1.5, 6.2, 180], [0, 1, 90], [1, 3, 90], [5, 1, -90], [6, 4.5, 180], [6, -1, 20], [0, -9.9, 0], [-5, -5, 90], [-8.5, -4, 0], [-10, -1, 90], [8.4, 1.4, 90], [8.85, 5, -90], [9.4, 7.6, 180], [9.2, 1.4, -90], [20.45, 5, 90], [21.2, 7.4, 180], [18, -1, -90], [15, -1, 0], [15, -1, 180]]) { let q = { x, z }; const r = a * Math.PI / 180; for (let i = 0; i < 300; i++) { const n = { x: q.x - Math.sin(r) * .05, z: q.z - Math.cos(r) * .05 }; if (!t.free(n.x, n.z)) break; q = n; if (i === 299) out.push([x, z, a]); } } return out; });
+  assert.deepEqual(bad, []);
   // every place and guided stop is standing room
-  assert.deepEqual(await p.evaluate(() => [[0, 4.4], [11.9, -3.5], [15.05, -7.2], [17.1, .3], [-5.2, 1.5], [14.5, -10.6], [16.6, 4.6]].filter(q => !mericaTour.free(...q))), []);
+  assert.deepEqual(await p.evaluate(a => a.filter(q => !mericaTour.free(...q)), [...PLACES.flatMap(a => [a.pos, ...a.gate]), ...STOPS.flatMap(s => s.path.slice(1))]), []);
+});
+await test('places: every one can be reached from every other', { reducedMotion: 'reduce' }, async p => {
+  await p.click('[data-tour=walk]'); await ready(p);
+  for (const a of PLACES) for (const b of PLACES) if (a !== b) for (const id of [a.id, b.id]) { await p.evaluate(id => mericaTour.go(id), id); await p.waitForFunction(id => mericaTour.zone === id && !mericaTour.flying, id, { timeout: 5000 }); }
 });
 await test('phone: touch walk, room, booking', phone, async (p, c) => {
   assert.ok(await overflow(p) <= 0); await shot(p, 'phone-page'); await p.tap('[data-tour=walk]'); await ready(p); await p.waitForTimeout(500); await shot(p, 'phone-lobby');
   const b = await p.locator('.t3-stick').boundingBox(), cdp = await c.newCDPSession(p), at = (x, y) => [{ x, y, id: 1 }], cx = b.x + b.width / 2, cy = b.y + b.height / 2;
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(cx, cy) }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(cx, cy - 45) }); await p.waitForTimeout(900); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  assert.ok(await p.evaluate(() => mericaTour.me.z < 4.2), 'the circle walks'); assert.equal(await p.evaluate(() => mericaTour.stick.y), 0);
+  assert.ok(await p.evaluate(() => mericaTour.me.z < 6), 'the circle walks'); assert.equal(await p.evaluate(() => mericaTour.stick.y), 0);
   const yaw = await p.evaluate(() => mericaTour.me.yaw); await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(250, 330) }); for (const x of [230, 200, 160]) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(x, 330) }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); assert.ok(await p.evaluate(() => mericaTour.me.yaw) < yaw, 'swipe looks around');
   await p.tap('.t3-mini'); await p.waitForTimeout(200); await shot(p, 'phone-map'); await p.tap('.t3-places [data-go=queens]'); await p.waitForFunction(() => mericaTour.zone === 'queens' && !mericaTour.flying, null, { timeout: 20000 }); await p.waitForTimeout(600); await shot(p, 'phone-queens');
   for (const s of ['.t3-call', '.t3-foot .btn-red', '.t3-bar [data-do=exit]']) { const q = await p.locator(s).boundingBox(); assert.ok(q && q.height >= 44 && q.y >= 0 && q.y + q.height <= p.viewportSize().height && q.x + q.width <= p.viewportSize().width, s + ' visible'); }
@@ -72,7 +76,7 @@ await test('phone: touch walk, room, booking', phone, async (p, c) => {
 await test('guided tour plays, pauses and ends', {}, async p => {
   await p.click('[data-tour=guided]'); await ready(p); await p.waitForTimeout(600); assert.match(await p.textContent('.t3-guide p'), /Welcome/); await shot(p, 'desk-guided');
   await p.click('[data-do=pause]'); assert.equal(await p.textContent('[data-do=pause]'), 'Play'); await p.click('[data-do=pause]');
-  for (let i = 0; i < 7; i++) await p.click('[data-do=next]'); await p.waitForFunction(() => mericaTour.zone === 'queens'); assert.match(await p.textContent('.t3-count'), /8 of 8/);
+  for (let i = 0; i < 7; i++) await p.click('[data-do=next]'); await p.waitForFunction(() => mericaTour.zone === 'king'); assert.match(await p.textContent('.t3-count'), /8 of 8/);
   await p.waitForFunction(() => document.querySelector('.t3-guide').hidden, null, { timeout: 25000 }); assert.equal((await events(p, 'tour_guided_done')).length, 1);
 });
 await test('keyboard only', { reducedMotion: 'reduce' }, async (p, c) => {
@@ -88,7 +92,7 @@ await test('keyboard only', { reducedMotion: 'reduce' }, async (p, c) => {
 });
 await test('slow connection: pictures, no 3D download', { ...phone, slow: true }, async (p, c, req) => {
   await p.tap('[data-tour=walk]'); await p.waitForTimeout(700); assert.ok(!req.some(u => /tour-3d/.test(u))); assert.equal((await events(p, 'tour_start'))[0].mode, 'pictures'); await shot(p, 'phone-pictures');
-  for (let i = 0; i < 4; i++) await p.tap('[data-do=next]'); assert.match(await p.textContent('.t3-guide p'), /Standard King/); await p.tap('.t3-foot .btn-red'); assert.equal(await p.inputValue('[name=room]'), 'king'); await p.tap('.t3-book [data-close]');
+  for (let i = 0; i < 6; i++) await p.tap('[data-do=next]'); assert.match(await p.textContent('.t3-guide p'), /Standard King/); await p.tap('.t3-foot .btn-red'); assert.equal(await p.inputValue('[name=room]'), 'king'); await p.tap('.t3-book [data-close]');
   await p.tap('[data-do=walk]'); await ready(p); assert.ok(await p.isVisible('#t3 canvas'));
 });
 await test('no 3D support: pictures only', { nogl: true }, async p => { await p.click('[data-tour=queens]'); await p.waitForTimeout(300); assert.ok(await p.isHidden('[data-do=walk]')); assert.equal((await p.textContent('.t3-where')), 'Double Queen'); await shot(p, 'desk-pictures'); });

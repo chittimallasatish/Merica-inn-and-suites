@@ -5,7 +5,8 @@ import { PLACES, SPOTS, STOPS } from './data.js';
 
 const EYE = 1.58, R = .24, WALK = 2.3, TURN = 1.7, rad = d => d * Math.PI / 180;
 const place = id => PLACES.find(p => p.id === id);
-export const zoneAt = (x, z) => x < 6 ? 'lobby' : z < -4.4 ? 'king' : z > -2.6 ? 'queens' : 'hall';
+const HALL_Z = -.98;
+export const zoneAt = (x, z) => z > 0 ? (x < 7.72 ? 'lobby' : x < 11.6 ? 'queens' : 'king') : z < -1.95 && x > -7 ? 'breakfast' : x > -3.86 && x < 3.86 ? 'lobby' : 'hall';
 const turnTo = (a, b) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
 export async function createTour({ canvas, labels, logoUrl, phone, reduced, on }) {
@@ -16,7 +17,7 @@ export async function createTour({ canvas, labels, logoUrl, phone, reduced, on }
   if (document.fonts) await Promise.race([Promise.all([document.fonts.load('700 40px Merriweather'), document.fonts.load('400 30px Rubik')]).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
   const world = buildWorld({ shadows: !phone, logo });
   const camera = new THREE.PerspectiveCamera(68, 1, .05, 40); camera.rotation.order = 'YXZ';
-  const me = { x: 0, z: 4.4, yaw: 0, pitch: 0 };
+  const me = { x: place('lobby').pos[0], z: place('lobby').pos[1], yaw: rad(place('lobby').look), pitch: 0 };
   const keys = new Set(), stick = { x: 0, y: 0 };
   let zone = '', dirty = true, running = false, raf = 0, last = 0, flight = null, guided = null, frames = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, phone ? 1.6 : 2);
 
@@ -86,13 +87,11 @@ export async function createTour({ canvas, labels, logoUrl, phone, reduced, on }
   // walk through the door when it is next to us, otherwise jump there
   function go(id) {
     stopGuided(); const p = place(id), yaw = rad(p.look); keys.clear();
-    const lane = { king: 15.1, queens: 17.2 }, from = zone;
-    let path = null;
-    if (from === 'hall' && lane[id]) path = [[lane[id], -3.5], [lane[id], id === 'king' ? -5.2 : -1.8], p.pos];
-    else if (lane[from] && id === 'hall') { fly([[lane[from], me.z < -3.5 ? Math.max(me.z, -6) : Math.min(me.z, -1)], [lane[from], from === 'king' ? -5 : -2], [lane[from], -3.5]], rad(90), 0); return; }
-    else if (from === 'lobby' && id === 'hall' && me.x > -5.5) path = [[4.6, Math.max(-3.2, Math.min(me.z, -2.4))], [6.2, -3.5], p.pos];
-    else if (from === 'hall' && id === 'lobby') { fly([[6.3, -3.5], [4.4, -2.6], [2.6, 0]], rad(75), 0, null, 2.4); return; }
-    if (path && Math.hypot(me.x - path[0][0], me.z - path[0][1]) < 9) fly(path, yaw, rad(-8), null, 2.2);
+    const from = place(zone), out = from.room ? [[from.pos[0], Math.min(me.z, from.pos[1])], ...from.gate] : from.gate, exit = out.at(-1) || [me.x, me.z], enter = p.gate.at(-1) || p.pos;
+    // out to the hallway, along it, and in at the other side; far places and the elevator corner are a jump instead
+    const path = from === p ? [p.pos] : [...out, [exit[0], HALL_Z], [enter[0], HALL_Z], ...[...p.gate].reverse(), p.pos];
+    const far = path.reduce((n, q, i) => n + (i ? Math.hypot(q[0] - path[i - 1][0], q[1] - path[i - 1][1]) : Math.hypot(q[0] - me.x, q[1] - me.z)), 0);
+    if (far < 17 && !(zone === 'hall' && me.x < -3.8)) fly(path, yaw, rad(p.room ? -8 : 0), null, 2.4);
     else on.fade(() => { me.x = p.pos[0]; me.z = p.pos[1]; me.yaw = yaw; me.pitch = rad(p.room ? -8 : 0); flight = null; settle(); dirty = true; draw(0); });
   }
 
@@ -133,7 +132,7 @@ export async function createTour({ canvas, labels, logoUrl, phone, reduced, on }
     if (flight && !guided?.paused) flyStep(dt);
     if (guided && !guided.paused && !flight && (guided.wait -= dt) < 0) { if (guided.i + 1 < STOPS.length) stop(guided.i + 1); else { guided = null; dirty = true; on.guidedEnd(true); } }
     doors(dt);
-    if (zone === 'lobby' && me.x < -1 && !reduced && frames % 6 === 0) { world.tick(now / 1000); dirty = true; }
+    if (zone === 'lobby' && me.x > 0 && me.z > 0 && !reduced && frames % 6 === 0) { world.tick(now / 1000); dirty = true; }
     if (dirty) {
       draw(now);
       // too slow for this device: lower the resolution first, then offer the picture version
