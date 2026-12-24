@@ -14,9 +14,9 @@ In town for the holiday or First Monday Trade Days (Dec 31 to Jan 3)? We're in W
 
 📞 Call now (903) 873-7500
 🌐 Book now mericainnandsuites.com
-Book direct and save 10% off our regular direct rate. Subject to availability.
+Book direct and save 10% off our regular direct rate. Rooms and discount are subject to availability.
 
-The light show, drones and fireworks are animated over a real photo of our hotel. There is no live show at the hotel.
+The lights, drones and fireworks are video effects on a real photo of our hotel. We are not holding a light show or fireworks.
 
 #NewYearsEve #HappyNewYear2027 #WillsPointTX #CantonTX #FirstMondayTradeDays
 
