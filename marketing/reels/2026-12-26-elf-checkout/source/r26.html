@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><body><script src=base.js></script><script>
+const T=[0,3.7,7.7,12.0,15.0,23.4],DUR=27.6;
+scenes(['desk','bfast','king','lobby','desk','gold']);
+S[1].g.style.cssText+='filter:blur(7px) brightness(1.03);transform:scale(1.06)';E('div',S[1].c,'tab');
+const glow=E('div',S[3].c,'bg');glow.style.background='radial-gradient(420px 380px at 270px 1290px,rgba(255,140,40,.38),transparent)';glow.style.mixBlendMode='screen';
+function elf(i,p,h,extra=''){let sh=E('div',S[i].c,'sh'),e=E('img',S[i].c,'elf');e.src=`img/${p}.png`;e.style.height=h+'px';e.style.width=h*AR[p]+'px';e.style.filter=extra;
+ let stand=['proud','coffee','shrug','bye','disguise'].includes(p),k;
+ if(stand)k=(p=='bye'?[-.24,.12]:p=='disguise'?[-.27,.13]:[-.215,.215]).map(d=>{let c=E('div',S[i].c,'sh');c.style.background='radial-gradient(closest-side,rgba(18,10,4,.85),rgba(18,10,4,.4) 55%,transparent)';c.dx=d;S[i].c.insertBefore(c,e);return c});
+ else{let c=E('img',S[i].c,'elf');c.src=e.src;c.style.width=e.style.width;c.style.height=e.style.height;c.style.filter='brightness(0) blur(15px)';c.style.webkitMaskImage='linear-gradient(transparent 52%,#000 78%)';S[i].c.insertBefore(c,e);k=[c]}
+ return {e,sh,h,w:h*AR[p],p,k,stand}}
+function put(o,x,y,{r=0,sx=1,sy=1,up=0,op=1,shw=.8,shh=.09,shy=0}={}){o.e.style.opacity=op;o.e.style.left=x-o.w/2+'px';o.e.style.top=y-o.h+'px';o.e.style.transform=`translateY(${-up}px) rotate(${r}deg) scale(${sx},${sy})`;
+ let w=o.w*shw*(1+up/900),hh=o.h*shh;o.sh.style.cssText=`left:${x-w/2+o.w*.03}px;top:${y-hh*.66+shy}px;width:${w}px;height:${hh}px;opacity:${o.stand?op*.75*cl(1-up/700,.1,1):0}`;
+ if(o.stand)o.k.forEach(c=>{let ww=o.w*.36,h2=o.h*.034;c.style.left=x+c.dx*o.w-ww/2+'px';c.style.top=y-h2*.72+'px';c.style.width=ww+'px';c.style.height=h2+'px';c.style.opacity=op*cl(1-up/60)});
+ else{let c=o.k[0];c.style.left=x-o.w/2+16+'px';c.style.top=y-o.h+14+'px';c.style.transform=`rotate(${r}deg) scale(${sx},${sy})`;c.style.opacity=op*.6}}
+const a0=elf(0,'bye',640),b0=elf(1,'proud',1000),b1=elf(1,'shrug',1000),c0=elf(2,'pillow',640),d0=elf(3,'caught',850,'sepia(.12) brightness(.98)'),e0=elf(4,'disguise',610),f0=elf(5,'disguise',800);
+const cd=card(5,'Stay one more night.','We won&rsquo;t tell anyone.<br>Book direct and save 10%.');
+cap(0,-1,1.75,'DECEMBER 26','Christmas is over.');cap(0,1.87,3.45,'TIME TO GO, BUDDY','He took it well.');
+cap(1,.35,1.85,'8:30 AM','&ldquo;One last breakfast.&rdquo;');cap(1,1.97,3.75,'8:50 AM','That was plate six.');
+cap(2,.35,2.15,'11:00 AM','He won&rsquo;t give back the pillow.');cap(2,2.27,4.05,'11:20 AM','We are negotiating.');
+cap(3,.35,2.75,'11:45 AM','&ldquo;I was just leaving.&rdquo;');
+cap(4,.35,1.7,'12:00 PM','He finally checked out.');cap(4,2.1,3.75,'12:01 PM','A new guest arrived.');cap(4,3.87,5.4,'NAME?','&ldquo;Not An Elf.&rdquo;');cap(4,5.52,8.15,'HOW MANY NIGHTS?','&ldquo;All of them.&rdquo;');
+const desk=(c,z)=>c.style.transform=`translate(${540-520*z}px,${1480-1142*z}px) scale(${z})`;
+function render(t){const n=Math.floor(t*12+1e-6),q=n/12,j=rnd(n);frame(T,t);let l;
+ l=q-T[0];{let s=sq(l,.0,.0)+sq(l,1.87,.09);let sob=l>1.87?Math.abs(Math.sin((l-1.87)*13))*8:0;put(a0,520,1142,{r:j*.6+2.6*Math.sin(l*5),sx:1+s,sy:1-s-sob*.0016,shh:.06});S[0].c.style.transformOrigin='0 0';desk(S[0].c,lp(1.42,1.54,t/3.9))}
+ l=q-T[1];{let c=l>=1.97,s=sq(l,.3,.08);put(b0,540,1590,{op:c?0:1,r:j*.7+2*Math.sin(l*6),up:hop(l,.9,.25,60)+hop(l,1.2,.25,60),sx:1+s,sy:1-s,shh:.06});let s2=sq(l,1.97,.2);put(b1,540,1590,{op:c?1:0,r:-3+j*.7+3*Math.sin(l*7),sx:1+s2,sy:1-s2,shh:.06});
+  let lt=t-T[1];S[1].c.style.transform=`scale(${lt>1.97?lp(1.05,1.12,cl((lt-1.97)/2)):1+.03*lt/1.97})`}
+ l=q-T[2];{let tug=l>.6&&l<2.1?Math.sin(l*17)*14:0,s=sq(l,2.27,.05);put(c0,545,1345,{r:j*.5+tug*.22,sx:1+s,sy:1-s});put(c0,545+tug,1345,{r:j*.5+tug*.22,sx:1+s,sy:1-s});
+  let lt=t-T[2],p=es(cl((lt-2.27)/.22));S[2].c.style.transformOrigin='55% 50%';S[2].c.style.transform=`scale(${1.04+.05*lt/4.3+p*.42})  translateY(${-p*0}px)`}
+ l=q-T[3];{glow.style.opacity=.8+.2*rnd(n*11);put(d0,623,1610,{r:rnd(n)*.4,sx:1+sq(l,.5,.05),sy:1-sq(l,.5,.05)});S[3].c.style.transformOrigin='62% 58%';S[3].c.style.transform=`scale(${1.02+.14*es(cl((t-T[3])/2.9))})`}
+ l=q-T[4];{let k=eo(cl((l-1.95)/.75)),x=lp(1250,520,k),walk=l>1.95&&l<2.7?Math.abs(Math.sin((l-1.95)*17))*46:0,s=sq(l,2.72,.09)+sq(l,5.52,.1);let shift=l>3.9&&l<5.4?6*Math.sin(l*5):0;put(e0,x,1142,{op:l>1.95?1:0,up:walk+hop(l,5.55,.28,70),r:j*.5+(walk?4*Math.sin((l-1.95)*17):0)+shift*.35,sx:1+s,sy:1-s,shh:.06});S[4].c.style.transformOrigin='0 0';let lt=t-T[4],p=es(cl((lt-5.5)/.25));desk(S[4].c,lp(1.40,1.50,lt/8.4)+p*.16)}
+ l=q-T[5];{let k=cl((l-.45)/.4),pk=k<=0?0:1+Math.sin(k*Math.PI)*.12*(1-k)-(1-k)**3;put(f0,540,1335+(1-pk)*420,{r:j*.6+(l>1.1?4*Math.sin((l-1.1)*6):0)});f0.sh.style.opacity=0;f0.k.forEach(c=>c.style.opacity=0);f0.e.style.clipPath='inset(0 0 48% 0)';f0.e.style.opacity=k>0?1:0;gold(5,t-T[5]);up(cd,t-T[5])}
+}</script>

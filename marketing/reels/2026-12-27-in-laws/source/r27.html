@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><style>
+#ph{position:absolute;inset:0;background:linear-gradient(#eef2f7,#e3e9f1)}
+body *:has(> #hd){isolation:isolate}
+#hd{position:absolute;left:0;right:0;top:0;height:400px;background:#fff;border-bottom:2px solid #d8dfe8;z-index:20;text-align:center;padding-top:150px}
+#av{position:absolute;left:70px;top:190px;width:130px;height:130px;border-radius:50%;background:#c8202f;color:#fff;font:800 66px/130px M}
+#hd h2{position:absolute;left:235px;top:192px;font:800 58px M;color:#0b2a4f}#hd h3{position:absolute;left:237px;top:276px;font:500 36px R;color:#5b6b80}
+#th{position:absolute;left:0;right:0;top:0;padding:0 50px}
+.b{position:absolute;max-width:880px;padding:30px 40px 32px;border-radius:46px;font:500 62px/1.22 R,"Noto Color Emoji";box-shadow:0 6px 18px rgba(20,40,70,.08)}
+.in{left:50px;background:#fff;color:#14263d;border-bottom-left-radius:12px;transform-origin:0 100%}.out{right:50px;background:#0b2a4f;color:#fff;border-bottom-right-radius:12px;transform-origin:100% 100%}
+.b.pic{padding:0;overflow:hidden;width:760px}.b.pic img{display:block;width:100%}
+.dots{width:190px;height:104px;display:flex;gap:18px;align-items:center;justify-content:center;padding:0}.dots i{width:24px;height:24px;border-radius:50%;background:#9fb0c4;display:block}.out.dots i{background:#c9d6e6}
+</style><body><script src=base.js></script><script>
+const T=[0,22.4],DUR=27.0;scenes(['king','gold']);S[0].g.style.display='none';
+const ph=E('div',S[0].c);ph.id='ph';const hd=E('div',S[0].s);hd.id='hd';hd.innerHTML='<div id=av>M</div><h2>Mother-in-law</h2><h3>Sunday, December 27</h3>';
+const th=E('div',ph);th.id='th';
+const M=[[-1,'in','Best Christmas ever!! ❤️'],[.75,'in','So we&rsquo;re staying till New Year&rsquo;s! 🎉'],[3.2,'in','Dad LOVES the air mattress'],[4.7,'in','@air',860],[7.9,'in','I also reorganized your whole kitchen 😊'],[11.9,'out','I got you two a surprise 🎁'],[13.3,'out','@kingchat',735],[15.4,'in','A KING BED??'],[16.7,'in','And free hot breakfast??'],[18.2,'in','Dad is already in the car'],[19.8,'in','Don&rsquo;t wait up 😘']];
+const el=M.map(([t,s,x,h])=>{let e=E('div',th,'b '+s);if(x[0]=='@'){e.classList.add('pic');e.innerHTML=`<img src=img/${x.slice(1)}.jpg style="height:${h}px;object-fit:cover;object-position:50% 72%">`}else e.innerHTML=x;return{t,s,e}});
+// my typing dots: start, stop, start
+const D=[[9.6,10.35],[10.75,11.85]],din=[[2.1,3.2],[7.1,7.9],[14.75,15.4],[17.6,18.2]];
+const dot=E('div',th,'b out dots');dot.innerHTML='<i></i><i></i><i></i>';const dot2=E('div',th,'b in dots');dot2.innerHTML='<i></i><i></i><i></i>';
+const cd=card(1,'Give the in-laws a room.','And get your kitchen back.<br>Book direct and save 10%.');
+let Y;function lay(){let y=0;Y=el.map((o,i)=>{let h=o.e.offsetHeight,g=i&&M[i-1][1]!=o.s?44:20;y+=i?g:0;let r=y;y+=h;o.y0=r;o.h=h;return r})}
+const pop=l=>l<0?0:l>.34?1:1-Math.exp(-l*14)*Math.cos(l*20);
+function render(t){if(!Y)lay();frame(T,t);let bot=0;
+ // scroll target follows latest message, eased
+ const bott=x=>{let b=0;el.forEach(o=>{if(x>=o.t)b=o.y0+o.h*1});let d=[...D,...din].some(([a,z])=>x>=a&&x<z);return b+(d?150:0)};
+ let s=0,N=16;for(let i=0;i<N;i++)s+=bott(t-i*.018)/N;const top=lp(620,470,es(cl((t-4.2)/.6))),lim=1520;let sc=Math.max(0,s-(lim-top));
+ th.style.transform=`translateY(${top-sc}px)`;
+ el.forEach(o=>{let k=pop(t-o.t);o.e.style.top=o.y0+'px';o.e.style.opacity=cl((t-o.t)/.08);o.e.style.transform=`scale(${.6+.4*k})`});
+ for(const [d,L] of [[dot,D],[dot2,din]]){let a=L.find(([a,z])=>t>=a&&t<z);d.style.opacity=a?1:0;if(a){let b=0,ls='in';el.forEach(o=>{if(t>=o.t){b=o.y0+o.h;ls=o.s}});d.style.top=b+(((d==dot?'out':'in')!=ls)?44:20)+'px';d.style.transform=`scale(${pop(t-a[0])})`;[...d.children].forEach((c,i)=>c.style.transform=`translateY(${-9*Math.max(0,Math.sin((t-a[0])*9-i*.8))}px)`)}}
+ let z=1+.02*t/22;S[0].c.style.transform=`scale(1)`;gold(1,t-T[1]);up(cd,t-T[1])}
+</script>
