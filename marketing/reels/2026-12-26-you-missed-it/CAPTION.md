@@ -1,4 +1,4 @@
-# You just missed 10% off (17 s). Post between Dec 26 and Dec 30 (Santa hat, tree and cookies in the feed)
+# You just missed 10% off (V2, 26 s: use this one). Post between Dec 26 and Dec 30 (Santa hat, tree and cookies in the feed)
 
 ## Instagram and TikTok
 Be honest, did you see it the first time? 🐶
@@ -22,4 +22,4 @@ Button: Get calls.
 Title: Wills Point TX Hotel | You just missed 10% off #Shorts
 Description: the Instagram text.
 
-Cover: the dog with "You just missed 10% off." (2.2 s). AI label: off (stock photos and real hotel photos, no AI-made scenes).
+Cover: the dog with "You just missed 10% off." (3.2 s). AI label: off (stock photos and real hotel photos, no AI-made scenes).
