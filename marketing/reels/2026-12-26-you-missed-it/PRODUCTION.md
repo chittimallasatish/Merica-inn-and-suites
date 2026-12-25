@@ -21,3 +21,8 @@ Music (Pixabay): Upbeat Country Music (Tunetank 414651), Upbeat Christmas (Atlas
 Pixabay pictures added: hand and phone 8560599, pointing hand 3065664, puppy, room 4139679.
 First-time viewer: "unmistakably someone scrolling reels", concept clarity 9, hook 8, story 8, look 7, sound 8, readability 9, brand 8, CTA 8. Fixed after: hands matched in colour, grey nails retouched, booking card slides up over the offer instead of scrolling past it. Not re-scored.
 Build: film.js feed 0..3 4 25.7, mfeed.py, fin.sh feed.
+
+## V4, funny wording, 26.7 s (Satish 12/25: "feels just the way I want it, but the wording sounds a bit harsh. It should be funny")
+Use V4. Same picture as V3. Lines: Just one more reel. / Um, you dropped your 10% off. / It's two reels up. / I'd fetch it, but I have no thumbs. / Scroll up. I'll wait. / There it is. Good human! / Book direct to get it. No tricks needed. / Nice try, finger. / Book direct, save 10%.
+Fresh viewer on stills: no harsh lines, funny 8, friendly 9. Changed after: "thumb" became "finger" because the swiping hand uses its index finger.
+Build: film.js feed 0..3 4 26.7, mfeed.py, fin.sh feed.
