@@ -1,6 +1,6 @@
 # My 2027 resolutions
 
-Status: NOT POSTED. Waiting for the owner's yes. Proposed date: Saturday, January 2, 2027 (the reel looks back at day 1).
+Status: SCHEDULED for Saturday, January 2, 2027, 11:30 AM Central (owner approved Dec 25, 2026). Do not post again. Facebook and Instagram: Meta Business Suite planner. YouTube: https://youtube.com/shorts/eCn26igRylo (private until then). TikTok: Buffer phone reminder at the same time. Still to do after it posts: Facebook "Get calls" button, stories, groups.
 Audience: families and travelers, First Monday Trade Days visitors (Dec 31 to Jan 3).
 
 ## Caption (Instagram, TikTok, YouTube)
