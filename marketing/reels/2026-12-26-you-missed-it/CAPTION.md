@@ -1,0 +1,25 @@
+# You just missed 10% off (17 s). Post between Dec 26 and Dec 30 (Santa hat, tree and cookies in the feed)
+
+## Instagram and TikTok
+Be honest, did you see it the first time? 🐶
+
+Book direct and save 10% on your room at Merica Inn & Suites in Wills Point, Texas. Off our regular direct rate, subject to availability.
+📞 Call now (903) 873-7500
+🌐 Book now mericainnandsuites.com
+
+#WillsPointTX #EastTexas #TexasHotel #BookDirect
+
+## Facebook (no website address: the page's 8 links for December are used up)
+Be honest, did you see it the first time? 🐶
+
+Book direct and save 10% on your room at Merica Inn & Suites in Wills Point, Texas. Off our regular direct rate, subject to availability.
+📞 Call now (903) 873-7500
+
+#WillsPointTX #EastTexas #TexasHotel #BookDirect
+Button: Get calls.
+
+## YouTube Shorts
+Title: Wills Point TX Hotel | You just missed 10% off #Shorts
+Description: the Instagram text.
+
+Cover: the dog with "You just missed 10% off." (2.2 s). AI label: off (stock photos and real hotel photos, no AI-made scenes).
