@@ -26,3 +26,10 @@ Build: film.js feed 0..3 4 25.7, mfeed.py, fin.sh feed.
 Use V4. Same picture as V3. Lines: Just one more reel. / Um, you dropped your 10% off. / It's two reels up. / I'd fetch it, but I have no thumbs. / Scroll up. I'll wait. / There it is. Good human! / Book direct to get it. No tricks needed. / Nice try, finger. / Book direct, save 10%.
 Fresh viewer on stills: no harsh lines, funny 8, friendly 9. Changed after: "thumb" became "finger" because the swiping hand uses its index finger.
 Build: film.js feed 0..3 4 26.7, mfeed.py, fin.sh feed.
+
+## V5, 34.4 s (Satish 12/25: "I still feel this is not funny enough. Maybe you can do more.")
+Use V5 once approved. The dog now chases the viewer through the feed. He pops up in the tree reel and the cookie reel, then on the way back the Santa cookies are bitten, the tree is on the floor and he has icing on his mouth.
+Lines: Just one more reel. / Psst. Human. / You dropped your 10% off. / I ran three reels to tell you. / I do not run. / I'd fetch it, but there were cookies. / Go back up. Ignore the cookies. / The cookies were like that. / The tree was also like that. / Found it! Who's a good human? / Sit. / Stay. / Book direct, save 10%. Dog not included.
+First viewer (stills of an early draft): funny 5.5. Fixed after: clearer cookie joke, crumbs on the dog, fallen tree, bigger "Dog not included", dog back on the closing card. Not re-scored.
+Sound: same three Pixabay tracks as V3 and V4, plus squeaky toy, panting, crunch and crash made in m5.py.
+Build: v5-*.py make the pictures, film.js feed5 0..3 4 34.4, m5.py, fin.sh feed5.
