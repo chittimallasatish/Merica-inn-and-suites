@@ -1,8 +1,8 @@
 # Midnight Light Show: caption and posting notes
 
-NOT POSTED. Waiting for Satish's yes. Same video on every platform.
+SCHEDULED on December 25 after the owner's yes. Same video on every platform.
 
-Suggested date: Wednesday, December 30, 2026. Facebook and Instagram 11:30 AM, TikTok 1 PM, YouTube 6 PM (Central). Story on December 31.
+Scheduled: Wednesday, December 30, 2026. Facebook and Instagram 11:30 AM, TikTok 1 PM, YouTube 6 PM (Central). Story on December 31 still to do. YouTube: https://youtube.com/shorts/5Gzktr1tuEI (private until then). The Facebook text leaves out the website line.
 
 ## Caption
 
