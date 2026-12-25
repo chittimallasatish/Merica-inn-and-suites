@@ -1,4 +1,4 @@
-# You just missed 10% off (V2, 26 s: use this one). Post between Dec 26 and Dec 30 (Santa hat, tree and cookies in the feed)
+# You just missed 10% off (V3, phone version, 25.7 s: use this one). Post between Dec 26 and Dec 30 (Santa hat, tree and cookies in the feed)
 
 ## Instagram and TikTok
 Be honest, did you see it the first time? 🐶
@@ -19,7 +19,7 @@ Book direct and save 10% on your room at Merica Inn & Suites in Wills Point, Tex
 Button: Get calls.
 
 ## YouTube Shorts
-Title: Wills Point TX Hotel | You just missed 10% off #Shorts
+Title: Wills Point TX Hotel | You just scrolled past 10% off #Shorts
 Description: the Instagram text.
 
-Cover: the dog with "You just missed 10% off." (3.2 s). AI label: off (stock photos and real hotel photos, no AI-made scenes).
+Cover: Merica-You-Just-Scrolled-Past-It-V3-Cover.jpg (4.5 s). AI label: ON. The stock pictures of the hand holding the phone and the puppy look AI-made; the hotel photo is real.

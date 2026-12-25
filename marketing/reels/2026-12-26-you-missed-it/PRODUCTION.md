@@ -13,3 +13,11 @@ Build: copy source/ to /tmp/e2, put the track at /tmp/m/country.mp3, run mmiss.p
 Use V2, not the 17 s cut. Lines now: You, scrolling this week. / You just missed 10% off. / It was 3 posts up. / Even the dog saw it. / Let's go back up. / There it is. / Call us or book on our website to get it. / Don't scroll past it again. / Book direct and save 10%.
 Music plays low under the dog scene instead of stopping. First-time viewer retold it correctly: story clarity 9, hook 8, look 8, sound 8, readability 9, brand 9, CTA 8. Fixed after: the dog's head move is a quick blurred nod (no ghost face), quiet part raised about 4 dB.
 Build: film.js miss 0..3 4 26.
+
+## V3, phone version, 25.7 s (Satish 12/25: "it should clearly look like they're scrolling some reels")
+Use V3. A hand holds a phone, a finger flicks through a reels feed (own interface, no platform logos), and each reel has its own music that is cut by the swipe.
+Lines: You, scrolling reels. / You just scrolled past 10% off. / It was 2 reels up. / Even the dog saw it. / Scroll back up. / There it is. / Call us or book on our website to get it. / Don't scroll past it again. / Book direct, save 10%.
+Music (Pixabay): Upbeat Country Music (Tunetank 414651), Upbeat Christmas (AtlasAudio 621615), Upbeat Acoustic (The_Mountain 593084). None had a YouTube claim in our 12/24 test.
+Pixabay pictures added: hand and phone 8560599, pointing hand 3065664, puppy, room 4139679.
+First-time viewer: "unmistakably someone scrolling reels", concept clarity 9, hook 8, story 8, look 7, sound 8, readability 9, brand 8, CTA 8. Fixed after: hands matched in colour, grey nails retouched, booking card slides up over the offer instead of scrolling past it. Not re-scored.
+Build: film.js feed 0..3 4 25.7, mfeed.py, fin.sh feed.
