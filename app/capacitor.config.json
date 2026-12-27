@@ -1,0 +1,10 @@
+{
+  "appId": "com.mericainnandsuites.app",
+  "appName": "Merica Inn",
+  "webDir": "dist",
+  "backgroundColor": "#ffffff",
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#ffffff", "showSpinner": false },
+    "LocalNotifications": { "smallIcon": "ic_stat_merica", "iconColor": "#012A4D" }
+  }
+}
