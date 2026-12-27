@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Merica Inn</string>
+    <string name="title_activity_main">Merica Inn</string>
+    <string name="package_name">com.mericainnandsuites.app</string>
+    <string name="custom_url_scheme">com.mericainnandsuites.app</string>
+</resources>
