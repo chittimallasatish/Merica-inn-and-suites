@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><style>
+#strip{position:absolute;inset:0}.post{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;border-top:0}
+.post img.p{position:absolute;inset:0;width:1080px;height:1920px}
+.tag{position:absolute;left:60px;top:1400px;font:700 44px R;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.6)}
+.off{position:absolute;left:0;right:0;top:236px;text-align:center;color:#fff;font:800 218px/1 M;letter-spacing:-5px;text-shadow:0 6px 34px rgba(0,10,40,.55)}
+.off span{display:block;font:800 84px/1.1 M;letter-spacing:-1px;margin-top:14px}
+.low{position:absolute;left:60px;right:60px;top:1236px;background:#fff;border-radius:38px;padding:34px 40px 42px;box-shadow:0 18px 60px rgba(0,0,0,.4);opacity:0;z-index:50;text-align:center;font:800 92px/1.14 M;color:#0b2a4f}
+.low i{font-style:normal;color:#da2e34}.low.s{font-size:76px}
+#f{position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.5);border:5px solid rgba(255,255,255,.95);box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:60;left:760px;opacity:0}
+body{background:#0552a0}.card{top:748px}.card h1{text-align:center}.card p{font-size:43px;text-align:center}.row{font-size:43px}.row b{font-size:47px}
+</style><body>
+<svg width=0 height=0 style="position:absolute"><filter id=mb x=0 y=-10% width=100% height=120%><feGaussianBlur id=gb stdDeviation="0 0"/></filter></svg>
+<div id=strip></div><div id=f></div><script src=base.js></script><script>
+const D=17.0,st=document.getElementById('strip'),fg=document.getElementById('f'),gb=document.getElementById('gb');
+const mk=(im,h)=>{let p=E('div',st,'post');p.innerHTML=[].concat(im).map(i=>`<img class=p src=img/${i}.jpg>`).join('')+h;return p};
+const HOT='<div class=off>10% off<span>your room</span></div>';
+const P={hot:mk('gold',HOT),cook:mk('cookies',''),tree:mk('tree',''),dog:mk(['dog','dogup'],''),king:mk('king',''),hot2:mk('gold',HOT)};
+const dg=P.dog.querySelectorAll('img');dg.forEach(i=>i.style.transformOrigin='50% 100%');
+const cd=E('div',P.king,'card');cd.innerHTML='<h1>Book direct and save&nbsp;10%.</h1><p>Merica Inn &amp; Suites in Wills Point, Texas.<br>Subject to availability.</p><div class=row>Call now<b>(903) 873-7500</b></div><div class=row>Book now<b>mericainnandsuites.com</b></div><img src=img/logo.png>';
+const L=[];const low=(a,b,h,s)=>{let c=E('div',document.body,'low'+(s?' s':''));c.innerHTML=h;L.push([c,a,b])};
+low(1.62,3.55,'You just missed <i>10%&nbsp;off.</i>');low(3.75,4.95,'The dog saw it.');low(5.1,6.3,'Go back up.');
+low(8.35,10.25,'Call us or book<br>on our website.',1);low(10.75,12.05,'Nope. Not twice.');
+// swipes: [start, end, from, to]
+const SW=[[.3,.62,0,1],[.72,1.0,1,2],[1.12,1.52,2,3],[6.45,7.4,3,0],[10.35,10.62,0,.36],[10.62,11.05,.36,0],[12.2,12.55,0,1],[16.95,17.3,1,2]];
+function pos(t){let p=0;for(let [i,[a,b,x,y]] of SW.entries()){if(t<a)break;let k=cl((t-a)/(b-a));if(i==5){let q=k;p=x*Math.exp(-q*5)*Math.cos(q*9)*(1-q);}else p=lp(x,y,i==3?es(k):i==4?eo(k)*1:1-(1-k)**2.6)}return p}
+function render(r){const t=r<1.2?r*1.6/1.2:r+.4;let p=pos(t),v=Math.abs(pos(t+.017)-pos(t-.017))*1920,late=t>12.1;
+ const at={hot:0,cook:1,tree:2,dog:3,king:1,hot2:2};
+ for(let k in P){let on=(k=='king'||k=='hot2')?late:(k=='hot'||!late),y=(at[k]-p)*1920;P[k].style.transform=`translateY(${y}px)`;P[k].style.visibility=on&&y<1960&&y>-1960?'visible':'hidden'}
+ let sd=v>25?v*.16:0;gb.setAttribute('stdDeviation','0 '+sd);st.style.filter=sd?'url(#mb)':'none';
+ let z=1.12+.05*cl((t-1.5)/5);dg[0].style.transform=`scale(${z})`;dg[1].style.transform=`scale(${z})`;dg[1].style.opacity=es(cl((t-3.62)/.16))*(1-es(cl((t-4.97)/.16)));
+ let hz=1+.03*cl((t-7.4)/5);P.hot.querySelector('.p').style.transform=`scale(${hz})`;P.king.querySelector('.p').style.transform=`translateY(-150px) scale(${1.17+.03*cl((t-12.5)/4.5)})`;
+ let pk=1+.09*Math.exp(-Math.max(0,t-7.4)*5)*(t>7.4?Math.cos((t-7.4)*16):0);P.hot.querySelector('.off').style.transform=`scale(${pk})`;
+ L.forEach(([c,a,b])=>{let k=eo(cl((t-a)/.18)),f=1-cl((t-b)/.12);c.style.opacity=k*f;c.style.transform=`scale(${lp(a<2?1.35:.9,1,k)})`});
+ // finger
+ let o=0,y=0;for(let [i,[a,b,x,z2]] of SW.entries()){if(i==5)continue;let q=cl((t-a+.12)/.12)*(1-cl((t-(i==4?b+.02:a+.24))/.14));if(q>0){o=q;let k=eo(cl((t-a)/.26));y=i==3?lp(700,1350,k):lp(1330,i==4?760:640,k)}}
+ fg.style.opacity=o;fg.style.top=y+'px';fg.style.transform=`scale(${lp(1.3,1,o)})`}
+async function rd(){await ready()}
+</script>
