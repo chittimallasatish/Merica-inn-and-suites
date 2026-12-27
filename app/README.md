@@ -37,6 +37,21 @@ npx cap open ios         # then Run in Xcode
 
 `test/serve.sh <backend copy>` starts a throwaway copy of the website code (the backend is not in this repository). `node test/e2e.cjs <folder printed by serve.sh> <screenshot folder>` then walks through every guest and staff screen at phone size. GitHub runs the unit tests and compiles both apps on every pull request.
 
+## Live data and backups
+
+The live data belongs in two private MySQL databases on the hotel's Hostinger plan: one for rewards, one for the staff system. Both work on MySQL (the walk-through above passes on it). Test data stays on the development site.
+
+At launch:
+
+1. Create the two databases in Hostinger. Put their details in `merica-db.php` (`dsn`, `user`, `pass`) and `pms-config.php` (`PMS_DB_DSN`, `PMS_DB_USER`, `PMS_DB_PASS`, `PMS_SECRET`), one folder above `public_html`. Never in this repository. Keep `PMS_SECRET` in a password manager too: saved import logins can't be read without it.
+2. On a private computer run `php server/backup/backup.php keygen`. The private key goes in a password manager only. Without it no backup can be opened.
+3. Put `backup.php` in `public_html/api/`, and the public key and token in `merica-backup.php` above `public_html`.
+4. Add a daily Hostinger cron job: `php .../public_html/api/backup.php run`.
+5. Add `server/backup/drive-copy.gs` to the hotel's Google account. It copies the encrypted file to Google Drive every day and emails that account if a copy fails.
+6. Do one test restore of the live backup into an empty database.
+
+`test/backup.sh` tests all of this against a local MySQL. It must print nine `ok` lines.
+
 ## Before the stores
 
 1. The new website with rewards must be live, with both files above on it, and `api/dev-outbox.php` must not be there.
