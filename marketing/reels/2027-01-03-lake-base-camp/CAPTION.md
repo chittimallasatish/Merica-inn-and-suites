@@ -4,6 +4,6 @@ Fishing Lake Tawakoni this winter? 🎣 Park the boat for free, charge it for fr
 
 Merica Inn & Suites, hotel in Wills Point, Texas. Book direct and save 10%, subject to availability.
 📞 Call now: (903) 873-7500
-🌐 Book now: mericainnandsuites dot com
+🌐 Book now: https://book.mericainnandsuites.com/instagram/lake-base-camp (swap /instagram/ for /facebook/, /tiktok/ or /groups/ on other platforms)
 
 #LakeTawakoni #TexasFishing #BassFishing #WillsPointTX
