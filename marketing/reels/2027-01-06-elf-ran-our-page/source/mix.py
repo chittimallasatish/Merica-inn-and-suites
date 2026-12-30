@@ -1,0 +1,20 @@
+from fxlib import *
+a=load('a/score.wav');a=np.vstack([a,np.zeros((SR*3,2),np.float32)]);m=Mix(36.0);m.music(a,0,0,36,.002)
+for x in(4,6,7.5,9,11,16,18.5,22.5,27,31.5):m.add(whoosh(),x-.2,.26)
+m.add(thud(),.29,.7);m.add(boing(170,.5),.3,.16)
+for x in(2.05,):m.add(scratch(),x-.02,.22)
+for x in(4.3,4.7,5.1):m.add(ding(),x,.16)
+for x in(4.64,6.44,7.94,9.44):m.add(thud(),x,.3);m.add(jingle(),x,.16)
+for x in(4.3,6.1,7.6,9.1):m.add(boing(250,.3),x,.12)
+m.add(thud(),13.28,.6);
+for x in(13.8,15.0):m.add(snore(.8),x,.34)
+m.add(pop(),19.05,.4)
+for x in np.arange(19.3,20.35,.13):m.add(click(),x,.4,rng.uniform(-.2,.4));m.add(bp(rng.standard_normal(int(.06*SR)),800,4500)*np.exp(-tt(.06)*60),x+.03,.22)
+m.add(boing(160,.6),20.5,.2)
+for x in(23.34,24.09):m.add(thud(),x,.75);m.add(clang(520 if x<24 else 640),x,.35)
+t=tt(1.5);r=lp(rng.standard_normal(len(t)),260)*(.6+.4*np.sin(2*np.pi*13*t))*np.sin(np.pi*np.clip(t/1.45,0,1));m.add(r*2.2,25.25,.35)
+m.add(thud(),25.95,.9);m.add(boing(330,.8),25.97,.32);m.add(clang(380),25.95,.3)
+def fall(d=.7):
+    t=tt(d);return np.sin(2*np.pi*np.cumsum(500+1300*np.sin(np.pi*t/d*.9))/SR)*np.sin(np.pi*t/d)
+m.add(fall(),26.05,.13);m.add(pop(),27.55,.3);m.add(pop(),29.42,.45);m.add(boing(200,.5),29.45,.14)
+m.add(pop(),31.98,.35);m.add(pop(),32.28,.35);chime(m,33.0);m.save('a/r',mg=.8,fg=.75)
