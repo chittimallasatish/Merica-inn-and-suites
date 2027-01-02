@@ -1,4 +1,5 @@
 # Lake Tawakoni reels from Satish's own album (made Jan 1, 2027)
+REPLACED: Satish turned these four down on Jan 1, 2027. Do not post them. Use whats-biting/ instead.
 NOT POSTED. Waiting for Satish's yes. Same reel on all four platforms, 11:30 AM CT. Swap the booking link per platform (/facebook, /instagram, /tiktok, /youtube, /groups). No AI pictures, so no AI label.
 
 ## 1. One evening on the lake (30 s) - proposed Fri, Jan 8
@@ -48,3 +49,5 @@ Yours is easier: free hot breakfast at Merica Inn & Suites in Wills Point, 6 AM 
 - Phone sound is not used, because it could hold voices or radio music. The water sound is made.
 - Facts: James Hooker from the Handbook of Texas (tshaonline.org/handbook/entries/hooker-james), read Jan 1, 2027. Clock times are the real times on the photos (May 22, May 29 and Jun 15, 2025).
 - No clear faces. One boat's number is blurred.
+- The files carry a standard "made with Claude" note inside (content credentials), so a platform may add its own AI label even though the footage is real.
+- 4K files: project files and repo branch claude/project-thread-yzee38. 1080 copies: also on the laptop.
